@@ -77,6 +77,28 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 
 .dash-panel{padding:1.75rem 2rem;max-width:800px;}
 .alerts-card{background:var(--card);border:0.5px solid var(--bdr);border-radius:14px;padding:1.25rem 1.35rem;margin-bottom:14px;}
+/* Your training plan (2026-12-02) */
+.tp-tag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;background:rgba(34,224,154,.12);color:var(--grn);}
+.tp-sub{font-size:12.5px;color:var(--t2);line-height:1.55;margin:0 0 6px;}
+.tp-sub b{color:var(--t1);font-weight:600;}
+.tp-row{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:13px 0;border-top:0.5px solid var(--bdr);}
+.tp-row:first-child{border-top:none;}
+.tp-n{width:24px;height:24px;border-radius:50%;background:rgba(255,181,71,.14);color:#FFB547;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;}
+.tp-name{font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tp-new{font-size:11px;font-weight:700;color:var(--blu,#4FB3FF);background:rgba(79,179,255,.12);border-radius:999px;padding:2px 8px;}
+.tp-bar{height:7px;border-radius:4px;background:rgba(255,255,255,.07);margin:8px 0 6px;overflow:hidden;max-width:420px;}
+.tp-bar i{display:block;height:100%;border-radius:4px;background:#FFB547;}
+.tp-facts{font-size:12.5px;color:var(--t2);}
+.tp-facts b{color:var(--t1);font-weight:600;}
+.tp-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:9px;align-items:center;}
+.tp-train{font-size:12.5px;font-weight:600;color:#FFB547;border:0.5px solid rgba(255,181,71,.5);border-radius:9px;padding:6px 11px;text-decoration:none;}
+.tp-train:hover{background:rgba(255,181,71,.1);}
+.tp-add{background:none;border:0;padding:0;font:inherit;font-size:12.5px;color:var(--grn);cursor:pointer;}
+.tp-add:hover{text-decoration:underline;}
+.tp-also{font-size:12px;color:var(--t3);padding:6px 0 2px 38px;}
+.tp-have{margin-top:12px;padding:11px 13px;border-radius:10px;background:rgba(34,224,154,.06);border:0.5px solid rgba(34,224,154,.3);font-size:12.5px;color:var(--t2);line-height:1.5;}
+.tp-have b{color:var(--grn);font-weight:600;}
+.tp-how{font-size:11.5px;color:var(--t3);margin-top:11px;line-height:1.55;}
 .al-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;margin-bottom:14px;}
 .al-title i{color:var(--grn);font-size:16px;}
 .al-sub{font-size:11px;color:var(--t3);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.04em;}
@@ -446,6 +468,10 @@ a.app-title:hover{color:var(--grn);}
     <div class="alerts-card" id="fitCard" hidden>
       <div class="apps-sum-head"><div class="al-title" style="margin-bottom:0;"><i class="ti ti-search"></i>Jobs that match you</div><a class="news-all" id="fitAll" href="/jobs.html?sort=match" style="margin-top:0;text-decoration:none;">See all &rarr;</a></div>
       <div id="fitList" class="al-list" style="margin-top:10px;"></div>
+    </div>
+    <div class="alerts-card" id="trainCard" hidden>
+      <div class="al-title" style="margin-bottom:4px;"><i class="ti ti-school"></i>Your training plan <span class="tp-tag">Updated daily</span></div>
+      <div id="trainBody"></div>
     </div>
     <div class="alerts-card" id="unlockCard" hidden>
       <div class="al-title" style="margin-bottom:4px;"><i class="ti ti-bolt" style="color:#FFCC4D;"></i>Get more matches</div>
@@ -1581,6 +1607,88 @@ async function loadFitJobs(){
   if (window.VTPay) window.VTPay.prepare(FIT_JOBS);
   return FIT_JOBS;
 }
+// --- Overview: "Your training plan" (2026-12-02) ------------------------------------------------
+// The certifications most asked for in the jobs that match them, minus the ones already on their
+// profile. Which certifications each job asks for comes from data/job_certs.json (written nightly from
+// the full descriptions by renewable-energy-jobs taxonomy/certs.py, "!" = the ad calls it required);
+// what counts as having one is the resume check's own test (job-resume-check.js TERMS). A certification
+// shows only once at least 3 employers ask for it, so one company's standard list can't top it.
+const TP_MIN_EMPLOYERS = 3, TP_TOP = 3;
+const TP_LABEL = { osha: 'OSHA 10 / 30', '70e': 'NFPA 70E (arc flash)' };
+const TP_BTN = { osha: 'Find OSHA courses', '70e': 'Find NFPA 70E courses', nabcep: 'Find NABCEP prep', gwo: 'Find GWO courses' };
+let TP_CERTS = null;
+function tpProfileText(c){
+  const parts = [];
+  (function walk(v){
+    if (v == null) return;
+    if (typeof v === 'string') parts.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (typeof v === 'object') Object.keys(v).forEach(k => walk(v[k]));
+  })([c.headline, c.bio, c.skills, c.experience, c.education]);
+  return parts.join(' \n ').toLowerCase();
+}
+async function renderTrainingPlan(scored){
+  const card = document.getElementById('trainCard');
+  card.hidden = true;
+  if (!scored.length || !CANDIDATE) return;
+  try {
+    if (!TP_CERTS) TP_CERTS = await fetch('/data/job_certs.json').then(r => r.ok ? r.json() : {});
+    if (!window.VTResumeCheck) await loadScript('/job-resume-check.js');
+  } catch (e) { return; }
+  if (!window.VTResumeCheck) return;
+  const terms = window.VTResumeCheck.TERMS.filter(t => t.cert);
+  const me = tpProfileText(CANDIDATE);
+  const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  const stat = {};
+  scored.forEach(({ j }) => {
+    const codes = j.page_slug && TP_CERTS[j.page_slug];
+    if (!codes) return;
+    const fresh = (j.posted_date || j.first_seen || '') >= weekAgo;
+    codes.split(',').forEach(code => {
+      const id = code.replace('!', '');
+      const st = stat[id] || (stat[id] = { n: 0, req: 0, fresh: 0, cos: new Set() });
+      st.n++;
+      if (code.endsWith('!')) st.req++;
+      if (fresh) st.fresh++;
+      st.cos.add((j.company || '').toLowerCase());
+    });
+  });
+  const rows = terms.filter(t => stat[t.id] && stat[t.id].cos.size >= TP_MIN_EMPLOYERS)
+    .map(t => ({ t, s: stat[t.id], have: t.v.some(re => re.test(me)) }))
+    .sort((a, b) => b.s.n - a.s.n);
+  const miss = rows.filter(r => !r.have), have = rows.filter(r => r.have);
+  if (!miss.length && !have.length) return;
+  const total = scored.length;
+  const label = t => TP_LABEL[t.id] || t.label;
+  const top = miss.slice(0, TP_TOP), also = miss.slice(TP_TOP);
+  const rowHtml = (r, i) => {
+    const pct = Math.max(2, Math.round(r.s.n / total * 100));
+    const train = r.t.train ? `<a class="tp-train" href="/professional-development.html${r.t.train[1]}" data-tp-train="${r.t.id}">${alertEsc(TP_BTN[r.t.id] || 'Find ' + r.t.train[0])} &rarr;</a>` : '';
+    return `<div class="tp-row"><div class="tp-n">${i + 1}</div><div>
+      <div class="tp-name">${alertEsc(label(r.t))}${r.s.fresh ? `<span class="tp-new">${r.s.fresh} new this week</span>` : ''}</div>
+      <div class="tp-bar"><i style="width:${pct}%"></i></div>
+      <div class="tp-facts">Asked for in <b>${r.s.n.toLocaleString()} of your ${total.toLocaleString()} matches</b> &middot; ${r.s.cos.size} employers${r.s.req ? ` &middot; listed as required in ${r.s.req.toLocaleString()}` : ''}</div>
+      <div class="tp-acts">${train}<button type="button" class="tp-add" data-goto="profile" data-tp-add="${r.t.id}">Have it? Add it to your profile</button></div>
+    </div></div>`;
+  };
+  const haveHtml = have.length
+    ? `<div class="tp-have"><b>&#10003; Already on your profile: ${have.slice(0, 2).map(r => alertEsc(label(r.t))).join(' and ')}.</b> ` +
+      `${have[0].s.n === 1 ? 'One' : have[0].s.n.toLocaleString()} of your matches ask for ${alertEsc(label(have[0].t))}${have[0].s.req ? `, ${have[0].s.req.toLocaleString()} as required` : ''}. Keep it near the top of your resume.` + '</div>'
+    : '';
+  document.getElementById('trainBody').innerHTML =
+    `<p class="tp-sub">${miss.length ? `The certifications most asked for in the <b>${total.toLocaleString()} open jobs that match your profile</b>, and not on your profile yet.` : `You already have the certifications your <b>${total.toLocaleString()} matching jobs</b> ask for most.`}</p>` +
+    (top.length ? `<div>${top.map(rowHtml).join('')}</div>` : '') +
+    (also.length ? `<div class="tp-also">Also asked for: ${also.slice(0, 4).map(r => `${alertEsc(label(r.t))} (${r.s.n.toLocaleString()} ${r.s.n === 1 ? 'match' : 'matches'})`).join(', ')}</div>` : '') +
+    haveHtml +
+    '<p class="tp-how">How this works: we read every open job that matches your profile and count the certifications each one asks for. A certification only shows here once at least 3 employers ask for it. Updated every night.</p>';
+  card.hidden = false;
+  try { gtag('event', 'training_plan_shown', { top: top.length ? top[0].t.id : 'none', missing: miss.length, have: have.length }); } catch (e) {}
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-tp-train],[data-tp-add]');
+  if (!a) return;
+  try { gtag('event', 'training_plan_click', { cert: a.dataset.tpTrain || a.dataset.tpAdd, kind: a.dataset.tpTrain ? 'training' : 'add' }); } catch (e2) {}
+});
 // --- "Get more matches" ------------------------------------------------------------------------
 // Re-runs the match engine (job-fit.js) on today's jobs with one profile change at a time and
 // shows only the changes that really add matches, with the real count. Skills never change a
@@ -1693,6 +1801,7 @@ async function renderFitCards(){
   if (window.VTJobFit.loadPlaces) await window.VTJobFit.loadPlaces(profile);
   const fitCard = document.getElementById('fitCard');
   if (!profile.hasRole) {
+    document.getElementById('trainCard').hidden = true;
     fitCard.hidden = false;
     document.getElementById('fitAll').hidden = true;
     document.getElementById('fitList').innerHTML = '<div class="al-empty">Upload your resume and we\'ll fill in your profile and show the jobs that match you here, with the pay employers advertise for roles like yours.</div>' +
@@ -1715,6 +1824,7 @@ async function renderFitCards(){
       return `<a class="fit-row" href="${href}"><div class="fit-row-t">${alertEsc(j.job_title)}</div>` +
         `<div class="fit-row-m">${alertEsc(j.company)} · ${alertEsc(j.location)}${j.salary ? ' · ' + alertEsc(j.salary) : ''}</div>${fitStrip(f)}</a>`;
     }).join('') : '<div class="al-empty">No close matches open right now. New jobs come in every day - your <a href="#alerts" data-goto="alerts">job alerts</a> will send them to you.</div>';
+    renderTrainingPlan(scored);
   }
   if (profile.hasRole) renderUnlock(jobs, profile);
   // What you could earn: their headline, state and experience through the salary check's rules.
