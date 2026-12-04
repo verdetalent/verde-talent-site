@@ -774,6 +774,11 @@ document.getElementById('manualFill').addEventListener('click', function () {
   setImportBanner();
   revealForm(true);
 });
+// ?manual=1 (e.g. the apprenticeships page's "No resume yet?" link) opens the
+// fill-in-by-hand form straight away instead of the upload step.
+if (new URLSearchParams(location.search).get('manual') === '1') {
+  document.getElementById('manualFill').click();
+}
 
 document.getElementById('inp-resume').addEventListener('change', async function(){
   const file = this.files[0];
@@ -1114,6 +1119,7 @@ const SIGNUP_SOURCE = (function signupSource() {
   if (sessionStorage.getItem('vt_pending_application')) return 'apply_popup';
   if (src === 'job-page-fit') return 'job_page';
   if (src.startsWith('hub-')) return 'browse_page';
+  if (src.startsWith('apprenticeships')) return 'apprenticeships';
   if (src.startsWith('home-') || q.get('resume') === 'handoff') return 'homepage';
   if (q.get('utm_medium') === 'alerts') return 'alerts_prompt';
   if (q.get('ref')) return 'referral';
