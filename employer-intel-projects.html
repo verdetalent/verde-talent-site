@@ -77,6 +77,32 @@ td small{display:block;color:rgba(255,255,255,.45);font-size:11.5px;margin-top:2
 .src{font-size:11.5px;color:rgba(255,255,255,.35);margin-top:1.2rem;line-height:1.5;}
 .muted{color:var(--t2);font-size:14px;}
 .muted a{color:var(--grn);}
+.top2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin:16px 0 0;align-items:stretch;}
+@media(max-width:900px){.top2{grid-template-columns:1fr;}}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;}
+.tile{aspect-ratio:1;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid transparent;color:#052e1e;line-height:1.1;font-family:inherit;padding:0;}
+.tile small{font-size:9px;font-weight:600;opacity:.8;}
+.tile.b0{background:#1c1c1c;color:rgba(255,255,255,.45);cursor:default;}
+.tile.b1{background:#0f3d2c;color:#bff5dd;}
+.tile.b2{background:#126b4a;color:#dcfbee;}
+.tile.b3{background:#17a06c;color:#04251a;}
+.tile.b4{background:#22E09A;}
+.tile:hover{border-color:#fff;}
+.tile.sel{border-color:var(--amb);box-shadow:0 0 0 2px var(--amb);}
+@media(max-width:520px){.tile{font-size:9px;border-radius:4px;}.tile small{display:none;}.grid{gap:2px;}}
+.leg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:rgba(255,255,255,.5);margin-top:12px;}
+.leg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;}
+.sbar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin:8px 0 4px;}
+.str{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:0.5px solid rgba(255,255,255,.07);padding:8px 6px;font-size:13px;color:inherit;font-family:inherit;text-align:left;cursor:pointer;border-radius:0;}
+.str:hover{background:rgba(255,255,255,.03);}
+.str.on{background:rgba(34,224,154,.08);box-shadow:inset 3px 0 0 var(--grn);}
+.str i{width:10px;height:10px;border-radius:3px;flex:none;}
+.stl{flex:1;line-height:1.35;}
+.stl span{color:rgba(255,255,255,.45);font-size:12px;}
+.str em{font-style:normal;color:rgba(255,255,255,.85);font-weight:600;white-space:nowrap;font-size:12.5px;}
+.gr{color:var(--amb);font-size:11.5px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:2px;}
+.fnote{font-size:12.5px;color:var(--t2);margin:4px 0 8px;}
+.fnote button{background:none;border:0;color:var(--grn);cursor:pointer;font-family:inherit;font-size:12.5px;padding:0;}
 footer{border-top:0.5px solid var(--bdr);padding:1.5rem;text-align:center;font-size:12px;color:var(--t3);}
 footer a{color:var(--t3);}
 </style>
@@ -111,6 +137,14 @@ footer a{color:var(--t3);}
 const esc = VTIntel.esc, el = id => document.getElementById(id);
 el('signOutLink').onclick = e => { e.preventDefault(); VTIntel.signOut(); };
 const fmt = m => m >= 1000 ? (m / 1000).toFixed(1) + ' GW' : m.toLocaleString() + ' MW';
+const POS={AK:[0,0],ME:[0,11],WI:[1,6],VT:[1,10],NH:[1,11],WA:[2,1],ID:[2,2],MT:[2,3],ND:[2,4],MN:[2,5],IL:[2,6],MI:[2,7],NY:[2,9],MA:[2,10],OR:[3,1],NV:[3,2],WY:[3,3],SD:[3,4],IA:[3,5],IN:[3,6],OH:[3,7],PA:[3,8],NJ:[3,9],CT:[3,10],RI:[3,11],CA:[4,1],UT:[4,2],CO:[4,3],NE:[4,4],MO:[4,5],KY:[4,6],WV:[4,7],VA:[4,8],MD:[4,9],DE:[4,10],AZ:[5,2],NM:[5,3],KS:[5,4],AR:[5,5],TN:[5,6],NC:[5,7],SC:[5,8],DC:[5,9],OK:[6,4],LA:[6,5],MS:[6,6],AL:[6,7],GA:[6,8],HI:[7,0],TX:[7,4],FL:[7,9]};
+const SS = [['now', 'Finishing now', 'Built, not yet running: operators and technicians', '#22E09A'],
+            ['half', 'Past halfway', 'Technician hiring usually starts within months', '#4FB3FF'],
+            ['build', 'Under construction', 'Construction crews and electricians', '#FFB547'],
+            ['ok', 'Approved, not started', 'Crews once building starts', '#8a8a8a'],
+            ['wait', 'Waiting on permits', 'Not hiring yet', '#3a3a3a']];
+const FLABEL = { ground: 'just broke ground' };
+SS.forEach(x => FLABEL['st:' + x[0]] = x[1].toLowerCase());
 const STAGE = { now: 'Built, not yet running', half: 'Under construction, past halfway', build: 'Under construction',
                 ok: 'Approved, not started', wait: 'Waiting on permits' };
 let P, cur = 'TX', f = 'all', lim = 15;
@@ -122,12 +156,23 @@ function draw() {
   const rs = P.by[cur] || [], soon = soonCut();
   let mw = 0, late = 0, sn = 0, smw = 0;
   rs.forEach(r => { mw += r.mw; if (r.slip) late++; if (r.on <= soon) { sn++; smw += r.mw; } });
+  el('pmGrid').querySelectorAll('.tile').forEach(t => t.classList.toggle('sel', t.dataset.s === cur));
+  const bs = {}, gr = [0, 0];
+  rs.forEach(r => { const x = bs[r.stage] || (bs[r.stage] = [0, 0]); x[0]++; x[1] += r.mw; if (r.ground) { gr[0]++; gr[1] += r.mw; } });
+  el('stc').innerHTML = `<div class="cap">${esc(P.names[cur] || cur)} by construction stage</div>` +
+    `<div class="sbar">${SS.map(x => bs[x[0]] ? `<span style="flex:${bs[x[0]][1]};background:${x[3]}"></span>` : '').join('')}</div>` +
+    SS.map(x => { const n = bs[x[0]] || [0, 0];
+      return `<button type="button" class="str${f === 'st:' + x[0] ? ' on' : ''}" data-f="st:${x[0]}"><i style="background:${x[3]}"></i><span class="stl"><b>${x[1]}</b>` +
+        (x[0] === 'build' && gr[0] ? ` <span class="gr" data-f="ground" role="button">${gr[0]} broke ground since ${esc(P.prev ? P.prev.split(' ')[0] : 'last month')}</span>` : '') +
+        `<br><span>${x[2]}</span></span><em>${n[0] ? n[0] + ' &middot; ' + fmt(n[1]) : '&ndash;'}</em></button>`; }).join('');
+  el('fnote').innerHTML = f !== 'all' && FLABEL[f] ? `Showing projects ${f === 'ground' ? 'that ' : 'at stage: '}<b>${esc(FLABEL[f])}</b> &middot; <button type="button" id="clr">Show all</button>` : '';
+  if (el('clr')) el('clr').onclick = () => setF('all');
   el('tiles').innerHTML =
     `<div class="t"><b>${rs.length}</b><span>projects due by end of ${P.end_year}</span></div>` +
     `<div class="t"><b>${fmt(mw)}</b><span>planned capacity</span></div>` +
     `<div class="t"><b style="color:var(--amb)">${late}</b><span>${P.base ? 'delayed since ' + esc(P.base) : 'delayed'}</span></div>` +
     `<div class="t"><b>${sn} <small>&middot; ${fmt(smw)}</small></b><span>due online in the next 12 months</span></div>`;
-  const v = rs.filter(r => f === 'all' || (f === 'late' && r.slip) || (f === 'new' && r.new) || (f === 'soon' && r.on <= soon) ||
+  const v = rs.filter(r => f === 'all' || (f === 'ground' && r.ground) || (f.startsWith('st:') && r.stage === f.slice(3)) || (f === 'late' && r.slip) || (f === 'new' && r.new) || (f === 'soon' && r.on <= soon) ||
                            (['Solar', 'Wind', 'Storage'].includes(f) && has(r, f)));
   el('tb').innerHTML = v.slice(0, lim).map(r =>
     `<tr><td><b>${esc(r.plant)}</b>${r.new ? '<span class="new">NEW</span>' : ''}<small>${r.county ? esc(r.county) + ' County' : 'Offshore'}</small></td>` +
@@ -143,6 +188,24 @@ function draw() {
     `<div class="r"><div><b>${esc(k)}</b><span>${o[k].n} project${o[k].n > 1 ? 's' : ''}</span></div><em>${fmt(o[k].mw)}</em></div>`).join('');
 }
 
+function gwOf(s) { return (P.by[s] || []).reduce((a, r) => a + r.mw, 0) / 1000; }
+function grid() {
+  let h = '';
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 12; c++) {
+    const k = Object.keys(POS).find(s => POS[s][0] === r && POS[s][1] === c);
+    if (!k) { h += '<div></div>'; continue; }
+    const g = gwOf(k), b = g <= 0 ? 0 : g < 1 ? 1 : g < 3 ? 2 : g < 10 ? 3 : 4;
+    const lab = g >= 10 ? Math.round(g) : g >= 1 ? g.toFixed(1) : g.toFixed(2);
+    h += `<button type="button" class="tile b${b}" data-s="${k}" aria-label="${esc(P.names[k] || k)}">${k}${g > 0 ? `<small>${lab}</small>` : ''}</button>`;
+  }
+  return h;
+}
+function setF(x) {
+  f = x; lim = 15;
+  el('chips').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.f === f));
+  draw();
+}
+
 function render() {
   const states = Object.keys(P.by).sort((a, b) => (P.names[a] || a) < (P.names[b] || b) ? -1 : 1);
   if (!P.by[cur]) cur = states[0];
@@ -151,18 +214,23 @@ function render() {
     <div class="top"><div><h1>Projects</h1>
       <p class="lede">Every planned solar, wind, storage and geothermal plant due online by the end of ${P.end_year}: who owns it, its construction stage, whether its date has moved, and when it is due. From the government&rsquo;s ${esc(P.edition)} update.</p></div>
       <label style="font-size:13px;color:var(--t2)">State&nbsp; <select id="st">${states.map(s => `<option value="${s}"${s === cur ? ' selected' : ''}>${esc(P.names[s] || s)} (${P.by[s].length})</option>`).join('')}</select></label></div>
+    <div class="top2"><div class="card"><div class="grid" id="pmGrid">${grid()}</div>
+      <div class="leg"><span>Planned capacity:</span><span><i style="background:#1c1c1c"></i>none</span><span><i style="background:#0f3d2c"></i>under 1 GW</span><span><i style="background:#126b4a"></i>1&ndash;3 GW</span><span><i style="background:#17a06c"></i>3&ndash;10 GW</span><span><i style="background:#22E09A"></i>10 GW+</span><span>&middot; click a state</span></div></div>
+      <div class="card" id="stc"></div></div>
     <div class="tiles" id="tiles"></div>
     <div class="cols"><div>
-      <div class="chips" id="chips">${[['all', 'All'], ['late', P.base ? 'Delayed since ' + P.base.split(' ')[0] : 'Delayed'], ['new', 'New this month'], ['soon', 'Due in the next 12 months'], ['Solar', 'Solar'], ['Wind', 'Wind'], ['Storage', 'Storage']]
+      <div class="chips" id="chips">${[['all', 'All'], ['ground', 'Just broke ground'], ['late', P.base ? 'Delayed since ' + P.base.split(' ')[0] : 'Delayed'], ['new', 'New this month'], ['soon', 'Due in the next 12 months'], ['Solar', 'Solar'], ['Wind', 'Wind'], ['Storage', 'Storage']]
         .map(([k, l], i) => `<button class="chip${i ? '' : ' on'}" data-f="${k}">${esc(l)}</button>`).join('')}</div>
+      <div class="fnote" id="fnote"></div>
       <div class="card tbl" style="padding:4px 10px 10px"><table><thead><tr><th>Project</th><th>Type &amp; stage</th><th style="text-align:right">MW</th><th>Online</th><th>Owner</th></tr></thead><tbody id="tb"></tbody></table>
       <button class="more" id="more" hidden>Show all</button></div></div>
       <div><div class="card"><div class="cap" id="olh">Biggest builders</div>
         <p style="font-size:12.5px;color:rgba(255,255,255,.55);margin:6px 0 4px;line-height:1.5">Project owners ranked by planned capacity in this state.</p><div class="ol" id="ol"></div></div></div></div>
     <p class="src">Source: US Energy Information Administration, Form EIA-860M, ${esc(P.edition)} edition${P.base ? ', compared with ' + esc(P.base) : ''}. A project is one plant site. &ldquo;Delayed&rdquo; means the expected online month moved later. Owner is the company named in the filing, often a project company set up for that site. &ldquo;Hiring now&rdquo; shows open roles on Verde Talent today where the owner is a company we track.</p>`;
   el('st').onchange = () => { cur = el('st').value; lim = 15; draw(); };
-  el('chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; f = b.dataset.f; lim = 15;
-    el('chips').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b)); draw(); };
+  el('chips').onclick = e => { const b = e.target.closest('.chip'); if (b) setF(b.dataset.f); };
+  el('stc').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { e.stopPropagation(); setF(b.dataset.f === f ? 'all' : b.dataset.f); } };
+  el('pmGrid').onclick = e => { const t = e.target.closest('.tile'); if (!t || !P.by[t.dataset.s]) return; cur = t.dataset.s; el('st').value = cur; lim = 15; draw(); };
   el('more').onclick = () => { lim = 1e9; draw(); };
   draw();
 }
