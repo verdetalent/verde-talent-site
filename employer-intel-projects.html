@@ -103,6 +103,10 @@ td small{display:block;color:rgba(255,255,255,.45);font-size:11.5px;margin-top:2
 .gr{color:var(--amb);font-size:11.5px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:2px;}
 .fnote{font-size:12.5px;color:var(--t2);margin:4px 0 8px;}
 .fnote button{background:none;border:0;color:var(--grn);cursor:pointer;font-family:inherit;font-size:12.5px;padding:0;}
+th.s{cursor:pointer;user-select:none;white-space:nowrap;}
+th.s:hover{color:#fff;}
+th.s.on{color:var(--grn);}
+th.s i{font-style:normal;font-size:10px;margin-left:4px;opacity:.9;}
 footer{border-top:0.5px solid var(--bdr);padding:1.5rem;text-align:center;font-size:12px;color:var(--t3);}
 footer a{color:var(--t3);}
 </style>
@@ -147,7 +151,13 @@ const FLABEL = { ground: 'just broke ground' };
 SS.forEach(x => FLABEL['st:' + x[0]] = x[1].toLowerCase());
 const STAGE = { now: 'Built, not yet running', half: 'Under construction, past halfway', build: 'Under construction',
                 ok: 'Approved, not started', wait: 'Waiting on permits' };
-let P, cur = 'TX', f = 'all', lim = 15;
+let P, cur = 'TX', f = 'all', lim = 15, sk = 'mw', sd = -1;
+const STAGE_ORDER = { now: 0, half: 1, build: 2, ok: 3, wait: 4 };
+const SORT = {
+  plant: r => r.plant.toLowerCase(), stage: r => (STAGE_ORDER[r.stage] ?? 9) * 10 + (r.ground ? 0 : 1),
+  mw: r => r.mw, on: r => r.on, owner: r => (r.co || r.owner).toLowerCase(),
+};
+const FIRST = { plant: 1, stage: 1, mw: -1, on: 1, owner: 1 };   // direction on first click
 
 function has(r, k) { return r.t.split(' + ').some(p => p === k || (k === 'Wind' && p === 'Offshore wind')); }
 function soonCut() { const d = new Date(); d.setMonth(d.getMonth() + 12); return d.toISOString().slice(0, 7); }
@@ -174,6 +184,11 @@ function draw() {
     `<div class="t"><b>${sn} <small>&middot; ${fmt(smw)}</small></b><span>due online in the next 12 months</span></div>`;
   const v = rs.filter(r => f === 'all' || (f === 'ground' && r.ground) || (f.startsWith('st:') && r.stage === f.slice(3)) || (f === 'late' && r.slip) || (f === 'new' && r.new) || (f === 'soon' && r.on <= soon) ||
                            (['Solar', 'Wind', 'Storage'].includes(f) && has(r, f)));
+  const key = SORT[sk];
+  v.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : b.mw - a.mw) * (x === y ? 1 : sd); });
+  el('thead').querySelectorAll('th.s').forEach(t => { const on = t.dataset.k === sk; t.classList.toggle('on', on);
+    t.setAttribute('aria-sort', on ? (sd > 0 ? 'ascending' : 'descending') : 'none');
+    t.querySelector('i').textContent = on ? (sd > 0 ? '\u25B2' : '\u25BC') : ''; });
   el('tb').innerHTML = v.slice(0, lim).map(r =>
     `<tr><td><b>${esc(r.plant)}</b>${r.new ? '<span class="new">NEW</span>' : ''}<small>${r.county ? esc(r.county) + ' County' : 'Offshore'}</small></td>` +
     `<td>${esc(r.t)}<span class="stage">${esc(STAGE[r.stage] || '')}</span></td><td class="n">${r.mw.toLocaleString()}</td>` +
@@ -222,7 +237,7 @@ function render() {
       <div class="chips" id="chips">${[['all', 'All'], ['ground', 'Just broke ground'], ['late', P.base ? 'Delayed since ' + P.base.split(' ')[0] : 'Delayed'], ['new', 'New this month'], ['soon', 'Due in the next 12 months'], ['Solar', 'Solar'], ['Wind', 'Wind'], ['Storage', 'Storage']]
         .map(([k, l], i) => `<button class="chip${i ? '' : ' on'}" data-f="${k}">${esc(l)}</button>`).join('')}</div>
       <div class="fnote" id="fnote"></div>
-      <div class="card tbl" style="padding:4px 10px 10px"><table><thead><tr><th>Project</th><th>Type &amp; stage</th><th style="text-align:right">MW</th><th>Online</th><th>Owner</th></tr></thead><tbody id="tb"></tbody></table>
+      <div class="card tbl" style="padding:4px 10px 10px"><table><thead id="thead"><tr><th class="s" data-k="plant" title="Sort by project">Project<i></i></th><th class="s" data-k="stage" title="Sort by construction stage">Type &amp; stage<i></i></th><th class="s" data-k="mw" style="text-align:right" title="Sort by size">MW<i></i></th><th class="s" data-k="on" title="Sort by online date">Online<i></i></th><th class="s" data-k="owner" title="Sort by owner">Owner<i></i></th></tr></thead><tbody id="tb"></tbody></table>
       <button class="more" id="more" hidden>Show all</button></div></div>
       <div><div class="card"><div class="cap" id="olh">Biggest builders</div>
         <p style="font-size:12.5px;color:rgba(255,255,255,.55);margin:6px 0 4px;line-height:1.5">Project owners ranked by planned capacity in this state.</p><div class="ol" id="ol"></div></div></div></div>
@@ -232,6 +247,8 @@ function render() {
   el('stc').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { e.stopPropagation(); setF(b.dataset.f === f ? 'all' : b.dataset.f); } };
   el('pmGrid').onclick = e => { const t = e.target.closest('.tile'); if (!t || !P.by[t.dataset.s]) return; cur = t.dataset.s; el('st').value = cur; lim = 15; draw(); };
   el('more').onclick = () => { lim = 1e9; draw(); };
+  el('thead').onclick = e => { const t = e.target.closest('th.s'); if (!t) return;
+    if (sk === t.dataset.k) sd = -sd; else { sk = t.dataset.k; sd = FIRST[sk]; } draw(); };
   draw();
 }
 
