@@ -465,7 +465,7 @@ document.addEventListener('click', function(){
     <div class="sb-field" style="max-width:220px;"><i class="ti ti-map-pin"></i><input data-vt-unmask class="fs-unmask" type="text" id="home-search-location" placeholder="Location" autocomplete="off"/></div>
     <button class="btn-search" id="home-search-btn">Search jobs</button>
   </div>
-  <div class="pop-searches" aria-label="Popular searches"><span class="pop-label">Popular:</span><a class="pop-chip" href="jobs.html?q=engineer" data-q="engineer">Engineer</a><a class="pop-chip" href="jobs.html?q=wind+technician" data-q="wind technician">Wind technician</a><a class="pop-chip" href="jobs.html?q=solar+technician" data-q="solar technician">Solar technician</a><a class="pop-chip" href="jobs.html?q=project+manager" data-q="project manager">Project manager</a><a class="pop-chip" href="jobs.html?q=energy+storage" data-q="energy storage">Energy storage</a></div>
+  <div class="pop-searches" aria-label="Popular searches"><span class="pop-label">Popular:</span><a class="pop-chip" href="jobs.html?q=engineer" data-q="engineer">Engineer</a><a class="pop-chip" href="jobs.html?q=wind+technician" data-q="wind technician">Wind technician</a><a class="pop-chip" href="jobs.html?q=solar+technician" data-q="solar technician">Solar technician</a><a class="pop-chip" href="jobs.html?q=project+manager" data-q="project manager">Project manager</a><a class="pop-chip" href="jobs.html?q=energy+storage" data-q="energy storage">Energy storage</a><a class="pop-chip" href="/apprenticeships.html" onclick="gtag('event','home_apprenticeships_click')">Apprenticeships</a></div>
   <div class="sector-chips" role="group" aria-label="Filter by sector">
     <button type="button" class="s-chip" data-sector="Solar" aria-pressed="false"><i class="ti ti-solar-panel" style="font-size:13px;"></i>Solar<span class="s-count" data-sector="Solar">1,775</span></button>
     <button type="button" class="s-chip blu" data-sector="Wind" aria-pressed="false"><i class="ti ti-wind" style="font-size:13px;"></i>Wind<span class="s-count" data-sector="Wind">1,521</span></button>
@@ -927,14 +927,15 @@ function companyCardHtml(c) {
 // typed it searches straight away; otherwise it moves the cursor to Location
 // so the visitor adds where they want to work, then presses Search.
 // Without JavaScript the links still go to jobs.html?q=...
+// The Apprenticeships chip has no data-q: it is a plain link to /apprenticeships.html.
 (function wirePopularSearches() {
   const q = document.getElementById("home-search-q");
   const loc = document.getElementById("home-search-location");
   const locField = loc.closest(".sb-field");
   const defaultPh = loc.placeholder;
-  document.querySelectorAll(".pop-chip").forEach(chip => chip.addEventListener("click", ev => {
+  document.querySelectorAll(".pop-chip[data-q]").forEach(chip => chip.addEventListener("click", ev => {
     ev.preventDefault();
-    document.querySelectorAll(".pop-chip").forEach(c => c.classList.toggle("picked", c === chip));
+    document.querySelectorAll(".pop-chip[data-q]").forEach(c => c.classList.toggle("picked", c === chip));
     q.value = chip.dataset.q;
     if (loc.value.trim()) { document.getElementById("home-search-btn").click(); return; }
     loc.placeholder = "Where? City, state or ZIP";
