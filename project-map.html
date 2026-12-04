@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CNGTGW71QP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CNGTGW71QP');
+</script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.jsdelivr.net https://edge.fullstory.com https://*.fullstory.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://pub-06d02fe4791344f6b03eb9114d6889c3.r2.dev https://*.fullstory.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://iqcyofkosjopxsfdufvy.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://rs.fullstory.com https://edge.fullstory.com https://fullstory.com https://*.fullstory.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';"/>
+<script src="/fullstory.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<title>Clean Energy Project Map: Where Solar, Wind and Storage Are Being Built | Verde Talent</title>
+<meta name="description" content="1,149 solar, wind, battery storage and geothermal projects due online in the US by the end of 2028, by state and construction stage - and which ones are hiring operators, technicians and construction crews now. Updated monthly from EIA data."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Verde Talent"/>
+<meta property="og:url" content="https://verdetalent.com/project-map.html"/>
+<meta property="og:title" content="Where Clean Energy Is Being Built Next"/>
+<meta property="og:description" content="1,149 solar, wind, battery storage and geothermal projects due online in the US by the end of 2028, by state and construction stage - and which ones are hiring operators, technicians and construction crews now. Updated monthly from EIA data."/>
+<meta property="og:image" content="https://verdetalent.com/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href="https://verdetalent.com/project-map.html"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --blk:#0A0A0A;--card:#131313;--bdr:rgba(255,255,255,0.08);--bdr2:rgba(255,255,255,0.14);
+  --grn:#22E09A;--blu:#4FB3FF;--amb:#FFB547;--pur:#B588FF;--cor:#FF7055;
+  --t1:#FFFFFF;--t2:rgba(255,255,255,0.6);--t3:rgba(255,255,255,0.35);
+  --font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);}
+a{color:inherit;}
+.wrap{max-width:860px;margin:0 auto;padding:2.5rem 1.5rem 4rem;}
+.back-link{font-size:13px;color:var(--t3);text-decoration:none;display:inline-block;margin-bottom:1.5rem;}
+.back-link:hover{color:var(--grn);}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;}
+.lede{font-size:14.5px;color:var(--t2);line-height:1.7;margin:1rem 0 2rem;max-width:62ch;}
+h2{font-size:15px;font-weight:700;margin:2.4rem 0 1rem;}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+.stat{background:var(--card);border:0.5px solid var(--bdr);border-radius:10px;padding:1rem 1.1rem;}
+.stat-n{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.stat-k{font-size:11.5px;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-top:.35rem;}
+.stat-sub{font-size:12px;color:var(--t2);margin-top:.4rem;line-height:1.5;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{font-size:13px;color:var(--t2);text-decoration:none;border:0.5px solid var(--bdr2);border-radius:20px;padding:6px 14px;}
+.chip:hover{color:var(--t1);border-color:var(--t2);}
+.rows{display:flex;flex-direction:column;gap:8px;}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:0.5px solid var(--bdr);border-radius:8px;padding:11px 14px;}
+.row-name{font-size:13.5px;}
+.row-n{font-size:12.5px;color:var(--t3);font-variant-numeric:tabular-nums;}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:2.4rem;}
+.btn{display:inline-block;font-size:13.5px;font-weight:600;text-decoration:none;border-radius:8px;padding:11px 18px;}
+.btn-primary{background:var(--grn);color:#00140C;}
+.btn-ghost{border:0.5px solid var(--bdr2);color:var(--t1);}
+.note{font-size:12px;color:var(--t3);margin-top:1rem;line-height:1.6;}
+footer{border-top:0.5px solid var(--bdr);padding:1.5rem;text-align:center;font-size:12px;color:var(--t3);}
+footer a{color:var(--t2);}
+
+/* Nav styling lifted from the hub-page template so the shared NAV_HTML
+   renders identically here - without these the nav degrades to a stack of
+   unstyled links. */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;border-bottom:0.5px solid var(--bdr);max-width:1400px;margin:0 auto;position:relative;}
+.logo{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:500;text-decoration:none;color:inherit;flex-shrink:0;}
+.logo-img{height:104px;width:auto;display:block;}
+.nav-toggle{display:none;background:none;border:0.5px solid var(--bdr2);color:var(--t2);width:44px;height:44px;border-radius:10px;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex-shrink:0;}
+.nav-links{display:flex;align-items:center;gap:1.1rem;font-size:13px;}
+.nav-links a{color:var(--t2);text-decoration:none;white-space:nowrap;}
+.nav-links a:hover{color:var(--grn);}
+.nav-groups{display:flex;align-items:flex-end;flex:1;justify-content:space-evenly;margin:0 1.15rem;}
+.nav-group{display:flex;flex-direction:column;gap:6px;}
+.nav-group + .nav-group{margin-left:14px;padding-left:14px;border-left:0.5px solid var(--bdr2);}
+.nav-group-label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;height:12px;line-height:12px;}
+.nav-group-label.grn{color:var(--grn);}
+.nav-group-label.amb{color:var(--amb);}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.btn{padding:8px 16px;border-radius:9px;font-size:13px;cursor:pointer;border:none;font-family:var(--font-sans);white-space:nowrap;}
+.btn-grn2{background:var(--grn);color:#052e1e;font-weight:500;}
+.btn-ghost{background:none;border:0.5px solid var(--bdr2);color:var(--t2);}
+.signin-wrap{position:relative;}
+.signin-menu{display:none;position:absolute;top:calc(100% + 8px);right:0;background:var(--card);border:0.5px solid var(--bdr2);border-radius:10px;padding:6px;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,0.4);z-index:60;}
+.signin-menu.open{display:block;}
+.signin-menu a{display:block;padding:8px 12px;border-radius:7px;font-size:13px;color:var(--t2);text-decoration:none;}
+.signin-menu a:hover{background:#1A1A1A;color:var(--t1);}
+.signin-menu .si-label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px 2px;}
+.signin-menu .si-label.grn{color:var(--grn);}
+.signin-menu .si-label.amb{color:var(--amb);}
+.btn-apply{background:var(--grn);color:#052e1e;border:none;padding:12px 24px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;font-family:var(--font-sans);}
+@media (max-width:1200px){
+  .nav{padding:1rem 1.25rem;}
+  .nav-groups{gap:0;margin:0 .5rem;}
+  .nav-group + .nav-group{margin-left:10px;padding-left:10px;}
+  .nav-links{gap:.7rem;}
+  .nav-right{gap:6px;}
+  .nav-right .btn{padding:7px 12px;}
+  #signinToggle{padding:7px 10px;}
+}
+@media (max-width:940px){
+  .nav-toggle{display:flex;}
+  .logo-img{height:64px;}
+  .nav-groups{display:none;flex-direction:column;align-items:flex-start;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--blk);border-bottom:0.5px solid var(--bdr);padding:1rem 1.5rem 1.25rem;z-index:50;margin:0;}
+  .nav-groups.open{display:flex;}
+  .nav-group{width:100%;padding-top:.85rem;margin-top:.85rem;border-top:0.5px solid var(--bdr2);}
+  .nav-group:first-child{padding-top:0;margin-top:0;border-top:none;}
+  .nav-group + .nav-group{margin-left:0;padding-left:0;border-left:none;}
+  .nav-links{flex-direction:column;align-items:flex-start;gap:.7rem;margin-top:.5rem;}
+  .nav-right{gap:6px;}
+  .nav-right .btn{padding:6px 9px;font-size:11px;}
+}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--t3);margin-bottom:1.5rem;}.crumbs a{color:var(--t3);text-decoration:none;}.crumbs a:hover{color:var(--t1);}.crumbs .sep{opacity:.6;}.crumbs [aria-current]{color:var(--t2);max-width:32ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.updated{font-size:12.5px;color:var(--t3);margin:.5rem 0 1.1rem;}
+.worth{display:flex;align-items:center;gap:.4rem 1rem;flex-wrap:wrap;background:rgba(34,224,154,0.06);border:0.5px solid rgba(34,224,154,0.35);border-radius:12px;padding:.85rem 1.1rem;margin:0 0 1.1rem;text-decoration:none;color:inherit;}
+.worth:hover{border-color:var(--grn);}
+.worth-k{font-weight:700;color:var(--t1);}
+.worth-t{font-size:13px;color:var(--t2);flex:1;min-width:200px;}
+.worth-go{font-size:13px;font-weight:600;color:var(--grn);white-space:nowrap;}
+.band{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1.5rem;background:var(--card);
+border:0.5px solid var(--bdr);border-radius:12px;padding:1.4rem 1.5rem;margin-bottom:.9rem;}
+.band-item{display:flex;flex-direction:column;gap:.3rem;}
+.band-v{font-size:1.35rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.band-v.mid{font-size:2rem;}
+.band-2{margin-top:-.4rem;}
+.band-2 .band-v{font-size:1.2rem;color:var(--t1);}
+.band-k{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;}
+.caveat{background:rgba(255,181,71,0.07);border:0.5px solid rgba(255,181,71,0.35);
+border-radius:10px;padding:.95rem 1.1rem;font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:.9rem;}
+.caveat strong{color:var(--amb);}
+.bars{display:flex;flex-direction:column;gap:9px;}
+.bar-row{color:inherit;text-decoration:none;display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:12px;}
+.bar-name{font-size:13px;color:var(--t2);}
+a.bar-row:hover .bar-name{color:var(--t1);}
+.bar-track{background:rgba(255,255,255,0.06);border-radius:5px;height:22px;position:relative;overflow:hidden;}
+.bar-fill{height:100%;border-radius:5px;}
+.bar-v{font-size:12.5px;color:var(--t2);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.hourly{font-size:12.5px;color:var(--t3);margin:-.3rem 0 .9rem;}
+.spread{font-size:12.5px;color:var(--t2);margin:-.3rem 0 .9rem;}
+.spread b{color:var(--t1);font-variant-numeric:tabular-nums;}
+.cmp{display:flex;flex-direction:column;gap:8px;}
+.cmp-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;background:var(--card);
+border:0.5px solid var(--bdr);border-radius:8px;padding:10px 13px;text-decoration:none;}
+.cmp-row:hover{border-color:var(--bdr2);}
+.cmp-name{font-size:13.5px;}
+.cmp-v{font-size:13px;font-variant-numeric:tabular-nums;font-weight:600;}
+.cmp-row.self{background:rgba(34,224,154,0.06);}
+.method{font-size:12px;color:var(--t3);line-height:1.7;margin-top:1.2rem;
+border-top:0.5px solid var(--bdr);padding-top:1rem;}
+.faq{max-width:760px;margin:.6rem 0 0;}
+.faq-q{font-size:14.5px;font-weight:600;margin:1.3rem 0 .4rem;}
+.faq-a{font-size:14.5px;color:var(--t2);line-height:1.75;}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{display:flex;align-items:baseline;gap:7px;border:0.5px solid var(--bdr2);border-radius:20px;padding:7px 14px;}
+.pill-n{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;}
+.pill-l{font-size:12.5px;color:var(--t2);}
+.note-inline{font-size:12.5px;color:var(--t3);margin-top:.7rem;line-height:1.6;}
+.intro{max-width:760px;margin:1.6rem 0 2rem;}
+.switch-note{margin:1.2rem 0 0;font-size:13.5px;color:var(--t2);border:0.5px solid var(--bdr2);border-left:3px solid var(--grn);border-radius:8px;padding:10px 14px;max-width:760px;}
+.switch-note a{color:var(--grn);font-weight:600;text-decoration:none;}
+.switch-note a:hover{text-decoration:underline;}
+.intro h2{font-size:17px;font-weight:600;margin:1.4rem 0 .5rem;}
+.intro p{font-size:14.5px;color:var(--t2);line-height:1.75;margin-bottom:.8rem;}
+
+.pm{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:1.2rem;align-items:start;}
+@media(max-width:820px){.pm{grid-template-columns:1fr;}}
+.lcol{display:flex;flex-direction:column;gap:18px;min-width:0;}
+.pm-card{background:#131313;border:0.5px solid rgba(255,255,255,.08);border-radius:14px;padding:16px;min-width:0;}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;}
+.tile{aspect-ratio:1;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid transparent;color:#052e1e;line-height:1.1;font-family:inherit;padding:0;}
+.tile small{font-size:9px;font-weight:600;opacity:.8;}
+.tile.b0{background:#1c1c1c;color:rgba(255,255,255,.45);}
+.tile.b1{background:#0f3d2c;color:#bff5dd;}
+.tile.b2{background:#126b4a;color:#dcfbee;}
+.tile.b3{background:#17a06c;color:#04251a;}
+.tile.b4{background:#22E09A;}
+.tile:hover{border-color:#fff;}
+.tile.sel{border-color:#FFB547;box-shadow:0 0 0 2px #FFB547;}
+@media(max-width:520px){.tile{font-size:9px;border-radius:4px;}.tile small{display:none;}.grid{gap:2px;}}
+.leg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:rgba(255,255,255,.5);margin-top:12px;}
+.leg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;}
+.sp h3{font-size:19px;margin:0;}
+.sp .sub{font-size:13px;color:rgba(255,255,255,.55);margin:3px 0 12px;line-height:1.5;}
+.mix{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:6px 0;}
+.mixk{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.65);}
+.mixk i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;}
+.cap{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.45);}
+.bigl{margin-top:14px;display:flex;flex-direction:column;gap:6px;}
+.bigl .r{display:flex;justify-content:space-between;gap:10px;font-size:13px;border-top:0.5px solid rgba(255,255,255,.07);padding-top:6px;}
+.bigl .r b{font-weight:600;}
+.bigl .r span{color:rgba(255,255,255,.45);font-size:12px;}
+.bigl .r em,.stg .row em{font-style:normal;color:#4FB3FF;font-weight:600;white-space:nowrap;}
+.probox{margin-top:12px;background:rgba(79,179,255,.07);border:0.5px solid rgba(79,179,255,.4);border-radius:10px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;}
+.probox p{margin:4px 0 0;color:rgba(255,255,255,.6);font-size:12.5px;line-height:1.5;}
+.probox a{color:#04182b;background:#4FB3FF;border-radius:8px;padding:7px 12px;font-weight:650;text-decoration:none;font-size:13px;white-space:nowrap;}
+.tag{background:#4FB3FF;color:#04182b;font-size:10.5px;font-weight:800;border-radius:5px;padding:2px 6px;letter-spacing:.04em;}
+.askbox{margin-top:10px;border:0.5px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 13px;font-size:13.5px;}
+.askbox p{margin:4px 0 10px;color:rgba(255,255,255,.6);font-size:12.5px;line-height:1.5;}
+.askbtns{display:flex;gap:8px;flex-wrap:wrap;}
+.askbtns label,.askbtns a{border-radius:8px;padding:7px 12px;font-weight:650;text-decoration:none;font-size:13px;cursor:pointer;}
+.askbtns label{background:#fff;color:#111;}
+.askbtns label.drag{background:#22E09A;}
+.askbtns input{display:none;}
+.askbtns a{color:rgba(255,255,255,.75);border:0.5px solid rgba(255,255,255,.25);}
+.str{display:flex;align-items:center;gap:10px;border-top:0.5px solid rgba(255,255,255,.07);padding:8px 0;font-size:13px;}
+.str i{width:10px;height:10px;border-radius:3px;flex:none;}
+.stl{flex:1;line-height:1.35;}
+.stl span{color:rgba(255,255,255,.45);font-size:12px;}
+.stl .gr{color:#FFB547;font-size:11.5px;}
+.str em{font-style:normal;color:rgba(255,255,255,.8);font-weight:600;white-space:nowrap;font-size:12.5px;}
+.ahead{margin-top:18px;}
+.stg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;}
+@media(max-width:820px){.stg{grid-template-columns:1fr;}}
+.sc{background:#131313;border:0.5px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;min-width:0;}
+.sh{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;}
+.sh i{width:9px;height:9px;border-radius:50%;display:inline-block;}
+.sn{font-size:13px;color:rgba(255,255,255,.7);margin-top:4px;}
+.sc p{font-size:12.5px;color:rgba(255,255,255,.55);line-height:1.5;margin:6px 0 8px;min-height:56px;}
+.stg .row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:0.5px solid rgba(255,255,255,.07);padding:8px 0;font-size:12.5px;cursor:pointer;}
+.stg .row > div{min-width:0;}
+.stg .row b,.stg .row span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.stg .row b{font-weight:600;}
+.stg .row span{color:rgba(255,255,255,.5);font-size:11.5px;}
+.stg .none{font-size:12.5px;color:rgba(255,255,255,.45);border-top:0.5px solid rgba(255,255,255,.07);padding-top:8px;}
+.nwfoot{margin-top:12px;font-size:13.5px;color:rgba(255,255,255,.65);}
+.nwfoot a{color:#22E09A;text-decoration:none;font-weight:600;}
+.src{font-size:11.5px;color:rgba(255,255,255,.35);margin-top:1.2rem;line-height:1.5;}
+
+.site-footer{border-top:0.5px solid var(--bdr);padding:2rem 1.5rem;text-align:center;}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem 1.15rem;margin-bottom:1rem;}
+.footer-links a{font-size:12.5px;color:var(--t2);text-decoration:none;}
+.footer-links a:hover{color:var(--grn);}
+.footer-copy{font-size:12px;color:var(--t3);}
+.footer-copy a{color:var(--t2);}
+/*social-css*/
+.footer-social{display:flex;justify-content:center;align-items:center;gap:16px;margin-bottom:1rem;}
+.footer-social a{display:inline-flex;color:var(--t3);text-decoration:none;}
+.footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
+.footer-social svg{width:17px;height:17px;display:block;}
+/*/social-css*/
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/"><img src="/logo.webp" alt="Verde Talent" class="logo-img"></a>
+  <div class="nav-groups" id="navGroups">
+    <div class="nav-group grn">
+      <div class="nav-group-label grn">Candidates</div>
+      <div class="nav-links">
+        <a href="/jobs.html">Find jobs</a>
+        <a href="/companies.html">Companies</a>
+        <a href="/professional-development.html">Training</a>
+      </div>
+    </div>
+    <div class="nav-group amb">
+      <div class="nav-group-label amb">Employers</div>
+      <div class="nav-links">
+        <a href="/resume-vault.html">Resume Vault</a>
+        <a href="/intelligence.html">Intelligence</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-label"></div>
+      <div class="nav-links">
+        <a href="/news.html">News</a>
+        <a href="/about.html">About</a>
+      </div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="signin-wrap">
+      <button type="button" class="btn btn-ghost" id="signinToggle">Sign in <i class="ti ti-chevron-down" style="font-size:11px;vertical-align:1px;"></i></button>
+      <div class="signin-menu" id="signinMenu">
+        <div class="si-label grn">Candidates</div>
+        <a href="/login.html">Sign in</a>
+        <div class="si-label amb">Employers</div>
+        <a href="/employer-login.html">Sign in</a>
+      </div>
+    </div>
+    <a href="/create-profile.html" style="text-decoration:none;"><button class="btn btn-ghost">Create profile</button></a>
+    <a href="/post-job.html" style="text-decoration:none;"><button class="btn btn-grn2">Post a job</button></a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
+  </div>
+</nav>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/intelligence.html">Intelligence</a><span class="sep">&rsaquo;</span><span aria-current="page">Project map</span></nav>
+  <h1>Where Clean Energy Is Being Built Next</h1>
+  <div class="updated">Updated December 4, 2026</div>
+  <p class="lede">Every solar, wind, battery storage and geothermal plant due to come online in the US by the end of 2028, by state, next to the jobs open there today. Construction crews, technicians and operators follow these projects, often months before the job ads appear.</p>
+  <div class="pills"><div class="pill"><span class="pill-n" style="color:#4FB3FF;">1,149</span><span class="pill-l">projects planned</span></div><div class="pill"><span class="pill-n" style="color:#4FB3FF;">162 GW</span><span class="pill-l">due online by end of 2028</span></div><div class="pill"><span class="pill-n" style="color:#4FB3FF;">48</span><span class="pill-l">states</span></div></div>
+  <div class="pm">
+    <div class="lcol"><div class="pm-card"><div class="grid" id="pmGrid"></div>
+      <div class="leg"><span>Planned capacity:</span><span><i style="background:#1c1c1c"></i>none</span><span><i style="background:#0f3d2c"></i>under 1 GW</span><span><i style="background:#126b4a"></i>1&ndash;3 GW</span><span><i style="background:#17a06c"></i>3&ndash;10 GW</span><span><i style="background:#22E09A"></i>10 GW+</span></div></div>
+      <div class="pm-card" id="pmSt"></div></div>
+    <div class="pm-card sp" id="pmSide" data-nosnippet></div>
+  </div>
+  <div class="ahead"><h2>Where hiring is happening now</h2><p class="lede" style="font-size:14px;margin:0 0 6px">Each project&#39;s construction stage, from the latest government update (October 2026). The stage tells you which jobs those projects are filling right now.</p>
+    <div class="stg" id="pmStage"></div>
+    <div class="nwfoot">Live near one of these? <a href="/create-profile.html?src=project-map-stage" onclick="if(typeof gtag==='function')gtag('event','project_map_profile_click',{from:'stage'})">Create a free profile</a> and get told when jobs open there.</div></div>
+  <p class="src">Projects: US Energy Information Administration, Form EIA-860M (October 2026 edition), solar, wind, battery storage and geothermal plants marked planned with an online date from Dec 2026 to December 2028. A project is one plant site, so solar and storage at the same site count once. 1 GW = 1,000 MW. Construction stages: October 2026 edition, compared with September 2026. Jobs: open roles on Verde Talent today. Planned dates often slip, and some projects are cancelled.</p>
+</div>
+<p class="data-updated" style="max-width:1180px;margin:0 auto;padding:0 1.5rem 2rem;font-size:12px;color:var(--t3);">Data updated December 4, 2026</p>
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="/jobs.html">Jobs</a>
+    <a href="/browse.html">Browse by Location</a>
+    <a href="/companies.html">Companies</a>
+    <a href="/intelligence.html">Intelligence</a>
+    <a href="/news.html">News</a>
+    <a href="/reports/">Reports</a>
+    <a href="/professional-development.html">Training</a>
+    <a href="/resume-vault.html">Resume Vault</a>
+    <a href="/about.html">About</a>
+    <a href="/press.html">Press</a>
+    <a href="/salaries.html">Salaries</a>
+    <a href="/careers.html">Career Profiles</a>
+    <a href="/apprenticeships.html">Apprenticeships</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/answers.html">Answers</a>
+    <a href="/hire.html">Hire Talent</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="/terms.html">Terms</a>
+  </div>
+  <!--social--><div class="footer-social">
+    <a href="https://www.linkedin.com/company/verde-talent/" rel="me noopener" target="_blank" aria-label="Verde Talent on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.22 8h4.56v14H.22V8zm7.44 0h4.37v1.92h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v7.45h-4.56v-6.6c0-1.58-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.49v6.71H7.66V8z"/></svg></a>
+    <a href="https://www.instagram.com/verde_talent/" rel="me noopener" target="_blank" aria-label="Verde Talent on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a>
+    <a href="https://www.facebook.com/verdetalent" rel="me noopener" target="_blank" aria-label="Verde Talent on Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 8h3V4h-3c-2.76 0-5 2.24-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.55.45-1 1-1z"/></svg></a>
+  </div><!--/social-->
+  <div class="footer-copy">&copy; 2026 Verde Talent &middot; <a href="mailto:contact@verdetalent.com">contact@verdetalent.com</a></div>
+</footer>
+<script>
+document.getElementById('navToggle').addEventListener('click', function(){
+  document.getElementById('navGroups').classList.toggle('open');
+});
+document.getElementById('signinToggle').addEventListener('click', function(e){
+  e.stopPropagation();
+  document.getElementById('signinMenu').classList.toggle('open');
+});
+document.addEventListener('click', function(){
+  document.getElementById('signinMenu').classList.remove('open');
+});
+</script>
+<script>window.PM={"end_year":2028,"prev_label":"September 2026","stages":{"now":{"n":82,"mw":11584,"top":[["Pelicans Jaw Hybrid Solar","Kern","CA","Solar + Storage",678],["Roseland Solar Project, LLC","Falls","TX","Solar",500],["GulfStar Power, LLC","Wharton","TX","Solar",452],["Panther Grove Wind, LLC","Woodford","IL","Wind",423],["Quantum BESS","Haskell","TX","Storage",422]]},"ground":{"n":22,"mw":3440,"top":[["Snowflake A Solar and BESS","Navajo","AZ","Solar + Storage",950],["CO Bar C Solar and BESS","Coconino","AZ","Solar + Storage",412],["Key Energy Storage","Fresno","CA","Storage",300],["Pinopolis BESS","Berkeley","SC","Storage",300],["Crimson Orchard Solar and BESS","Elmore","ID","Solar + Storage",200]]},"half":{"n":227,"mw":22136,"top":[["Bellefield 2 Solar & Energy Storage Farm","Kern","CA","Solar + Storage",1000],["Empire Wind 1","Kings","NY","Offshore wind",810],["Tehuacana Creek Solar","Navarro","TX","Solar",645],["Pioneer Clean Energy Center","Yuma","AZ","Solar + Storage",600],["Hecate Energy Cider Solar LLC","Genesee","NY","Solar",557]]}},"states":{"AL":{"n":"Alabama","p":10,"mw":{"Solar":871},"j":46,"big":[["Hillsboro Solar 3","Lawrence","Solar",200,"May 2027"],["Spring Valley Solar 2","Colbert","Solar",200,"Feb 2028"],["Lawrence County Solar","Lawrence","Solar",193,"Dec 2027"]],"stg":{"wait":[3,593],"now":[1,80],"ok":[6,197]}},"AK":{"n":"Alaska","p":0,"mw":{},"j":0,"big":[],"stg":{}},"AZ":{"n":"Arizona","p":27,"mw":{"Solar":4694,"Storage":5833},"j":96,"big":[["Snowflake A Solar and BESS","Navajo","Solar + Storage",950,"Aug 2027"],["CO Bar Solar and BESS","Coconino","Solar + Storage",800,"Dec 2027"],["Eagle Eye Solar and Storage","La Paz","Solar + Storage",800,"May 2028"]],"stg":{"build":[8,3062],"ground":[3,1387],"wait":[9,4963],"half":[7,1984],"now":[2,318]}},"AR":{"n":"Arkansas","p":9,"mw":{"Storage":250,"Solar":1729},"j":22,"big":[["Steel River Solar Phase 1","Mississippi","Solar + Storage",750,"Aug 2028"],["Chalk Bluff Solar","St Francis","Solar",450,"Jan 2027"],["Big Creek Solar LLC","Lee","Solar",400,"Jul 2027"]],"stg":{"build":[5,1890],"wait":[1,75],"ok":[3,15]}},"CA":{"n":"California","p":104,"mw":{"Solar":6979,"Storage":10613,"Wind":132},"j":528,"big":[["Bellefield 2 Solar & Energy Storage Farm","Kern","Solar + Storage",1000,"Dec 2026"],["Grace Energy Center","Riverside","Solar + Storage",1000,"Aug 2027"],["Haiwee Pumped Storage Project","Inyo","Storage",1000,"Jul 2028"]],"stg":{"half":[31,4205],"wait":[27,5710],"now":[15,2272],"ok":[13,3921],"build":[18,1612],"ground":[2,500]}},"CO":{"n":"Colorado","p":29,"mw":{"Wind":1041,"Storage":1598,"Solar":1888},"j":118,"big":[["Singing Grass Wind","Kit Carson","Wind",603,"Sep 2027"],["Pawnee Solar & BESS","Morgan","Solar + Storage",450,"Dec 2027"],["Cheyenne Ridge II","Cheyenne","Wind",438,"Jul 2027"]],"stg":{"build":[14,2366],"wait":[6,1096],"ok":[3,750],"now":[1,199],"half":[5,118],"ground":[4,14]}},"CT":{"n":"Connecticut","p":8,"mw":{"Storage":295,"Solar":289},"j":84,"big":[["Elevate Middletown","Middlesex","Storage",275,"Dec 2027"],["Broadleaf Solar","Hartford","Solar",200,"Apr 2028"],["Pure Hedge LLC","Windham","Solar + Storage",90,"Oct 2027"]],"stg":{"wait":[4,483],"build":[4,101]}},"DE":{"n":"Delaware","p":9,"mw":{"Solar":184,"Storage":12},"j":33,"big":[["Cedar Creek Solar","New Castle","Solar",114,"Jul 2028"],["Raceway Solar","Kent","Solar",50,"Jul 2027"],["ENGIE Solidago Solar Project - Hybrid","New Castle","Storage",12,"Jun 2027"]],"stg":{"wait":[4,132],"build":[2,54],"half":[3,9]}},"FL":{"n":"Florida","p":27,"mw":{"Storage":245,"Solar":1708},"j":40,"big":[["FRP Miller Solar","Duval","Solar + Storage",124,"Dec 2026"],["Powerline Energy Storage","Citrus","Storage",100,"Mar 2027"],["Turnpike Solar Plant","Osceola","Solar",75,"Feb 2027"]],"stg":{"build":[20,1478],"half":[5,316],"wait":[1,75],"ok":[1,75],"ground":[1,20]}},"GA":{"n":"Georgia","p":13,"mw":{"Solar":1307,"Storage":76},"j":20,"big":[["Rock House Solar","McDuffie","Solar",250,"Nov 2027"],["Conez Solar, LLC","Emanuel","Solar",150,"Jun 2027"],["Laurens Solar","Laurens","Solar",150,"Jun 2028"]],"stg":{"wait":[6,756],"ok":[4,372],"half":[3,255]}},"HI":{"n":"Hawaii","p":6,"mw":{"Storage":60,"Solar":78},"j":12,"big":[["AES Waiawa Phase 2 Solar","Honolulu","Solar + Storage",60,"Dec 2026"],["Kuihelani Phase 2","Maui","Solar",40,"Nov 2028"],["KRS I Anahola Solar Hybrid","Kauai","Storage",12,"Jul 2027"]],"stg":{"half":[2,62],"wait":[4,76]}},"ID":{"n":"Idaho","p":3,"mw":{"Solar":500,"Wind":359,"Storage":100},"j":2,"big":[["Blacks Creek Solar","Ada","Solar",400,"Jun 2027"],["Arco Wind and Solar Project","Bonneville","Wind",359,"Dec 2028"],["Crimson Orchard Solar and BESS","Elmore","Solar + Storage",200,"Apr 2027"]],"stg":{"half":[1,400],"ok":[1,359],"build":[1,200],"ground":[1,200]}},"IL":{"n":"Illinois","p":106,"mw":{"Wind":2014,"Storage":160,"Solar":1857},"j":198,"big":[["Illinois Generation LLC","Livingston","Wind",616,"Apr 2028"],["Panther Grove 2","Livingston","Wind",472,"Dec 2027"],["Panther Grove Wind, LLC","Woodford","Wind",423,"Dec 2026"]],"stg":{"ok":[12,963],"build":[35,956],"now":[10,627],"wait":[12,1136],"half":[37,344]}},"IN":{"n":"Indiana","p":15,"mw":{"Solar":2079,"Storage":20,"Wind":400},"j":86,"big":[["Mammoth Central II Solar Facility","Pulaski","Solar",300,"Dec 2026"],["Patoka Solar","Posey","Solar",250,"Sep 2027"],["Lake Trout Solar","Blackford","Solar",245,"Dec 2027"]],"stg":{"build":[3,580],"wait":[8,1319],"half":[1,200],"ok":[3,400],"ground":[1,180]}},"IA":{"n":"Iowa","p":10,"mw":{"Wind":252,"Solar":624,"Storage":545},"j":64,"big":[["Silver Queen Wind Farm","Crawford","Wind",252,"Oct 2028"],["Hawkeye Solar II, LLC","Clinton","Solar",250,"Mar 2028"],["Whispering Willow North","Franklin","Storage",200,"Dec 2028"]],"stg":{"wait":[3,702],"ok":[3,394],"build":[3,300],"now":[1,25]}},"KS":{"n":"Kansas","p":4,"mw":{"Wind":454,"Storage":75,"Solar":65},"j":22,"big":[["Pioneer Creek Wind, LLC","Ford","Wind",252,"Mar 2027"],["Plum Nellie Wind Farm LLC","Cloud","Wind",202,"Oct 2027"],["Boot Hill Energy Storage","Ford","Storage",75,"Dec 2028"]],"stg":{"half":[2,317],"wait":[1,202],"ok":[1,75]}},"KY":{"n":"Kentucky","p":13,"mw":{"Solar":1245,"Storage":125},"j":1,"big":[["AEUG Fleming Solar, LLC","Fleming","Solar",188,"May 2028"],["Weirs Creek","Hopkins","Solar",150,"May 2027"],["E W Brown","Mercer","Storage",125,"May 2027"]],"stg":{"build":[7,769],"half":[3,325],"ground":[1,120],"wait":[2,180],"ok":[1,96]}},"LA":{"n":"Louisiana","p":12,"mw":{"Solar":1611,"Storage":8},"j":75,"big":[["Singer Solar","Beauregard","Solar",300,"Mar 2027"],["Dolet Hills Solar","DeSoto","Solar",240,"Dec 2026"],["Hollis Creek Solar","Sabine","Solar",220,"May 2027"]],"stg":{"build":[3,310],"half":[3,667],"wait":[5,638],"ok":[1,4]}},"ME":{"n":"Maine","p":11,"mw":{"Solar":257,"Storage":15},"j":3,"big":[["Three Rivers Solar Power, LLC","Hancock","Solar",100,"Dec 2026"],["Warren Meadow Solar Station","Knox","Solar",74,"Mar 2028"],["Turner Meadow Solar Station","Androscoggin","Solar",20,"Dec 2028"]],"stg":{"now":[1,100],"ok":[6,142],"wait":[3,27],"half":[1,2]}},"MD":{"n":"Maryland","p":10,"mw":{"Solar":20},"j":21,"big":[["City of Bowie","Prince Georges","Solar",2,"Dec 2026"],["Dixon Lane CC","Carroll","Solar",2,"Dec 2026"],["NCBP Seven","Prince Georges","Solar",2,"Jan 2027"]],"stg":{"half":[9,16],"now":[1,2]}},"MA":{"n":"Massachusetts","p":17,"mw":{"Storage":658,"Solar":54},"j":247,"big":[["Energizar BESS","Suffolk","Storage",250,"Dec 2027"],["Taft BESS","Worcester","Storage",200,"Apr 2027"],["Salt Cod BESS","Bristol","Storage",168,"Dec 2028"]],"stg":{"wait":[4,430],"half":[6,241],"build":[4,26],"ok":[3,15]}},"MI":{"n":"Michigan","p":29,"mw":{"Solar":3706,"Storage":1102},"j":18,"big":[["Hecate Energy Sunfish Solar LLC","Calhoun","Solar",499,"Dec 2028"],["Sunfish Solar 2","Calhoun","Solar",360,"Dec 2026"],["Pine River Solar Park","Gratiot","Storage",225,"May 2027"]],"stg":{"wait":[3,769],"build":[14,2445],"half":[8,1067],"now":[2,370],"ok":[2,157]}},"MN":{"n":"Minnesota","p":18,"mw":{"Storage":826,"Wind":428,"Solar":174},"j":56,"big":[["Sherco BESS","Sherburne","Storage",600,"Nov 2027"],["Dodge County Wind","Dodge","Wind",228,"Dec 2027"],["Plum Creek","Cottonwood","Wind",200,"Dec 2028"]],"stg":{"build":[10,834],"ok":[4,339],"wait":[1,200],"half":[3,56]}},"MS":{"n":"Mississippi","p":10,"mw":{"Solar":1091,"Storage":370},"j":18,"big":[["Okolona Solar","Henderson","Solar + Storage",290,"Dec 2027"],["Greer Solar Plant","Washington","Solar",200,"Dec 2026"],["Penton Solar Plant","DeSoto","Solar",190,"Mar 2028"]],"stg":{"wait":[5,805],"now":[1,200],"half":[1,160],"build":[1,150],"ok":[2,146]}},"MO":{"n":"Missouri","p":9,"mw":{"Solar":1825,"Storage":436},"j":14,"big":[["Swan Solar","Bates","Solar",650,"Sep 2028"],["Beavertail Solar","Henry","Solar",400,"Apr 2027"],["Scopus Solar","Bollinger","Solar + Storage",400,"Dec 2027"]],"stg":{"build":[2,716],"half":[4,740],"wait":[2,800],"ok":[1,5]}},"MT":{"n":"Montana","p":2,"mw":{"Solar":200,"Storage":250},"j":1,"big":[["Anthelope Hills Solar Generation BESS","Beaverhead","Solar + Storage",400,"Dec 2027"],["Beartooth Energy Storage LLC","Yellowstone","Storage",50,"Dec 2027"]],"stg":{"wait":[2,450]}},"NE":{"n":"Nebraska","p":3,"mw":{"Solar":350,"Storage":50},"j":12,"big":[["Burt County Solar (Sandhills Energy)","Burt","Solar",250,"Oct 2028"],["Big Elk Solar","Washington","Solar",100,"Dec 2027"],["Steele Flats Energy Storage","Jefferson","Storage",50,"Dec 2026"]],"stg":{"build":[1,250],"wait":[1,100],"half":[1,50]}},"NV":{"n":"Nevada","p":15,"mw":{"Storage":2250,"Solar":3056,"Geothermal":26},"j":85,"big":[["Libra Solar","Lyon","Solar + Storage",1400,"Dec 2027"],["Purple Sage Energy Center","Clark","Solar + Storage",800,"Nov 2028"],["Southern Bighorn Solar Hybrid","Clark","Solar + Storage",600,"Jul 2028"]],"stg":{"build":[2,1414],"wait":[8,3077],"now":[3,527],"half":[2,313]}},"NH":{"n":"New Hampshire","p":0,"mw":{},"j":27,"big":[],"stg":{}},"NJ":{"n":"New Jersey","p":5,"mw":{"Storage":50,"Solar":8},"j":60,"big":[["Bayonne Energy Center","Hudson","Storage",50,"Aug 2027"],["NJ - CS Energy - Tabernacle Sands Solar","Burlington","Solar",3,"Dec 2026"],["Harrah's Atlantic City - POI 1 (Meeting","Atlantic","Solar",2,"Dec 2026"]],"stg":{"build":[2,52],"half":[2,5],"ok":[1,1]}},"NM":{"n":"New Mexico","p":21,"mw":{"Storage":778,"Solar":1471,"Wind":190},"j":28,"big":[["Foxtail Flats Solar, LLC","San Juan","Solar + Storage",250,"May 2027"],["Tip Top Solar Energy Center LLC","Lea","Solar",220,"Dec 2026"],["Star Light Energy Center","Valencia","Solar + Storage",200,"Dec 2026"]],"stg":{"build":[15,1459],"half":[1,220],"ok":[2,300],"ground":[1,196],"wait":[3,460]}},"NY":{"n":"New York","p":99,"mw":{"Wind":2303,"Solar":2909,"Storage":583},"j":99,"big":[["Sunrise Wind","Suffolk","Offshore wind",924,"Oct 2027"],["Empire Wind 1","Kings","Offshore wind",810,"Oct 2027"],["Hecate Energy Cider Solar LLC","Genesee","Solar",557,"Dec 2026"]],"stg":{"build":[34,1085],"half":[26,1851],"ok":[7,500],"wait":[28,2343],"now":[4,14]}},"NC":{"n":"North Carolina","p":29,"mw":{"Storage":398,"Solar":1312},"j":34,"big":[["Allen 2 BESS","Gaston","Storage",167,"Jul 2027"],["Black Walnut Solar, LLC","Jones","Solar + Storage",112,"Nov 2027"],["Timber Mill Solar","Jones","Solar + Storage",112,"Dec 2028"]],"stg":{"wait":[10,928],"ok":[2,153],"build":[9,499],"ground":[1,73],"half":[7,97],"now":[1,34]}},"ND":{"n":"North Dakota","p":6,"mw":{"Solar":295,"Wind":628,"Storage":240},"j":10,"big":[["Abercrombie Solar","Richland","Solar",295,"Aug 2028"],["New Salem Wind II","Morton","Wind",226,"Dec 2028"],["Red Butte Wind","Morton","Wind",202,"Dec 2027"]],"stg":{"wait":[4,923],"half":[2,240]}},"OH":{"n":"Ohio","p":19,"mw":{"Solar":2468,"Wind":297,"Storage":262},"j":155,"big":[["Harvey Solar","Licking","Solar",350,"Aug 2028"],["Yellow Wood Solar Energy LLC","Clinton","Solar",300,"Dec 2027"],["Firelands Wind","Huron","Wind",297,"May 2027"]],"stg":{"ok":[1,350],"build":[7,1262],"wait":[10,1216],"half":[1,200]}},"OK":{"n":"Oklahoma","p":7,"mw":{"Solar":1040,"Storage":350},"j":40,"big":[["High Spring Solar Energy","Muskogee","Solar",400,"Dec 2027"],["Roy Solar","Stephens","Solar",258,"Dec 2027"],["Twelvemile Solar 3","Mayes","Solar",200,"Dec 2026"]],"stg":{"wait":[2,550],"build":[4,640],"half":[1,200],"ground":[1,80]}},"OR":{"n":"Oregon","p":17,"mw":{"Storage":1693,"Solar":2493,"Wind":300},"j":16,"big":[["Sunstone Solar","Morrow","Solar + Storage",2400,"Dec 2027"],["Nolin Hills","Umatilla","Solar + Wind",600,"Dec 2027"],["Obsidian Solar Center","Lake","Solar",400,"Dec 2028"]],"stg":{"wait":[6,3852],"build":[4,408],"ok":[2,159],"half":[3,45],"now":[2,22]}},"PA":{"n":"Pennsylvania","p":57,"mw":{"Solar":1853,"Storage":21},"j":116,"big":[["Firefly Solar PA","Lawrence","Solar",402,"Dec 2027"],["Mineral Basin Solar Power","Clearfield","Solar",402,"Dec 2028"],["MPG Solar","Centre","Solar",162,"Jul 2028"]],"stg":{"wait":[10,1164],"ok":[10,350],"build":[35,338],"now":[1,20],"ground":[1,3],"half":[1,2]}},"RI":{"n":"Rhode Island","p":1,"mw":{"Solar":4},"j":7,"big":[["Hope Solar One","Providence","Solar",4,"Jul 2028"]],"stg":{"wait":[1,4]}},"SC":{"n":"South Carolina","p":22,"mw":{"Storage":375,"Solar":1315},"j":36,"big":[["Pinopolis BESS","Berkeley","Storage",300,"Sep 2027"],["Big Fork Solar","Barnwell","Solar + Storage",150,"May 2027"],["SR Cordova","Orangeburg","Solar",100,"Dec 2027"]],"stg":{"build":[1,300],"ground":[1,300],"ok":[16,1139],"wait":[4,202],"half":[1,50]}},"SD":{"n":"South Dakota","p":1,"mw":{"Solar":99},"j":2,"big":[["Grant Solar, LLC","McCook","Solar",99,"Jun 2027"]],"stg":{"build":[1,99],"ground":[1,99]}},"TN":{"n":"Tennessee","p":10,"mw":{"Solar":542,"Storage":20},"j":8,"big":[["SR Tullahoma","Moore","Solar",200,"Apr 2027"],["SR Copeland","Cumberland","Solar",110,"Dec 2027"],["SR Durhamville","Haywood","Solar",66,"Dec 2027"]],"stg":{"half":[4,347],"ok":[5,195],"build":[1,20]}},"TX":{"n":"Texas","p":232,"mw":{"Storage":19184,"Solar":30566,"Wind":3929},"j":434,"big":[["Clear Fork Creek Solar and BESS SLF","Wilson","Solar + Storage",1200,"Mar 2027"],["Sunscape Renewable Energy","Nueces","Solar + Storage",1000,"Oct 2028"],["Gigawatt Solar","Parker","Solar",773,"Aug 2028"]],"stg":{"build":[41,9198],"wait":[108,27110],"half":[29,5344],"ok":[22,5519],"now":[32,6508],"ground":[1,102]}},"UT":{"n":"Utah","p":9,"mw":{"Storage":1256,"Solar":1186,"Geothermal":88},"j":22,"big":[["Intermountain Pumped Storage Project","Millard","Storage",1000,"Jul 2028"],["Notch Peak Solar LLC","Millard","Solar",324,"Sep 2028"],["Milford Solar Phase II","Beaver","Solar",310,"Sep 2027"]],"stg":{"wait":[3,1416],"ok":[1,324],"half":[1,310],"build":[3,394],"now":[1,86]}},"VT":{"n":"Vermont","p":5,"mw":{"Solar":92,"Storage":16},"j":0,"big":[["Panton","Addison","Solar",50,"Dec 2028"],["Fair Haven Solar","Rutland","Solar",20,"Mar 2028"],["Shaftsbury Solar","Bennington","Solar",20,"Dec 2028"]],"stg":{"wait":[2,70],"ok":[1,20],"build":[2,18]}},"VA":{"n":"Virginia","p":38,"mw":{"Wind":2640,"Solar":1936,"Storage":190},"j":23,"big":[["Coastal Virginia Offshore Wind (CVOW) Commercial Project","","Offshore wind",2640,"Jan 2027"],["Rocky Run Solar","Brunswick","Solar",300,"Jan 2028"],["Axton Solar","Henry","Solar",201,"Sep 2028"]],"stg":{"build":[11,2948],"wait":[18,1013],"half":[5,497],"ground":[1,160],"ok":[4,309]}},"WA":{"n":"Washington","p":7,"mw":{"Storage":685,"Solar":690},"j":15,"big":[["Royal Slope","Grant","Solar + Storage",520,"Oct 2027"],["Greenwater BESS","Pierce","Storage",200,"Mar 2027"],["Centralia Battery Energy Storage System","Thurston","Storage",200,"Dec 2028"]],"stg":{"ok":[2,660],"half":[2,330],"wait":[2,360],"now":[1,25]}},"WV":{"n":"West Virginia","p":6,"mw":{"Storage":150,"Solar":323},"j":100,"big":[["Parks Valley Energy LLC","Hampshire","Storage",150,"Dec 2027"],["Rippon Energy Facility","Jefferson","Solar",117,"Mar 2028"],["Bedington Energy Facility, LLC","Berkeley","Solar",100,"Oct 2028"]],"stg":{"wait":[5,356],"ok":[1,117]}},"WI":{"n":"Wisconsin","p":26,"mw":{"Solar":3327,"Storage":224,"Wind":67},"j":7,"big":[["Vista Sands Solar","Portage","Solar",1182,"Dec 2028"],["Elk Creek Solar","Dunn","Solar + Storage",375,"Dec 2028"],["Koshkonong Solar Energy Center LLC","Dane","Solar",300,"Dec 2026"]],"stg":{"wait":[16,2337],"half":[3,551],"build":[3,407],"now":[2,155],"ok":[2,168],"ground":[1,6]}},"WY":{"n":"Wyoming","p":3,"mw":{"Solar":765,"Storage":600,"Wind":6},"j":9,"big":[["Cowboy Solar I","Laramie","Solar + Storage",800,"Mar 2028"],["Cowboy Solar II","Laramie","Solar + Storage",565,"Dec 2027"],["Two Rivers Wind Facility","Carbon","Wind",6,"Oct 2028"]],"stg":{"wait":[2,806],"ok":[1,565]}},"DC":{"n":"District of Columbia","p":0,"mw":{},"j":3,"big":[],"stg":{}}}};</script>
+<script>
+(function(){
+var D=window.PM,S=D.states;
+var POS={AK:[0,0],ME:[0,11],WI:[1,6],VT:[1,10],NH:[1,11],WA:[2,1],ID:[2,2],MT:[2,3],ND:[2,4],MN:[2,5],IL:[2,6],MI:[2,7],NY:[2,9],MA:[2,10],OR:[3,1],NV:[3,2],WY:[3,3],SD:[3,4],IA:[3,5],IN:[3,6],OH:[3,7],PA:[3,8],NJ:[3,9],CT:[3,10],RI:[3,11],CA:[4,1],UT:[4,2],CO:[4,3],NE:[4,4],MO:[4,5],KY:[4,6],WV:[4,7],VA:[4,8],MD:[4,9],DE:[4,10],AZ:[5,2],NM:[5,3],KS:[5,4],AR:[5,5],TN:[5,6],NC:[5,7],SC:[5,8],DC:[5,9],OK:[6,4],LA:[6,5],MS:[6,6],AL:[6,7],GA:[6,8],HI:[7,0],TX:[7,4],FL:[7,9]};
+var C={Solar:"#FFB547",Storage:"#4FB3FF",Wind:"#22E09A",Geothermal:"#E26D5A"};
+var SS=[["now","Finishing now","Operators and technicians","#22E09A"],["half","Past halfway","Technicians within months","#4FB3FF"],["build","Under construction","Construction crews and electricians","#FFB547"],["ok","Approved, not started","Crews once building starts","#8a8a8a"],["wait","Waiting on permits","Not hiring yet","#3a3a3a"]];
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function gw(s){var t=0;for(var k in S[s].mw)t+=S[s].mw[k];return t/1000;}
+function bin(g){return g<=0?0:g<1?1:g<3?2:g<10?3:4;}
+function fmt(g){return g>=10?Math.round(g):g>=1?g.toFixed(1):g.toFixed(2);}
+function where(county,st){return (county?esc(county)+" County":"Offshore")+(st?", "+st:"");}
+var g=document.getElementById("pmGrid"),h="";
+for(var r=0;r<8;r++)for(var c=0;c<12;c++){var k=null;for(var s in POS)if(POS[s][0]===r&&POS[s][1]===c)k=s;
+ h+=k&&S[k]?'<button type="button" class="tile b'+bin(gw(k))+'" data-s="'+k+'" aria-label="'+esc(S[k].n)+': '+fmt(gw(k))+' GW planned">'+k+(gw(k)>0?'<small>'+fmt(gw(k))+'</small>':'')+'</button>':'<div></div>';}
+g.innerHTML=h;
+function hand(f){
+  var lab=document.getElementById("pmUpLabel");if(lab)lab.textContent="Opening "+f.name+"…";
+  if(typeof gtag==="function")gtag("event","hub_resume_pick",{page:"project-map"});
+  var done=false,fin=function(x){if(!done){done=true;location.href="/create-profile.html?src=project-map"+(x||"");}};
+  setTimeout(function(){fin("");},2500);
+  try{var q=indexedDB.open("vt-handoff",1);
+    q.onupgradeneeded=function(){q.result.createObjectStore("files");};
+    q.onerror=function(){fin("");};
+    q.onsuccess=function(){try{var tx=q.result.transaction("files","readwrite");
+      tx.objectStore("files").put({file:f,at:Date.now()},"resume");
+      tx.oncomplete=function(){fin("&resume=handoff");};tx.onerror=function(){fin("");};}catch(e){fin("");}};
+  }catch(e){fin("");}
+}
+function show(s,user){var d=S[s],G=gw(s);
+ [].forEach.call(g.children,function(t){t.classList.toggle("sel",t.dataset&&t.dataset.s===s);});
+ var bar="",key="";["Solar","Storage","Wind","Geothermal"].forEach(function(k){var v=d.mw[k]||0;if(!v)return;bar+='<span style="flex:'+v+';background:'+C[k]+'"></span>';key+='<span><i style="background:'+C[k]+'"></i>'+k+' '+fmt(v/1000)+' GW</span>';});
+ var big=d.big.map(function(b){return '<div class="r"><div><b>'+esc(b[0])+'</b><br><span>'+where(b[1])+' &middot; '+esc(b[2])+' &middot; online '+esc(b[4])+'</span></div><em>'+b[3].toLocaleString()+' MW</em></div>';}).join("");
+ var more=d.p-d.big.length,late="";
+ document.getElementById("pmSide").innerHTML='<h3>'+esc(d.n)+'</h3><div class="sub">'+(d.p?d.p.toLocaleString()+' project'+(d.p>1?'s':'')+' &middot; '+fmt(G)+' GW due online by the end of '+D.end_year+'<br>'+d.j.toLocaleString()+' open clean energy jobs on Verde Talent today':'No planned solar, wind, storage or geothermal plants on record. '+d.j.toLocaleString()+' open clean energy jobs on Verde Talent today.')+'</div>'
+  +(bar?'<div class="mix">'+bar+'</div><div class="mixk">'+key+'</div>':'')
+  +(big?'<div class="bigl"><div class="cap">Biggest projects</div>'+big+'</div>':'')
+  +(more>0?'<div class="probox"><div><span class="tag">Pro</span> <b>'+more+' more '+esc(d.n)+' project'+(more>1?'s':'')+'</b><p>Every owner and online date, which dates slipped, and who&rsquo;s building the most.</p></div><a href="/intelligence.html#pro" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'project_map_pro_click\',{state:\''+s+'\'})">See all '+d.p+' &rarr;</a></div>':'')
+  +'<div class="askbox"><b>Get told when jobs open near these projects</b><p>Create a free profile with your state and skills. You get an email when matching roles open in '+esc(d.n)+', and employers hiring there can find you.</p><div class="askbtns"><label id="pmDrop"><input type="file" accept=".pdf,.doc,.docx" id="pmResume" aria-label="Upload your resume"/><span id="pmUpLabel">Upload resume</span></label><a href="/create-profile.html?src=project-map-manual&amp;manual=1" onclick="if(typeof gtag===\'function\')gtag(\'event\',\'hub_manual_click\',{page:\'project-map\'})">No resume? Fill it in</a></div></div>';
+ var inp=document.getElementById("pmResume"),dz=document.getElementById("pmDrop");
+ inp.addEventListener("change",function(){if(inp.files[0])hand(inp.files[0]);});
+ ["dragenter","dragover"].forEach(function(e){dz.addEventListener(e,function(v){v.preventDefault();dz.classList.add("drag");});});
+ ["dragleave","drop"].forEach(function(e){dz.addEventListener(e,function(){dz.classList.remove("drag");});});
+ dz.addEventListener("drop",function(v){v.preventDefault();var f=v.dataTransfer.files[0];if(f)hand(f);});
+ var bs=d.stg||{},tm=0;SS.forEach(function(x){tm+=(bs[x[0]]||[0,0])[1];});
+ document.getElementById("pmSt").innerHTML=tm?'<div class="cap" style="margin-bottom:8px">'+esc(d.n)+' by construction stage</div><div class="mix" style="height:12px">'+SS.map(function(x){var v=(bs[x[0]]||[0,0])[1];return v?'<span style="flex:'+v+';background:'+x[3]+'"></span>':'';}).join("")+'</div>'+SS.map(function(x){var v=bs[x[0]]||[0,0];return '<div class="str"><i style="background:'+x[3]+'"></i><div class="stl"><b>'+x[1]+'</b>'+(x[0]==="build"&&bs.ground?' <span class="gr">'+bs.ground[0]+' broke ground this month</span>':'')+'<br><span>'+x[2]+'</span></div><em>'+(v[0]?v[0]+' &middot; '+fmt(v[1]/1000)+' GW':'&ndash;')+'</em></div>';}).join(""):'<div class="cap">'+esc(d.n)+'</div><p style="font-size:13px;color:rgba(255,255,255,.5);margin:6px 0 0">No projects due online by the end of '+D.end_year+'.</p>';
+ if(user&&typeof gtag==="function")gtag("event","project_map_state",{state:s});
+}
+g.addEventListener("click",function(e){var t=e.target.closest(".tile");if(t)show(t.dataset.s,true);});
+var SG=[["now","Finishing now","Built and waiting to switch on. This is when plant operators and technicians get hired.","#22E09A"],["ground","Just broke ground","Started construction since "+(D.prev_label||"last month")+". This is when construction crews, electricians and site staff get hired.","#FFB547"],["half","Past halfway","More than half built. Crews are at their peak, and technician hiring usually starts within a few months.","#4FB3FF"]];
+document.getElementById("pmStage").innerHTML=SG.map(function(x){var d=D.stages[x[0]];return '<div class="sc"><div class="sh"><i style="background:'+x[3]+'"></i>'+x[1]+'</div><div class="sn"><b>'+d.n+'</b> project'+(d.n===1?'':'s')+(d.n?' &middot; '+fmt(d.mw/1000)+' GW':'')+'</div><p>'+x[2]+'</p>'+(d.top.length?d.top.map(function(r){return '<div class="row" data-s="'+r[2]+'"><div><b>'+esc(r[0])+'</b><span>'+where(r[1],r[2])+' &middot; '+esc(r[3])+'</span></div><em>'+r[4].toLocaleString()+' MW</em></div>';}).join(""):'<div class="none">'+(x[0]==="ground"&&!D.prev_label?'Shown from next month, once two editions can be compared.':'None right now.')+'</div>')+'</div>';}).join("");
+document.getElementById("pmStage").addEventListener("click",function(e){var r=e.target.closest(".row");if(r&&S[r.dataset.s]){show(r.dataset.s,true);window.scrollTo({top:g.getBoundingClientRect().top+scrollY-80,behavior:"smooth"});}});
+show("TX");
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://verdetalent.com/project-map.html", "name": "Project map", "dateModified": "2026-12-04", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://verdetalent.com/"}, {"@type": "ListItem", "position": 2, "name": "Intelligence", "item": "https://verdetalent.com/intelligence.html"}, {"@type": "ListItem", "position": 3, "name": "Project map", "item": "https://verdetalent.com/project-map.html"}]}}</script>
+</body>
+</html>

@@ -1120,6 +1120,7 @@ const SIGNUP_SOURCE = (function signupSource() {
   if (src === 'job-page-fit') return 'job_page';
   if (src.startsWith('hub-')) return 'browse_page';
   if (src.startsWith('apprenticeships')) return 'apprenticeships';
+  if (src.startsWith('project-map')) return 'project-map';
   if (src.startsWith('home-') || q.get('resume') === 'handoff') return 'homepage';
   if (q.get('utm_medium') === 'alerts') return 'alerts_prompt';
   if (q.get('ref')) return 'referral';

@@ -169,7 +169,7 @@ footer a{color:var(--t3);text-decoration:none;}
 /* Tabs: Explore (the national picture, for everyone) and Your markets (what they follow). */
 /* Explore and Your markets as two large buttons, green when selected - the same treatment as
    the role page's views, so it is obvious there are two sides to this page. */
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1.4rem;}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.4rem;}
 a.tab{text-decoration:none;}
 .tab{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--bdr2);
 border-radius:14px;padding:14px 16px;cursor:pointer;color:var(--t2);font-family:var(--font-sans);
@@ -182,7 +182,7 @@ background:rgba(255,255,255,.06);color:var(--t2);}
 .tab[aria-selected="true"]{background:rgba(34,224,154,.1);border-color:#22E09A;box-shadow:0 0 0 1px #22E09A inset;}
 .tab[aria-selected="true"] .ic{background:#22E09A;color:#052e1e;}
 .tab[aria-selected="true"] small{color:var(--t2);}
-@media (max-width:640px){.tabs{gap:6px;}.tab{padding:9px 10px;gap:8px;}.tab .ic{width:28px;height:28px;font-size:15px;}
+@media (max-width:640px){.tabs{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));}.tab{padding:9px 10px;gap:8px;}.tab .ic{width:28px;height:28px;font-size:15px;}
   .tab small{display:none;}.tab b{font-size:12.5px;}}
 .pane[hidden]{display:none;}
 .panehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:1rem;}
@@ -1146,6 +1146,7 @@ function start(){
     <div class="tabs" role="tablist">
       <button class="tab" data-pane="explore" role="tab"><span class="ic"><i class="ti ti-world"></i></span><span><b>Explore</b><small>the national picture, then a sector, state or role</small></span></button>
       <a class="tab" href="employer-intelligence.html"><span class="ic"><i class="ti ti-search"></i></span><span><b>Role deep dive</b><small>pay, competitors and the place, for one role</small></span></a>
+      <a class="tab" href="employer-intel-projects.html"><span class="ic"><i class="ti ti-solar-panel"></i></span><span><b>Projects</b><small>every plant being built, its stage and owner</small></span></a>
       <button class="tab" data-pane="mine" role="tab"><span class="ic"><i class="ti ti-eye"></i></span><span><b>Your markets</b><small>the roles and markets you follow</small></span></button>
     </div>
     <div class="pane" data-pane="explore" id="explore"></div>
