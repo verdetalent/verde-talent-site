@@ -81,6 +81,11 @@ const DAILY_COOLDOWN_HOURS = 20;
 const MAX_FOLLOW_JOBS_PER_COMPANY = 5;
 const MAX_FOLLOW_COMPANIES_PER_EMAIL = 5;
 const MAX_JOBS_PER_SEARCH = 5;
+// "Being built near you" (right-hand column): big projects from the monthly EIA filings
+// (the Pro project data, intel_dataset part 'projects') near the person's city.
+const PROJECT_MILES = 100;
+const PROJECT_MIN_MW = 20;
+const MAX_PROJECTS = 3;
 
 // deno-lint-ignore no-explicit-any
 const SM = (globalThis as any).VTSearchMatch as {
@@ -155,6 +160,7 @@ interface Candidate {
   last_job_alert_sent_at?: string | null;
   last_job_alert_watermark?: string | null;
   alerts_paused_until?: string | null;
+  last_projects_edition?: string | null;
 }
 
 // Zero-commitment signup from create-profile.html's "get emailed when new
@@ -927,6 +933,62 @@ async function fetchIntelStat(): Promise<string | null> {
   }
 }
 
+// ---- Being built near you -------------------------------------------------
+// Projects come from the same data as the Pro Projects page (written nightly by
+// export_project_map_to_verde_talent.py, pushed by push_intel_to_supabase.py). Only
+// three stages are worth a job seeker's attention now: finishing (operators and
+// technicians), just broke ground (crews and electricians) and past halfway
+// (technicians next). Owners stay out - they're part of Pro.
+interface NearProject { plant: string; st: string; mw: number; t: string; stage: string; ground: boolean; ll: LatLon; miles?: number }
+let PROJECTS: NearProject[] = [];
+let PROJECTS_EDITION = "";
+
+async function loadProjects(): Promise<void> {
+  try {
+    const { data, error } = await supabaseAdmin.from("intel_dataset").select("data").eq("part", "projects").maybeSingle();
+    if (error || !data) return;
+    // deno-lint-ignore no-explicit-any
+    const P = (data as any).data?.projects;
+    if (!P?.by || !P.edition) return;
+    const out: NearProject[] = [];
+    // deno-lint-ignore no-explicit-any
+    for (const [st, rows] of Object.entries(P.by as Record<string, any[]>)) {
+      for (const r of rows) {
+        if (!r.ll || r.mw < PROJECT_MIN_MW) continue;
+        if (!(r.stage === "now" || r.stage === "half" || r.ground)) continue;
+        out.push({ plant: r.plant, st, mw: r.mw, t: r.t || "", stage: r.stage, ground: !!r.ground, ll: r.ll });
+      }
+    }
+    PROJECTS = out;
+    PROJECTS_EDITION = String(P.edition);
+  } catch (err) {
+    console.error("Could not load projects (non-fatal, no near-you column):", err);
+  }
+}
+
+const PROJECT_SECTORS = ["solar", "wind", "storage", "geothermal"];
+const projectRank = (p: NearProject) => (p.stage === "now" ? 0 : p.ground ? 1 : 2);
+
+// Up to 3 projects in the person's own sectors within 100 miles of their city, once per
+// monthly edition. Nothing without a city point (a bare state is too coarse to say
+// "84 mi"), or when their sectors are only ones projects don't cover (Grid, EV).
+function nearbyProjects(candidate: Candidate): NearProject[] {
+  if (!PROJECTS.length || candidate.last_projects_edition === PROJECTS_EDITION) return [];
+  // No sectors picked at all = they never narrowed it, so every project type counts.
+  const picked = (candidate.sectors || []).map((s) => String(s).toLowerCase());
+  const sectors = picked.length ? picked.filter((s) => PROJECT_SECTORS.includes(s)) : PROJECT_SECTORS;
+  if (!sectors.length) return [];
+  const place = parsePersonLocation(candidate.location);
+  if (!place.point) return [];
+  const here = place.point as LatLon;
+  return PROJECTS
+    .filter((p) => sectors.some((s) => p.t.toLowerCase().includes(s)))
+    .map((p) => ({ ...p, miles: haversineMiles(here, p.ll) }))
+    .filter((p) => (p.miles as number) <= PROJECT_MILES)
+    .sort((a, b) => projectRank(a) - projectRank(b) || (a.miles as number) - (b.miles as number))
+    .slice(0, MAX_PROJECTS);
+}
+
 function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -982,21 +1044,35 @@ ${bodyHtml}
 // jarring than a header with nothing under it.
 const SIDE_LABEL = "font-size:11px;font-weight:700;color:#9CA3AF;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px;";
 
-function withSidebar(mainHtml: string, news: NewsItem[], intelStat: string | null): string {
+function projectsHtml(projects: NearProject[]): string {
+  if (!projects.length) return "";
+  const stage = (p: NearProject) => p.stage === "now"
+    ? `<span style="color:#0B7A55;font-weight:700;">Finishing now</span>: operators and technicians`
+    : p.ground
+      ? `<span style="color:#8A5A00;font-weight:700;">Broke ground</span>: crews get hired now`
+      : `<span style="color:#1F5FA8;font-weight:700;">Past halfway</span>: technicians next`;
+  return `
+          <div style="${SIDE_LABEL}">Being built near you</div>
+          ${projects.map((p) => `<div style="margin-bottom:12px;"><div style="font-size:12.5px;font-weight:600;color:${INK};line-height:1.4;">${escapeHtml(p.plant.replace(/,?\s+(LLC|L\.L\.C\.?|Inc\.?|LP)$/i, ""))}</div><div style="font-size:11.5px;color:${MUTED};line-height:1.45;">${Math.round(p.mw).toLocaleString("en-US")} MW &middot; ${Math.round(p.miles || 0)} mi<br/>${stage(p)}</div></div>`).join("")}
+          <a href="${SITE_ORIGIN}/project-map.html?src=alert-email" style="font-size:11.5px;color:${GRN};text-decoration:none;font-weight:600;">Project map →</a>`;
+}
+
+function withSidebar(mainHtml: string, news: NewsItem[], intelStat: string | null, projects: NearProject[] = []): string {
+  const nearHtml = projectsHtml(projects);
   const newsHtml = news.length === 0 ? "" : `
-          <div style="${SIDE_LABEL}">In the news</div>
+          <div style="${SIDE_LABEL}${nearHtml ? "margin-top:24px;" : ""}">In the news</div>
           ${news.map((item) => `<div style="margin-bottom:14px;"><a href="${escapeHtml(item.link)}" style="font-size:12.5px;font-weight:600;color:${INK};text-decoration:none;line-height:1.4;display:block;">${escapeHtml(item.title)}</a></div>`).join("")}
           <a href="${SITE_ORIGIN}/news.html" style="font-size:11.5px;color:${GRN};text-decoration:none;font-weight:600;">More news →</a>`;
   const intelHtml = !intelStat ? "" : `
-          <div style="${SIDE_LABEL}${newsHtml ? "margin-top:24px;" : ""}">Industry intel</div>
+          <div style="${SIDE_LABEL}${newsHtml || nearHtml ? "margin-top:24px;" : ""}">Industry intel</div>
           <div style="font-size:12.5px;color:${INK};line-height:1.5;margin-bottom:8px;">${escapeHtml(intelStat)}</div>
           <a href="${SITE_ORIGIN}/intelligence.html" style="font-size:11.5px;color:${GRN};text-decoration:none;font-weight:600;">See full dashboard →</a>`;
-  if (!newsHtml && !intelHtml) return mainHtml;
+  if (!nearHtml && !newsHtml && !intelHtml) return mainHtml;
   return `
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
       <tr>
         <td class="vt-main-col" valign="top" width="66%" style="padding-right:20px;">${mainHtml}</td>
-        <td class="vt-side-col" valign="top" width="34%" style="border-left:1px solid ${BORDER};padding-left:20px;">${newsHtml}${intelHtml}
+        <td class="vt-side-col" valign="top" width="34%" style="border-left:1px solid ${BORDER};padding-left:20px;">${nearHtml}${newsHtml}${intelHtml}
         </td>
       </tr>
     </table>`;
@@ -1083,7 +1159,7 @@ function payLinkHtml(candidate: Candidate): string {
     </table>`;
 }
 
-function buildEmailHtml(candidate: Candidate, sections: EmailSection[], news: NewsItem[], intelStat: string | null, cadence: "daily" | "weekly"): string {
+function buildEmailHtml(candidate: Candidate, sections: EmailSection[], news: NewsItem[], intelStat: string | null, cadence: "daily" | "weekly", projects: NearProject[] = []): string {
   const firstName = candidate.first_name || "there";
   const unsubscribeUrl = `${SUPABASE_URL}/functions/v1/unsubscribe-job-alerts?token=${candidate.unsubscribe_token}`;
   const showVisa = candidate.work_authorization === "needs_sponsorship";
@@ -1121,7 +1197,7 @@ function buildEmailHtml(candidate: Candidate, sections: EmailSection[], news: Ne
     <p style="margin:0 0 4px;font-size:16px;font-weight:700;color:${INK};">Hi ${escapeHtml(firstName)},</p>
     <p style="margin:0 0 20px;font-size:14px;color:${MUTED};line-height:1.5;">Here ${total === 1 ? "'s a new role" : "are " + total + " new roles"} for you on Verde Talent ${when}.</p>`;
 
-  const mainContent = withSidebar(jobsColumn, news, intelStat);
+  const mainContent = withSidebar(jobsColumn, news, intelStat, projects);
 
   return emailShell(`${total} new job${total === 1 ? "" : "s"} for you on Verde Talent`, greeting + mainContent, unsubscribeUrl);
 }
@@ -1323,7 +1399,7 @@ Deno.serve(async (req) => {
     }
     // Same deal for the intel stat - null just drops that sidebar section.
     // Geo data likewise: without it, matching runs at state level only.
-    const [intelStat, paidJobs] = await Promise.all([fetchIntelStat(), fetchPaidJobs(), loadGeoData()]);
+    const [intelStat, paidJobs] = await Promise.all([fetchIntelStat(), fetchPaidJobs(), loadGeoData(), loadProjects()]);
     const geo = { cities: CITY_GEO, zip3: ZIP3_GEO };
 
     // What counts as new. The site's job feed is republished once a day (the
@@ -1349,7 +1425,7 @@ Deno.serve(async (req) => {
 
     let candQuery = supabaseAdmin
       .from("candidates")
-      .select("id, email, first_name, sectors, headline, experience, location, relocation, work_authorization, skills, years_experience, salary_min, unsubscribe_token, last_job_alert_sent_at, last_job_alert_watermark, alert_frequency, availability, alerts_paused_until")
+      .select("id, email, first_name, sectors, headline, experience, location, relocation, work_authorization, skills, years_experience, salary_min, unsubscribe_token, last_job_alert_sent_at, last_job_alert_watermark, alert_frequency, availability, alerts_paused_until, last_projects_edition")
       .eq("email_job_alerts", true)
       .not("email", "is", null);
     if (only) candQuery = candQuery.ilike("email", only.replace(/[%_\\]/g, (c) => "\\" + c));
@@ -1380,6 +1456,7 @@ Deno.serve(async (req) => {
     let dailySent = 0;
     let followJobs = 0;
     let searchJobs = 0;
+    let nearShown = 0;
     // deno-lint-ignore no-explicit-any
     const previews: any[] = [];
 
@@ -1463,12 +1540,15 @@ Deno.serve(async (req) => {
       const subject = subjectFor(sections);
       // City coordinates for "near you" (cached across candidates); prepare() then picks them up.
       await FIT.loadPlaces(FIT.prepare(candidate));
-      const html = buildEmailHtml(candidate, sections, newsItems, intelStat, cadence);
+      const near = nearbyProjects(candidate);
+      if (near.length) nearShown++;
+      const html = buildEmailHtml(candidate, sections, newsItems, intelStat, cadence, near);
       if (dryRun) {
         if (only || previews.length < 10) {
           previews.push({
             candidate: candidate.id, cadence, subject,
             sections: sections.map((s) => ({ kind: s.kind, title: s.title, jobs: s.jobs.length })),
+            projects: near.map((p) => `${p.plant} (${p.stage}${p.ground ? ", ground" : ""}, ${Math.round(p.miles || 0)} mi)`),
             ...(only ? { html } : {}),
           });
         }
@@ -1493,7 +1573,10 @@ Deno.serve(async (req) => {
 
       await supabaseAdmin
         .from("candidates")
-        .update({ last_job_alert_sent_at: now.toISOString(), last_job_alert_watermark: feedWatermark || null })
+        .update({
+          last_job_alert_sent_at: now.toISOString(), last_job_alert_watermark: feedWatermark || null,
+          ...(near.length ? { last_projects_edition: PROJECTS_EDITION } : {}),
+        })
         .eq("id", candidate.id);
       sent++;
       if (cadence === "daily") dailySent++;
@@ -1585,6 +1668,7 @@ Deno.serve(async (req) => {
         daily_sent: dailySent,
         follow_jobs: followJobs,
         search_jobs: searchJobs,
+        near_projects_shown: nearShown,
         skipped_no_match: skippedNoMatch,
         skipped_suppressed: skippedSuppressed,
         failed,
