@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -261,7 +289,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Bloom Energy&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Bloom Energy&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#4FB3FF66;color:#4FB3FF;background:#4FB3FF1a;">Hydrogen</span></div>
-  <div class="visa-note"><i class="ti ti-world"></i><span>Bloom Energy had 43 H-1B visa petitions approved in FY2026 (USCIS). This posting doesn't say whether this role sponsors. <a href="/browse/visa-sponsorship-jobs.html">Visa sponsorship jobs</a></span></div>
+  
   
   <div class="jp-fit" id="jpFit" hidden></div>
   <script type="application/json" id="vt-job">{"job_title": "Faclities Project Manager", "company": "Bloom Energy", "location": "Newark, DE", "region": "US", "sector_buckets": ["Hydrogen"], "job_category": "Project/Program Management", "seniority_level": "Manager+", "work_style": "On-site", "is_remote": false, "salary_annual_max": 187600.0}</script>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Bloom Energy&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Visa history</b><span>Bloom Energy: 43 H-1B approvals in FY2026 <span class="js-co" title="U.S. government (USCIS) data on the company. This posting doesn&#39;t say whether this role sponsors.">company-wide, not this posting</span></span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>Our team at Bloom Energy embraces the unprecedented opportunity to change the way companies utilize energy. Our technology empowers businesses and communities to take charge of their energy. Our energy platform has three key value propositions: resiliency, sustainability, and predictability. We provide infrastructure that is flexible for the evolving net zero ecosystem. We have deployed more than 30,000 fuel cell modules since our first commercial shipments in 2009, sending energy platforms to data centers, hospitals, manufacturing facilities, biotechnology facilities, major retail stores, financial institutions, telecom facilities, utilities, and other critical infrastructure customers around the world.</p><p>Our mission is to make clean, reliable energy affordable globally. We never stop striving to improve our technology, to expand and improve our company performance, and to develop and support the many talented employees that serve our mission!</p><p>We are looking for a Facilities Project Manager to join our team in one of today’s most exciting technologies. This role will report to VP, Global Facilities and will be based in Newark, DE. This is a fully on-site, in office role</p><p><strong>Role and Responsibilities:</strong></p><p><strong>Capital Project &amp; Program Leadership</strong></p><ul><li>Lead planning, design, construction, and occupancy activities for large-scale facilities capital projects.</li><li>Manage multiple concurrent projects ranging from office renovations to major warehouse, distribution, and manufacturing support facilities with investments exceeding $10 million in construction value.</li><li>Establish project scope, budgets, schedules, execution strategies, and governance frameworks.</li><li>Monitor project performance and ensure alignment with business objectives.</li><li>Identify, escalate, and mitigate project risks.</li></ul><p><strong>Consultant &amp; Contractor Management</strong></p><ul><li>Manage external consultants, architects, engineers, contractors, and service providers. Review project deliverables, schedules, budgets, and construction activities. Coordinate stakeholder expectations and ensure accountability across project teams. Support contractor selection, procurement activities, and contract administration. Drive project execution and issue resolution throughout the project lifecycle.</li></ul><p><strong>Stakeholder Engagement &amp; Business Partnership</strong></p><ul><li>Partner with Facilities, Real Estate, Engineering, Procurement, Finance, Operations, Environmental Health &amp; Safety, and business leaders. Translate project impacts into business outcomes and actionable recommendations. Present project updates, business cases, risks, and recommendations to leadership. Facilitate alignment across diverse stakeholder groups. Ensure projects support long-term enterprise and operational strategies.</li></ul><p><strong>Governance, Planning &amp; Continuous Improvement</strong></p><ul><li>Support capital planning, portfolio management, and investment prioritization activities. Develop project controls, reporting tools, and governance processes. Promote best practices in project delivery, cost management, and risk mitigation.Support workplace modernization, facility optimization, and operational excellence initiatives.Drive continuous improvement efforts that enhance project execution, governance, and facilities engineering processes.Promote Caterpillar standards for safety, quality, sustainability, compliance, and financial stewardship.Share knowledge and mentor others through technical leadership and best-practice development.</li></ul><p><strong>Skills and Experience:</strong>·</p><ul><li>Bachelor&#39;s degree or equivalent years of experience required·</li><li>Experience in Plant/Facility Engineering and managing construction projects·</li><li>10+ years of project management experience·</li><li>Experienced with energy management and environmentally sustainable construction and operation</li></ul><p>#BEI2024</p><p><strong>Salary Ranges:</strong></p><p>$130,400.00 - $187,600.00</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/9e750c79cd8adc58f622.html"><span class="more-job-t">Senior Equipment Engineer</span><span class="more-job-m">Bloom Energy &middot; Newark, DE</span></a><a class="more-job" href="/jobs/7dfea4309c60c51f3fc1.html"><span class="more-job-t">Manufacturing Engineering Intern</span><span class="more-job-m">Bloom Energy &middot; Newark, DE</span></a><a class="more-job" href="/jobs/16b99cd983f457c8ea29.html"><span class="more-job-t">Senior Staff Field Quality Engineer</span><span class="more-job-m">Bloom Energy &middot; Newark, DE</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/hydrogen-project-program-management-salary.html">What hydrogen project &amp; program management roles pay</a><a class="more-chip" href="/jobs.html?sector=Hydrogen&amp;location=Delaware">All hydrogen jobs in Delaware</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Bloom Energy&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h"><i class="ti ti-map-pin"></i>In Newark, DE</div><a class="rc-k" href="#nearby">Clean energy jobs within 60 miles</a><a class="rc-big" href="#nearby">90</a><div class="rc-t">from 9 employers, including Bloom Energy, Trinity Solar, Paradise Energy Solutions</div><a class="rc-more" href="#nearby">See jobs near Newark &rarr;</a></div><div class="rc-card"><div class="rc-h">Bloom Energy hiring</div><div class="rc-big rc-mid up">Hiring more</div><div class="rc-t">109 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/bloom-energy.html">All Bloom Energy jobs &rarr;</a></div><div class="rc-src">Visa history: USCIS H-1B Employer Data Hub. Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h" id="nearby">Jobs near Newark</div><div class="more-jobs"><a class="more-job" href="/jobs/66749b82831689fd17c4.html"><span class="more-job-t">Sr Project Const Manager - Underground Distribution</span><span class="more-job-m">Exelon &middot; BERWYN, PA &middot; 31 mi &middot; $90,400.00/Yr</span></a><a class="more-job" href="/jobs/4e383519a2711e1950f2.html"><span class="more-job-t">Assistant Project Manager</span><span class="more-job-m">Solar Landscape &middot; Baltimore, MD &middot; 56 mi &middot; USD 70,000 - 90,000 (per year salary)</span></a><a class="more-job" href="/jobs/4ebc8705b98f891d51bd.html"><span class="more-job-t">Training Supervisor - Electric Distribution</span><span class="more-job-m">Exelon &middot; Newark, DE &middot; $96,800.00/Yr</span></a><a class="more-job" href="/jobs/4995c5fb40f9b15c888f.html"><span class="more-job-t">Sales - Entry Level</span><span class="more-job-m">Trinity Solar &middot; Pennsville, NJ &middot; 8 mi &middot; $68000 - $120000 / year</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/hydrogen-project-program-management-salary.html">What hydrogen project &amp; program management roles pay</a><a class="more-chip" href="/jobs.html?sector=Hydrogen&amp;location=Delaware">All hydrogen jobs in Delaware</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

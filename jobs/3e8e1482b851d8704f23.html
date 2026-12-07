@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -261,7 +289,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Nextpower (formerly Nextracker)&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Nextpower (formerly Nextracker)&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#22E09A66;color:#22E09A;background:#22E09A1a;">Solar</span><span class="tag">Excel</span></div>
-  <div class="visa-note"><i class="ti ti-world"></i><span>Nextpower (formerly Nextracker) had 38 H-1B visa petitions approved in FY2026 (USCIS). This posting doesn't say whether this role sponsors. <a href="/browse/visa-sponsorship-jobs.html">Visa sponsorship jobs</a></span></div>
+  
   
   <div class="jp-fit" id="jpFit" hidden></div>
   <script type="application/json" id="vt-job">{"job_title": "Quality Engineering Administrator", "company": "Nextpower (formerly Nextracker)", "location": "TN", "region": "US", "sector_buckets": ["Solar"], "job_category": "Engineering", "seniority_level": "Individual Contributor", "work_style": "On-site", "is_remote": false, "skills": ["Excel"]}</script>
@@ -276,8 +304,11 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Nextpower (formerly Nextracker)&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Visa history</b><span>Nextpower (formerly Nextracker): 38 H-1B approvals in FY2026 <span class="js-co" title="U.S. government (USCIS) data on the company. This posting doesn&#39;t say whether this role sponsors.">company-wide, not this posting</span></span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>Job Description:</strong></p><p>Quality Engineering Administrator</p><p>Job Description</p><p><strong>Role summary.</strong>The Quality Engineering Administrator supports the effective operation of NX quality processes by coordinating non-conformance activity, maintaining controlled records and performance metrics, and supporting product qualification documentation. The role works across engineering, manufacturing, project teams, suppliers, and customers to keep quality issues moving from documentation through resolution and closure.</p><p><strong>Key Responsibilities</strong></p><p>·    Administer Non-Conformance Reports (NCRs) in the Arena quality management system, including intake, documentation, routing, follow-up, and closure coordination with responsible stakeholders.</p><p>·    Coordinate email correspondence, meetings, and calls with internal teams, suppliers, and customers to gather facts, clarify requirements, and move NCR actions toward resolution.</p><p>·    Maintain accurate NCR response-time, aging, and cycle-time metrics; prepare bi-weekly status updates for the supervisor and concise reports for leadership when requested.</p><p>·    Support structured corrective and preventive action using the 8D methodology. Track action owners, due dates, evidence, effectiveness checks, and cycle-time improvement opportunities.</p><p>·    Maintain and control quality documents, procedures, and records in designated document-management systems; support product lifecycle and product database administration as assigned.</p><p>·    Prepare meeting agendas and comprehensive minutes for quality reviews and cross-functional calls; document decisions, actions, owners, and due dates.</p><p>·    Use quality tools and lean principles to support data gathering, problem solving, process monitoring, and continuous improvement.</p><p>·    Escalate overdue, high-risk, or unresolved quality matters to the NX Quality Manager or supervisor in accordance with established procedures.</p><p><strong>Decision-Making Authority</strong></p><p>Works independently on routine assignments and can manage non-routine tasks with appropriate guidance. May make recommendations and decisions within the team that affect other functions. Authorized to represent NX in completing quality documentation and maintaining records that demonstrate conformance to engineering specifications and applicable quality requirements. Escalates matters requiring technical disposition, customer commitment, or policy interpretation to the NX Quality Manager or designated leader.</p><p><strong>Working Relationships and Supervision</strong></p><p>Receives general direction for routine work and more detailed direction for new assignments. Works closely with quality, engineering, manufacturing, project teams, suppliers, and customers. Does not normally supervise employees; may advise colleagues, share process guidance, and review or edit quality records as assigned.</p><p><strong>Required Qualifications</strong></p><p>·    Bachelor’s degree in engineering, quality, or a related technical field.</p><p>·    0–3 years of experience in quality, engineering, manufacturing, supplier quality, or a related administrative role; relevant internship or equivalent experience may be considered.</p><p>·    Working knowledge of quality practices, corrective action, the 8D problem-solving method, the seven basic quality tools, and lean or Lean Six Sigma concepts.</p><p>·    Proficiency with Microsoft Office, especially Excel, Word, and PowerPoint, including preparation of clear technical and leadership reports.</p><p>·    Strong organization and attention to detail, with the ability to manage records, actions, and deadlines accurately.</p><p>·    Clear, tactful written and verbal communication skills and the ability to work effectively with people across functions and organizations.</p><p>·    Self-directed approach, sound judgment, and willingness to seek information and resolve ambiguity.</p><p><strong>Preferred Qualifications</strong></p><p>·    Experience with Arena or another electronic quality management system (eQMS).</p><p>·    Exposure to PPAP, FAI, document control, supplier corrective action, or product lifecycle management.</p><p><strong>Physical and Work Requirements</strong></p><p>Work is primarily performed using a computer and may involve extended periods of sitting or standing. Occasional lifting of parts or materials weighing up to 25 pounds may be required.</p><p><strong>How We Work</strong></p><p>We value intense collaboration, passionate customer focus, thoughtful and disciplined execution, continuous improvement, and a strong drive to deliver results.</p><p>At Nextpower, we are driving the global energy transition with an integrated clean energy technology platform that combines intelligent structural, electrical, and digital solutions for utility-scale power plants. Our comprehensive portfolio enables faster project delivery, higher performance, and greater reliability, helping our customers capture the full value of solar power. Our talented worldwide teams are redefining how solar power plants are designed, built, and operated every day with smart technology, data-driven insights, and advanced automation. Together, we’re building the foundation for the world’s next generation of clean energy infrastructure.</p><p>Nextpower is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees.</p><p><strong>**We are Nextpower</strong>**</p></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Nextpower (formerly Nextracker)&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Nextpower (formerly Nextracker) hiring</div><div class="rc-t">86 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/nextpower-formerly-nextracker.html">All Nextpower (formerly Nextracker) jobs &rarr;</a></div><div class="rc-src">Visa history: USCIS H-1B Employer Data Hub. Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
   <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/feea026eccf7f2df7f59.html"><span class="more-job-t">Lead Project Engineer</span><span class="more-job-m">Nextpower (formerly Nextracker) &middot; TN</span></a><a class="more-job" href="/jobs/ba1cee7c76edc7c0fca7.html"><span class="more-job-t">Sr Supplier Quality Engineer, Inverter and Battery Technology</span><span class="more-job-m">Nextpower (formerly Nextracker) &middot; TN</span></a><a class="more-job" href="/jobs/5b78565b7642f63bd8cb.html"><span class="more-job-t">Sr. Manager, Global Demand Planning</span><span class="more-job-m">Nextpower (formerly Nextracker) &middot; TN</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/solar-engineering-salary.html">What solar engineering roles pay</a><a class="more-chip" href="/careers/solar-engineering.html">What solar engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Solar&amp;location=Tennessee">All solar jobs in Tennessee</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

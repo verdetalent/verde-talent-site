@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -260,7 +288,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <span><i class='ti ti-calendar'></i>Posted Nov 11, 2026</span>
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Eos Energy&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Eos Energy&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
-  <div><span class="tag sector" style="border-color:#FFB54766;color:#FFB547;background:#FFB5471a;">Storage</span><span class="tag">PMP</span><span class="tag">energy storage systems</span></div>
+  <div><span class="tag sector" style="border-color:#FFB54766;color:#FFB547;background:#FFB5471a;">Storage</span><span class="tag">energy storage systems</span></div>
   
   
   <div class="jp-fit" id="jpFit" hidden></div>
@@ -276,8 +304,11 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Eos Energy&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Certifications</b><span>PMP</span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>About Eos Energy Enterprises</strong></p><p>Eos Energy Enterprises, Inc. is accelerating the shift to American energy independence with positively ingenious solutions that transform how the world stores power. Our breakthrough Znyth™ aqueous zinc battery was designed to overcome the limitations of conventional lithium-ion technology. It is safe, scalable, efficient, sustainable, manufactured in the U.S., and the core of our innovative systems that today provides utility, industrial, and commercial customers with a proven, reliable energy storage alternative for 3 to 12-hour applications. Eos was founded in 2008 and is headquartered in Edison, New Jersey. For more information about Eos (NASDAQ: EOSE), visit eose.com.</p><p><strong>Overall Summary</strong></p><p>As a Launch Coordinator, you will be the orchestrator of new product introductions (NPIs), ensuring that battery and energy storage systems smoothly transition from design through development into full-scale production. You’ll be the nerve center connecting engineering, manufacturing, quality, and supply chain teams to meet technical, timeline, and cost targets during each launch phase.</p><p>You’ll be at the center of innovation and execution—bridging technical development with operational reality to make next-gen energy solutions a manufacturing success. If you&#39;re passionate about launch excellence and thrive in fast-paced, collaborative environments, we want you on our team.</p><p><strong>Location:</strong>Hybrid in Pittsburgh, Pennsylvania</p><p><strong>Responsibilities</strong></p><p>Program Coordination</p><ul><li>Lead cross-functional activities for new product and process launches</li><li>Develop detailed launch schedules, track milestone progress, and identify risks and mitigation plans</li></ul><p>Manufacturing Readiness</p><ul><li>Coordinate line readiness, including tooling, fixtures, training, and process validation</li><li>Support ramp-up planning and the successful handoff to manufacturing teams</li><li>Supplier &amp; Material Planning</li><li>Collaborate with sourcing and supply chain teams to ensure supplier readiness and material availability</li><li>Coordinate with supply chain teams to manage pre-production procurement strategies and timing</li><li>Process Documentation &amp; Compliance</li><li>Ensure process work instructions, control plans, and standard operating procedures are defined and documented</li><li>Support compliance to quality standards and regulatory requirements during launch</li><li>Issue Resolution &amp; Continuous Improvement</li><li>Track and triage launch-related issues, drive resolution with responsible teams</li><li>Capture lessons learned and implement improvements for future launches</li><li>Stakeholder Communication</li><li>Act as the central point for communication of launch status, risks, and progress across departments</li><li>Create clear and concise reports for leadership reviews</li></ul><p><strong>Education/Qualifications:</strong></p><ul><li>Bachelor’s degree in Engineering, Operations, or related field</li><li>Five (5+) or more years experience in manufacturing or manufacturing program coordination, preferably in the battery, automotive, or electronics sectors</li><li>Relevant certification(s) such as Project Management Professional (PMP) preferred.</li></ul><p><strong>Knowledge, Skills, and Abilities:</strong></p><ul><li>Familiarity with product development lifecycle and NPI frameworks</li><li>Strong organizational and project management skills</li><li>Excellent communication and problem-solving abilities</li><li>Comfortable working within an entrepreneurial, “roll-up your sleeves” environment</li><li>Self-starter who will anticipate challenges and work proactively to solve issues</li><li>Highly motivated with demonstrated experience managing projects in a fast-paced, deadline-oriented work environment</li><li>Experience with manufacturing systems, ERP, PLM, and documentation tools</li><li>Experience in launching high-power or high-energy-density systems</li><li>Knowledge of Lean Manufacturing principles</li></ul><p><strong>Travel</strong></p><ul><li>Local Travel</li><li>Overnight/North America Travel: Less than 10%</li></ul><p><strong>Working Conditions</strong></p><ul><li>Office Environment - Must be able to remain in a stationary position 50% of the time and occasionally move about inside the office to access file cabinets, office machinery, etc.  Required to have close visual acuity to perform an activity such as: preparing and analyzing data and figures; transcribing; viewing a computer terminal; extensive reading. May be required to exert up to 25 pounds of force occasionally to lift, carry, push, pull or otherwise move objects, including the human body.</li></ul></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Eos Energy&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Eos Energy hiring</div><div class="rc-t">19 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/eos-energy.html">All Eos Energy jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
   <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/80159c05c3ba755de673.html"><span class="more-job-t">Legal Operations Manager</span><span class="more-job-m">Eos Energy &middot; Location not listed</span></a><a class="more-job" href="/jobs/e4e69adc3829d7c44c7b.html"><span class="more-job-t">Manager, Materials</span><span class="more-job-m">Eos Energy &middot; Location not listed</span></a><a class="more-job" href="/jobs/35670dbf80804a3cdfc9.html"><span class="more-job-t">Project Engineer II</span><span class="more-job-m">Eos Energy &middot; Location not listed</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/battery-storage-salary.html">What battery storage roles pay</a><a class="more-chip" href="/jobs.html?sector=Storage">All battery storage jobs</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

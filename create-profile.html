@@ -218,6 +218,12 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 .vis-employer{margin:-2px 0 11px;}
 .vis-employer input{width:100%;background:#1A1A1A;border:0.5px solid var(--bdr2);border-radius:7px;padding:6px 9px;font-size:12px;color:var(--t1);outline:none;font-family:var(--font-sans);}
 .vis-sub{font-size:11px;color:var(--t3);margin:-4px 0 10px;line-height:1.45;}
+.sfold-sum{list-style:none;cursor:pointer;}
+.sfold-sum::-webkit-details-marker{display:none;}
+.sfold:not([open]) .prefs-title,.sfold:not([open]) .links-title,.sfold:not([open]) .vis-title{margin-bottom:0;}
+.sfold-chev{font-size:15px;color:var(--t3);transition:transform .15s;flex-shrink:0;margin-left:6px;}
+.sfold[open] .sfold-chev{transform:rotate(180deg);}
+.sfold-sum:focus-visible{outline:2px solid var(--grn);outline-offset:4px;border-radius:6px;}
 .sidebar .visibility-card{border-top:2px solid rgba(255,255,255,0.22);}
 .sidebar .prefs-title,.sidebar .links-title,.sidebar .vis-title{display:flex;align-items:center;gap:6px;}
 .prefs-card{background:#121212;border:0.5px solid rgba(255,255,255,0.11);border-top:2px solid rgba(255,181,71,0.4);border-radius:14px;padding:1.1rem;}
@@ -256,6 +262,9 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 .tog.on::after{right:3px;}
 .tog.off::after{left:3px;}
 .btn-grn{background:var(--grn);color:#052e1e;border:none;padding:10px 22px;border-radius:9px;font-size:14px;font-weight:500;cursor:pointer;width:100%;font-family:var(--font-sans);}
+.btn-grn-ghost{background:transparent;color:var(--grn);border:1px solid rgba(34,224,154,0.55);padding:10px 22px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--font-sans);white-space:nowrap;}
+.btn-grn-ghost:hover{background:rgba(34,224,154,0.08);border-color:var(--grn);}
+.btn-grn-ghost:disabled{opacity:.6;cursor:default;}
 .btn-ghost{background:none;border:0.5px solid var(--bdr2);color:var(--t2);padding:10px 18px;border-radius:9px;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;font-family:var(--font-sans);}
 .form-actions{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-top:0.5px solid var(--bdr);max-width:1180px;margin:0 auto;}
 .lite-alert-section{max-width:1180px;margin:0 auto;padding:0 1.5rem 1.75rem;}
@@ -272,6 +281,9 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 .lite-alert-note{font-size:12px;margin-top:10px;min-height:14px;}
 @media (max-width:600px){.lite-alert-form{flex-direction:column;}.lite-alert-form input,.lite-alert-form select,.lite-alert-form button{width:100%;}}
 .submit-note{font-size:11px;color:var(--t3);margin-top:8px;text-align:center;}
+/* Phones only (2026-12-07): a second Create button after the last section, so nobody scrolls back up. */
+.submit-bottom{display:none;}
+@media (max-width:820px){.submit-bottom{display:block;margin-top:4px;}}
 @media (max-width:820px){.body,.body.pre-import{grid-template-columns:1fr;}.sidebar{position:static;}}
 .site-footer{border-top:0.5px solid var(--bdr,rgba(255,255,255,0.08));padding:2rem 1.5rem;text-align:center;}
 .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem 1.15rem;margin-bottom:1rem;}
@@ -389,9 +401,9 @@ document.addEventListener('click', function(){
         <div class="submit-note" id="submitNote">Creates your login and saves your profile. You can edit anything later from your dashboard.</div>
       </div>
     </div>
-    <div class="form-section after-import">
-      <div class="fs-title"><i class="ti ti-user"></i>Basic information</div>
-      <div class="section-summary" id="basicInfoSummary" style="display:none;"><div class="ss-text" id="basicInfoSummaryText"></div><button type="button" class="ss-edit" onclick="expandSection('basicInfoSummary','basicInfoDetail')">Edit</button></div>
+    <details class="form-section fold after-import" id="basicFold">
+      <summary class="fold-sum"><span class="fs-title"><i class="ti ti-user"></i>Basic information <span class="fold-hint" id="basicHint">Name required</span></span><i class="ti ti-chevron-down fold-chev"></i></summary>
+      <div class="fold-body">
       <div id="basicInfoDetail">
       <div class="form-row">
         <div class="field"><label for="inp-first">First name</label><input type="text" id="inp-first" placeholder="Jamie" autocomplete="given-name"/></div>
@@ -410,10 +422,11 @@ document.addEventListener('click', function(){
         </div>
       </div>
       </div>
-    </div>
-    <div class="form-section after-import">
-      <div class="fs-title"><i class="ti ti-briefcase"></i>Work experience</div>
-      <div class="section-summary" id="expSummary" style="display:none;"><div class="ss-text" id="expSummaryText"></div><button type="button" class="ss-edit" onclick="expandSection('expSummary','expDetail')">Edit</button></div>
+      </div>
+    </details>
+    <details class="form-section fold after-import" id="expFold">
+      <summary class="fold-sum"><span class="fs-title"><i class="ti ti-briefcase"></i>Work experience <span class="fold-hint" id="expHint">Optional</span></span><i class="ti ti-chevron-down fold-chev"></i></summary>
+      <div class="fold-body">
       <div id="expDetail">
       <div class="exp-years" id="expYears" aria-live="polite" style="display:none;"></div>
       <div id="expList"><div class="empty-note" id="expEmpty">No experience added yet.</div></div>
@@ -424,10 +437,11 @@ document.addEventListener('click', function(){
       </div>
       <button type="button" class="add-btn" onclick="toggleForm('expForm',true)"><i class="ti ti-plus" style="font-size:15px;"></i> Add experience</button>
       </div>
-    </div>
-    <div class="form-section after-import">
-      <div class="fs-title"><i class="ti ti-school"></i>Education</div>
-      <div class="section-summary" id="eduSummary" style="display:none;"><div class="ss-text" id="eduSummaryText"></div><button type="button" class="ss-edit" onclick="expandSection('eduSummary','eduDetail')">Edit</button></div>
+      </div>
+    </details>
+    <details class="form-section fold after-import" id="eduFold">
+      <summary class="fold-sum"><span class="fs-title"><i class="ti ti-school"></i>Education <span class="fold-hint" id="eduHint">Optional</span></span><i class="ti ti-chevron-down fold-chev"></i></summary>
+      <div class="fold-body">
       <div id="eduDetail">
       <div id="eduList"><div class="empty-note" id="eduEmpty">No education added yet.</div></div>
       <div class="add-form" id="eduForm">
@@ -437,7 +451,8 @@ document.addEventListener('click', function(){
       </div>
       <button type="button" class="add-btn" onclick="toggleForm('eduForm',true)"><i class="ti ti-plus" style="font-size:15px;"></i> Add education</button>
       </div>
-    </div>
+      </div>
+    </details>
     <details class="form-section fold after-import" id="sectorsFold">
       <summary class="fold-sum"><span class="fs-title"><i class="ti ti-solar-panel"></i>Sectors you work in <span class="fold-hint" id="sectorsHint">Optional</span></span><i class="ti ti-chevron-down fold-chev"></i></summary>
       <div class="fold-body">
@@ -476,8 +491,8 @@ document.addEventListener('click', function(){
       <span class="opt-pill">Optional</span>
       <div class="opt-head-text"><b>You can skip everything in this column.</b> It helps employers find you, and you can fill it in or change it any time from your dashboard.</div>
     </div>
-    <div class="prefs-card">
-      <div class="prefs-title"><i class="ti ti-settings"></i>Your preferences<span class="opt-tag">optional</span></div>
+    <details class="prefs-card sfold">
+      <summary class="sfold-sum"><div class="prefs-title"><i class="ti ti-settings"></i>Your preferences<span class="opt-tag">optional</span><i class="ti ti-chevron-down sfold-chev"></i></div></summary>
       <div class="prefs-sub">Help employers understand what you're looking for</div>
       <div class="pf"><label id="ws-pills-label">Work style</label><div class="ws-pills" id="wsPills" role="group" aria-labelledby="ws-pills-label">
         <button type="button" class="ws-pill" data-ws="Remote">Remote</button>
@@ -490,16 +505,16 @@ document.addEventListener('click', function(){
       <div class="pf"><label for="pf-veteran">U.S. military service</label><select id="pf-veteran"><option value="">Prefer not to say</option><option value="veteran">Veteran</option><option value="transitioning">Currently serving or transitioning out</option><option value="no">No military service</option></select><small class="pf-hint">Optional. Many clean energy employers actively recruit veterans.</small></div>
       <div class="pf"><label for="pf-sal-min">Target salary range (USD/yr)</label><div class="salary-row"><input type="number" id="pf-sal-min" placeholder="Min" step="5000" aria-label="Minimum target salary"/><span>—</span><input type="number" id="pf-sal-max" placeholder="Max" step="5000" aria-label="Maximum target salary"/></div></div>
       <div class="pf"><label for="pf-avail">Availability</label><select id="pf-avail"><option>Actively looking</option><option>Open to opportunities</option><option>Not currently looking</option></select></div>
-    </div>
-    <div class="links-card">
-      <div class="links-title"><i class="ti ti-link"></i>Links<span class="opt-tag">optional</span></div>
+    </details>
+    <details class="links-card sfold">
+      <summary class="sfold-sum"><div class="links-title"><i class="ti ti-link"></i>Links<span class="opt-tag">optional</span><i class="ti ti-chevron-down sfold-chev"></i></div></summary>
       <div class="links-sub">Add any that you have</div>
       <div class="link-row"><i class="ti ti-brand-linkedin"></i><label for="link-linkedin" class="sr-only">LinkedIn URL</label><input type="text" id="link-linkedin" placeholder="linkedin.com/in/you" autocomplete="url"/></div>
       <div class="link-row"><i class="ti ti-world"></i><label for="link-site" class="sr-only">Personal website URL</label><input type="text" id="link-site" placeholder="yoursite.com" autocomplete="url"/></div>
       <div class="link-row"><i class="ti ti-brand-github"></i><label for="link-github" class="sr-only">GitHub URL</label><input type="text" id="link-github" placeholder="github.com/username" autocomplete="url"/></div>
-    </div>
-    <div class="visibility-card">
-      <div class="vis-title">Visibility<span class="opt-tag">defaults are fine</span></div>
+    </details>
+    <details class="visibility-card sfold">
+      <summary class="sfold-sum"><div class="vis-title"><i class="ti ti-eye"></i>Visibility<span class="opt-tag">defaults are fine</span><i class="ti ti-chevron-down sfold-chev"></i></div></summary>
       <div class="vis-sub">As set, employers can find your profile. Change any of this later.</div>
       <div class="vis-row"><span style="color:var(--t2);">Open to recruiters</span><button type="button" class="tog on" data-vis="recruiters"></button></div>
       <div class="vis-row"><span style="color:var(--t2);">Show salary range</span><button type="button" class="tog on" data-vis="salary"></button></div>
@@ -511,7 +526,11 @@ document.addEventListener('click', function(){
       </div>
       <div class="vis-row"><span style="color:var(--t2);">Profile searchable</span><button type="button" class="tog on" data-vis="searchable"></button></div>
       <div class="vis-row"><span style="color:var(--t2);">Email me weekly job matches</span><button type="button" class="tog on" data-vis="jobAlerts"></button></div>
-    </div>
+    </details>
+  </div>
+  <div class="submit-bottom after-import">
+    <button type="button" class="btn-grn" id="submitBtnBottom">Create my profile →</button>
+    <div class="submit-note" id="submitNoteBottom" aria-live="polite"></div>
   </div>
 </div>
 <div class="lite-alert-section" id="job-alerts" style="scroll-margin-top:90px;">
@@ -525,7 +544,7 @@ document.addEventListener('click', function(){
       <input type="text" id="lead-title" placeholder="Job title (e.g. Solar Design Engineer)" autocomplete="organization-title" required aria-required="true"/>
       <label for="lead-location" class="sr-only">Location</label>
       <input type="text" id="lead-location" placeholder="City, State, or ZIP" autocomplete="postal-code" required aria-required="true" aria-describedby="lead-location-hint"/>
-      <button type="button" class="btn-grn" id="leadSubmitBtn" style="width:auto;padding:10px 20px;flex-shrink:0;">Get job alerts →</button>
+      <button type="button" class="btn-grn-ghost" id="leadSubmitBtn" style="width:auto;padding:10px 20px;flex-shrink:0;">Get job alerts →</button>
     </div>
     <div id="lead-location-hint" style="font-size:11.5px;color:var(--t3);margin-top:8px;">Outside the US? Enter your city and country.</div>
     <div class="lite-alert-sectors" id="leadSectors">
@@ -617,17 +636,22 @@ function fillIfEmpty(id, value) {
 // Sections nothing was parsed into (Account password, preferences, links
 // if empty, visibility) stay expanded exactly as before - this only ever
 // collapses what real data was actually found for.
+// Basic information, work experience and education are folded panels (2026-12-07): shut
+// until someone opens them, so the page reads as short. What the resume filled shows in
+// green in the panel header.
+const SECTION_FOLDS = { basicInfoSummary: ['basicFold', 'basicHint'], expSummary: ['expFold', 'expHint'],
+                        eduSummary: ['eduFold', 'eduHint'] };
 function collapseSection(summaryId, detailId, text) {
-  const detail = document.getElementById(detailId);
-  const summary = document.getElementById(summaryId);
-  if (!detail || !summary) return;
-  detail.style.display = 'none';
-  document.getElementById(summaryId + 'Text').textContent = text;
-  summary.style.display = 'flex';
+  const f = SECTION_FOLDS[summaryId];
+  if (!f) return;
+  const hint = document.getElementById(f[1]);
+  hint.textContent = text;
+  hint.classList.add('set');
+  document.getElementById(f[0]).open = false;
 }
 function expandSection(summaryId, detailId) {
-  document.getElementById(detailId).style.display = '';
-  document.getElementById(summaryId).style.display = 'none';
+  const f = SECTION_FOLDS[summaryId];
+  if (f) document.getElementById(f[0]).open = true;
 }
 // A blocked submit names a field - open its section if it was folded away,
 // bring it into view, outline it until they type, and put the cursor in it.
@@ -714,6 +738,7 @@ function applyParsedResumeData(parsed) {
   const nameMissing = !document.getElementById('inp-first').value.trim() ||
     !document.getElementById('inp-last').value.trim();
 
+  if (locationMissing || nameMissing) expandSection('basicInfoSummary', 'basicInfoDetail');
   if (!locationMissing && !nameMissing && (filled.includes('name') || filled.includes('headline') || filled.includes('location') || filled.includes('bio'))) {
     const first = document.getElementById('inp-first').value.trim();
     const last = document.getElementById('inp-last').value.trim();
@@ -1196,6 +1221,22 @@ window.addEventListener('pagehide', () => {
   });
 });
 
+// The bottom button (phones) runs the same submit, and shows the same state and messages.
+(function () {
+  const top = document.getElementById('submitBtn'), bottom = document.getElementById('submitBtnBottom');
+  const note = document.getElementById('submitNote'), noteBottom = document.getElementById('submitNoteBottom');
+  if (!top || !bottom) return;
+  bottom.addEventListener('click', function () { top.click(); });
+  const sync = function () {
+    bottom.disabled = top.disabled;
+    bottom.textContent = top.textContent;
+    const err = note.style.color && note.style.color !== 'var(--t3)';
+    noteBottom.textContent = err || top.disabled ? note.textContent : '';
+    noteBottom.style.color = note.style.color;
+  };
+  new MutationObserver(sync).observe(top, { attributes: true, childList: true, characterData: true, subtree: true });
+  new MutationObserver(sync).observe(note, { attributes: true, childList: true, characterData: true, subtree: true });
+})();
 document.getElementById('submitBtn').addEventListener('click', async function(){
   const btn = this;
   const note = document.getElementById('submitNote');

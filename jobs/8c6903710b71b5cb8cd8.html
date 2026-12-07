@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -276,9 +304,11 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Vestas&#39; own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>Du möchtest hoch hinaus? Bei Vestas hast du die Möglichkeit dazu!</strong></p><p>Als Weltmarktführer im Bereich Windenergie arbeiten wir jeden Tag daran, die Welt nachhaltiger zu gestalten. Bei uns findest du nicht nur eine sinnvolle Aufgabe, sondern auch viele Möglichkeiten, dich persönlich und beruflich weiterzuentwickeln.</p><p>Dich erwartet eine abwechslungsreiche Ausbildung mit Verantwortung in einem Umfeld, das Innovation und Verantwortung verbindet.</p><p>Starte deine Ausbildung bei Vestas!</p><p><strong>Dein Ausbildungsweg – für einen starken Einstieg!</strong></p><p><strong>1. Jahr:</strong>Du startest zum 01. September entweder in unserer Ausbildungswerkstatt in Husum (Metall-/ Elektrotechnik) oder bei unserem Kooperationspartner bze GmbH in Falkenberg (Brandenburg).</p><p><strong>2. &amp; 3. Jahr:</strong>Du unterstützt unsere Serviceteams deutschlandweit oder regional an unseren Windenergieanlagen.</p><p><strong>4. Jahr:</strong>Zurück in Husum (Nordfriesland) oder in Falkenberg (Brandenburg) bereitest du dich auf die IHK-Abschlussprüfung vor.</p><p><strong>Deine Vorteile – weil dein Einsatz zählt!</strong></p><ul><li><strong>Vergütung &amp; Vorteile:</strong>Attraktive Ausbildungsvergütung und Zusatzleistungen, z.B. Unterkunft in einer WG wird im 1. Jahr gestellt, Fitnessstudio-Zuschuss, etc.</li><li><strong>Start &amp; Gemeinschaft:</strong>Einführungswoche zum Kennenlernen und Ankommen im Team</li><li><strong>Theorie &amp; Praxis:</strong>Vielfältige Aufgaben an verschiedenen Standorten und theoretisches Wissen aus der Berufsschule für den perfekten Mix</li><li><strong>Work-Life-Balance:</strong>Zusätzliche freie Tage an Heiligabend und Silvester</li><li><strong>Team &amp; Kultur:</strong>Skandinavisch geprägt mit flachen Hierarchien, Du-Kultur und einem starken Miteinander</li><li><strong>Zukunft &amp; Entwicklung:</strong>Gute Übernahmechancen und Weiterentwicklungsmöglichkeiten nach der Ausbildung</li></ul><p><strong>Deine Aufgaben – hier packst du mit an!</strong></p><ul><li>In deiner Ausbildung mit echter Übernahmechance lernst du den Beruf des/ der Servicetechniker:in und die vielfältigen Aufgaben kennen</li><li>Zu deinem Ausbildungsplan gehört die Installation, Wartung und Reparatur von Systemen</li><li>Du lernst die Großkomponentenwechsel, Rotorblatt-Reparaturen und viele weitere Themenfelder kennen</li><li>Du lernst außerdem wie Komponenten gebaut und geprüft werden und wie verschiedene Werkstoffe bearbeitet werden</li><li>Die Programmierung und Installation von Software sind ebenfalls Teil deiner Ausbildung</li></ul><p><strong>Dein Profil – damit überzeugst du uns!</strong></p><ul><li>Du hast einen guten Schulabschluss (mittlere Reife, Fachhochschulreife oder Abitur) in der Tasche</li><li>Deine Stärken liegen in Mathe und Physik</li><li>Du bist ein echter Teamplayer, hast Lust gemeinsam etwas zu bewegen und bringst darüber hinaus handwerkliches Geschick mit</li><li>Du bist volljährig und besitzt einen Führerschein der Klasse B</li><li>Sehr Gute Deutsch- und gute Englischkenntnisse in Wort und Schrift runden dein Profil ab</li></ul><p><strong>Hinweis zu Betrugsversuchen</strong></p><p>Wir weisen darauf hin, dass sich das Vestas Talent Acquisition Team ausschließlich über verifizierte Kanäle (z.B. LinkedIn, Indeed etc.) bei dir meldet. Unsere E-Mail-Kommunikation erfolgt nur über E-Mail-Adressen mit der Endung<strong>@vestas.com</strong>.</p><p>Mehr Informationen zu unserem Recruitingprozess findest du hier: Recruitingprozess &amp; FAQs.</p><p><strong>Unser Engagement für eine faire Einstellung – damit deine Stärken zählen</strong></p><p>Bei Vestas zählt, was wirklich wichtig ist: deine berufliche Erfahrung, deine Ausbildung und deine Fähigkeiten. Damit wir uns ganz auf dein Potenzial konzentrieren können, entferne bitte vor dem Hochladen deines Lebenslaufs alle Fotos, Geburtsdatum, Abschlussjahre, Pronomen, Familienstand und andere persönliche Angaben, die für die Stelle nicht relevant sind. Dein Lebenslauf sollte sich auf deinen beruflichen Werdegang, deine Ausbildung und deine Kontaktdaten (E-Mail und Telefonnummer) konzentrieren. Wir sorgen für einen fairen Prozess: Unsere Hiring-Teams sind in inklusiver Bewertung geschult und wir überprüfen regelmäßig unsere Verfahren, damit deine Qualifikationen im Mittelpunkt stehen.</p><p><strong>DEIB-Erklärung</strong></p><p>Bei Vestas sind wir überzeugt, dass Vielfalt, Gleichberechtigung und Inklusion entscheidend für Innovation und Erfolg sind. Wir heißen alle Menschen willkommen, unabhängig von Hintergrund, Identität oder Lebensweg – und ermutigen besonders diejenigen, die vielleicht zögern, sich zu bewerben.</p><p>Wie unser CEO, Henrik Andersen, sagt: „Expertise und Talent kommen in vielen Formen. Ein vielfältiges Arbeitsumfeld ermöglicht es uns, anders zu denken und die komplexen Herausforderungen unserer Branche zu meistern“. Deine Perspektive macht den Unterschied: Hilf uns, eine nachhaltige, grüne Energiezukunft voranzutreiben.</p><p><strong>Über Vestas</strong></p><p>Vestas ist der globale Partner für nachhaltige Energielösungen. Unsere weltweit über 36.000 Kolleg:innen sind spezialisiert auf die Entwicklung, Herstellung, Installation und Wartung von Windenergieanlagen – Onshore und Offshore. Gemeinsam treiben wir die Energiewende voran: Mit mehr als 203 GW installierter Leistung in 88 Ländern ist Vestas führend in der Windenergie.</p><p>Werde Teil unseres Teams und arbeite mit uns an einer nachhaltigeren Zukunft für alle.</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/453d5e82375732f406ea.html"><span class="more-job-t">Ausbildung zum Mechatroniker (m/w/d) bei Vestas 2027</span><span class="more-job-m">Vestas &middot; SH, DE</span></a><a class="more-job" href="/jobs/a02fe3f982c40a1e3e0a.html"><span class="more-job-t">Category Specialist Warehousing and Customs (m/f/d)</span><span class="more-job-m">Vestas &middot; HH, DE</span></a><a class="more-job" href="/jobs/eae64f6d0bff5673f56e.html"><span class="more-job-t">Category Specialist Warehousing and Customs (m/w/d)</span><span class="more-job-m">Vestas &middot; HH, DE</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-salary.html">What wind roles pay</a><a class="more-chip" href="/jobs.html?sector=Wind&amp;location=Delaware">All wind jobs in Delaware</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Vestas&#39; site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Vestas hiring</div><div class="rc-big rc-mid up">Hiring more</div><div class="rc-t">1210 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/vestas.html">All Vestas jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/e6b46d291cbd9bb3485e.html"><span class="more-job-t">Lead Technical Bid Engineer (m/w/d)</span><span class="more-job-m">Vestas &middot; HH, DE</span></a><a class="more-job" href="/jobs/f198e902cddbbb7c3805.html"><span class="more-job-t">Sales Manager DACH (m/f/d)</span><span class="more-job-m">Vestas &middot; BE, DE</span></a><a class="more-job" href="/jobs/2cc23dc75c0719237ab0.html"><span class="more-job-t">Sales Manager DACH (m/w/d)</span><span class="more-job-m">Vestas &middot; BE, DE</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-salary.html">What wind roles pay</a><a class="more-chip" href="/jobs.html?sector=Wind&amp;location=Delaware">All wind jobs in Delaware</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +527,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -276,9 +304,11 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Commonwealth Fusion Systems&#39; own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>About Commonwealth Fusion Systems:</p><p>Commonwealth Fusion Systems is on a mission to deliver the urgent transition to fusion energy.</p><p>Combining decades of research, top talent, and new technologies, we’re designing and building commercially viable fusion power plants. And we&#39;re working with policymakers, suppliers, and many others to build the energy industry of the future.</p><p>We’re in the best position to make it happen. Since 2018, we’ve raised $4 billion of capital, making us the largest and leading fusion company in the world.</p><p>Now we’re looking for more thinkers, doers, builders, and makers to join us. People who’ll bring new perspectives, solve tough problems, and thrive as part of a team.</p><p>If that’s you and this role fits, we want to hear from you.</p><p>Join the power movement as a Plasma Physics Intern</p><p>The plasma physics department at CFS is looking for a summer intern to join the plasma digital twin team for 2027.  We encourage both undergraduate and graduate applicants, as this internship will be tuned to match the candidate’s current skill set and education level.  This internship will consist of 1-2 projects, selected from several potential project options by the intern at the onset of the internship.  Given the recent advancements with LLMs and agentic AI, projects that address questions at the intersection of AI and physics are likely.  Students studying all branches of plasma physics are encouraged to apply, as well as students with backgrounds applying machine learning or AI to physics problems.</p><p>Program Details:: • <strong>13-18 week internship</strong></p><ul><li>40-50 hours per week with set hourly salary based on year in school</li><li>Opportunities on site in Devens, MA. If an intern is going to be on site, you will be responsible for your own transportation and housing</li><li>Specific project assignments and required technical skillset will vary based on the team’s existing need.</li><li>Opportunities available for currently enrolled college students in all levels of schooling from bachelor’s degree to PhD</li><li>Interns must be authorized to work in the United States for any employer What you&#39;ll do:: Responsibilities could include any combination of the following:</li><li>Perform plasma physics calculations for SPARC and/or ARC, using computational models or experimental datasets</li><li>Develop new computational modules that will be used in the SPARC digital twin (a computational model of SPARC plasmas and machine components), including physics and engineering models</li><li>Develop AI workflows to accelerate complex physics calculations using surrogate models</li><li>Develop data visualization methods to display complex plasma physics data inside the digital twin What we’re looking for:: • Pursuing an engineering degree with focus in the field of in plasma physics, or a related field (engineering, computer science, etc.)</li><li>Introductory knowledge of plasma physics, specifically tokamaks and magnetic confinement fusion</li><li>Knowledge of using agentic AI (Claude, ChatGPT, etc.) for coding and scientific research</li><li>Experience with Python, C++, or similar</li><li>Version control with git or similar</li><li>Excellent writing and technical communication skills Must-have Requirements:: • Willingness to travel or work required nights/weekends/on-call occasionally</li><li>Perform activities such as typing, standing, or sitting for extended periods of time</li><li>Dedication to safety to mitigate industrial hazards that may include heat, cold, noise, fumes, strong magnets, lead (Pb), high voltage, and cryogenics</li></ul></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/5971e7918e86862e8d19.html"><span class="more-job-t">Mechanical Engineer - Diagnostics</span><span class="more-job-m">Commonwealth Fusion Systems &middot; Devens, MA</span></a><a class="more-job" href="/jobs/b35e02c020c367f142a9.html"><span class="more-job-t">Senior Mechanical Engineer - Diagnostics</span><span class="more-job-m">Commonwealth Fusion Systems &middot; Devens, MA</span></a><a class="more-job" href="/jobs/f2bc89ea5a0378cb82e0.html"><span class="more-job-t">Driver - Contract</span><span class="more-job-m">Commonwealth Fusion Systems &middot; Devens, MA</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-salary.html">What grid roles pay</a><a class="more-chip" href="/jobs.html?sector=Grid&amp;location=Massachusetts">All grid jobs in Massachusetts</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Commonwealth Fusion Systems&#39; site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h"><i class="ti ti-map-pin"></i>In Devens, MA</div><a class="rc-k" href="#nearby">Clean energy jobs within 60 miles</a><a class="rc-big" href="#nearby">297</a><div class="rc-t">from 10 employers, including Commonwealth Fusion Systems, Eversource Energy, Trinity Solar</div><a class="rc-more" href="#nearby">See jobs near Devens &rarr;</a></div><div class="rc-card"><div class="rc-h">Commonwealth Fusion Systems hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">41 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/commonwealth-fusion-systems.html">All Commonwealth Fusion Systems jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h" id="nearby">Jobs near Devens</div><div class="more-jobs"><a class="more-job" href="/jobs/538ccb02b2baab95ef79.html"><span class="more-job-t">Battery Assembler - Lead 1st and 2nd Shift | Aved</span><span class="more-job-m">Lithion Battery &middot; Lowell, MA &middot; 17 mi &middot; $22 - $26</span></a><a class="more-job" href="/jobs/3b5b83f020dfc77c0fb8.html"><span class="more-job-t">Battery Assembler | Aved</span><span class="more-job-m">Lithion Battery &middot; Lowell, MA &middot; 17 mi &middot; $17 - $21</span></a><a class="more-job" href="/jobs/505bc42779ae6aef0cdf.html"><span class="more-job-t">Troubleshooter Night Shift</span><span class="more-job-m">Eversource Energy &middot; Nashua, NH &middot; 17 mi &middot; $65.70 per hour</span></a><a class="more-job" href="/jobs/f25e30e35fab7a85415a.html"><span class="more-job-t">Director, Billing</span><span class="more-job-m">Eversource Energy &middot; Westwood, MA &middot; 30 mi &middot; $182,270.00-$202,520.00</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-salary.html">What grid roles pay</a><a class="more-chip" href="/jobs.html?sector=Grid&amp;location=Massachusetts">All grid jobs in Massachusetts</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +527,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

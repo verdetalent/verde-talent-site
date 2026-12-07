@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -260,7 +288,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <span><i class='ti ti-calendar'></i>Posted Jul 20, 2026</span>
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Constellation Energy&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Constellation Energy&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
-  <div><span class="tag sector" style="border-color:#4FB3FF66;color:#4FB3FF;background:#4FB3FF1a;">Wind</span><span class="tag">Professional Engineer</span></div>
+  <div><span class="tag sector" style="border-color:#4FB3FF66;color:#4FB3FF;background:#4FB3FF1a;">Wind</span></div>
   
   
   <div class="jp-fit" id="jpFit" hidden></div>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Constellation Energy&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Certifications</b><span>PE license</span></div><div class="js-item"><b>Benefits listed</b><span>Health insurance, Paid time off, Retirement plan</span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>Who We Are</strong></p><p>As the largest private-sector power producer in the world and the nation&#39;s largest producer of clean and reliable energy, Constellation is focused on our purpose: lighting the way to a brilliant tomorrow for all. We have been the leader in clean energy production for more than a decade, and we are cultivating a workplace where our employees can grow, thrive, and contribute. Now integrated with Calpine, our portfolio includes 55 gigawatts of capacity from nuclear, natural gas, geothermal, hydro, wind and solar facilities, with the generating capacity to power the equivalent of 27 million homes.</p><p>Our culture and employee experience make it clear: We are powered by passion and purpose. Together, we&#39;re creating healthier communities and a cleaner planet, and our people are the driving force behind our success. At Constellation, you can build a fulfilling career with opportunities to learn, grow and make an impact. By doing our best work and meeting new challenges, we can accomplish great things. Join us in meeting the country&#39;s energy needs today and tomorrow.</p><p><strong>Total Rewards</strong></p><p>Constellation offers an extensive selection of benefits and rewards to help our employees thrive professionally and personally. We provide competitive compensation and a wide-range of benefits that support both employees and their families, helping them prepare for the future. In addition to highly competitive salaries, eligible employees are offered a bonus program, 401(k) with company match, employee stock purchase program; comprehensive medical, dental and vision benefits, including robust wellbeing programs; disability and life insurance benefits; paid time off for vacation, holidays, and sick days; and much more.</p><p>Expected salary range of $117,900 to $131,000, varies based on experience, along with comprehensive benefits package that includes bonus and 401(k).</p><p><strong>Primary Purpose of Position</strong></p><p>Performs advanced technical/engineering problem solving in support of Clean Energy Center (CEC) turbine generator operations. Responsible for technical decision making and troubleshooting. Possesses excellent knowledge in functional discipline and its practical application and has detailed knowledge of applicable industry codes and regulations. Enforce at all times procedure use and adherence, Human Performance (HU) fundamentals, Technical Human Performance (THU) techniques, and provide coaching and mentoring as necessary to achieve continuous improvement.</p><p><strong>Primary Duties and Accountabilities</strong></p><ul><li>Provide in-depth technical expertise to develop, manage, communicate, and implement engineering analysis, activities and programs.</li><li>Provide technical expertise and consultation through direct involvement to identify and resolve equipment and system problems.</li><li>Accountable for the accuracy, completeness, and timeliness of work ensuring proper configuration management and assuring that standard design criteria, practices, procedures and codes are used in preparation of plans and specifications.</li><li>Perform independent research, reviews, studies and analyses in support of technical projects and programs.</li><li>Recommend equipment, new concepts and techniques to improve performance, simplify construction, reduce costs, correct design or material flaws, or comply with changes in codes or regulations.</li></ul><p><strong>Minimum Qualifications</strong></p><ul><li>Bachelor&#39;s degree and 5 years of related experience OR</li><li>Current or previous Senior Reactor Operator (SRO) license with 5 years of related experience OR</li><li>Associate&#39;s degree with 7 years of related experience OR�</li><li>High school diploma/GED with 9 years of related experience</li><li>Maintain minimum access requirements or unescorted access requirements, as applicable, and favorable medical examination and/or testing in accordance with position duties</li></ul><p><strong>Preferred Qualifications</strong></p><ul><li>Professional Engineer Registration degree</li><li>Advanced technical degree or related coursework</li></ul></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/7f0c3660ba5adf275da9.html"><span class="more-job-t">Mgr Turbine Support - Uprates</span><span class="more-job-m">Constellation Energy &middot; Warrenville, IL</span></a><a class="more-job" href="/jobs/fa05d8af9fee9c93d042.html"><span class="more-job-t">Senior Regulatory Engineer</span><span class="more-job-m">Constellation Energy &middot; Kennett Square, PA</span></a><a class="more-job" href="/jobs/3f07fbaf7e7d819053df.html"><span class="more-job-t">Sr Regulatory Engineer</span><span class="more-job-m">Constellation Energy &middot; Pottstown, PA</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-salary.html">What wind roles pay</a><a class="more-chip" href="/jobs.html?sector=Wind&amp;location=Maryland">All wind jobs in Maryland</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Constellation Energy&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h"><i class="ti ti-map-pin"></i>In Lusby, MD</div><a class="rc-k" href="#nearby">Clean energy jobs within 60 miles</a><a class="rc-big" href="#nearby">21</a><div class="rc-t">from 4 employers, including AES Corporation, Paradise Energy Solutions, Trinity Solar</div><a class="rc-more" href="#nearby">See jobs near Lusby &rarr;</a></div><div class="rc-card"><div class="rc-h">Constellation Energy hiring</div><div class="rc-t">7 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/constellation-energy.html">All Constellation Energy jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h" id="nearby">Jobs near Lusby</div><div class="more-jobs"><a class="more-job" href="/jobs/b0ed9cdfbf67a2fd0a30.html"><span class="more-job-t">Senior Analyst, Valuation &amp; Investments</span><span class="more-job-m">AES Corporation &middot; Arlington, VA &middot; 50 mi &middot; $87,000 and $104,550/year</span></a><a class="more-job" href="/jobs/a48e122cebe0cbc6ef19.html"><span class="more-job-t">Intern</span><span class="more-job-m">AES Corporation &middot; Arlington, VA &middot; 50 mi</span></a><a class="more-job" href="/jobs/a6db3089a55f5387ff91.html"><span class="more-job-t">Computer Vision &amp; AI Specialist</span><span class="more-job-m">AES Corporation &middot; Arlington, VA &middot; 50 mi &middot; $145,000 and $181,050/year</span></a><a class="more-job" href="/jobs/45d7bb71c338f24711d8.html"><span class="more-job-t">Territory Sales Representative – Home Improvement (Warm Leads Provided)</span><span class="more-job-m">Trinity Solar &middot; Waldorf, MD &middot; 31 mi &middot; $130,000 - $150,000 / year OTE</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-salary.html">What wind roles pay</a><a class="more-chip" href="/jobs.html?sector=Wind&amp;location=Maryland">All wind jobs in Maryland</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

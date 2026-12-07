@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -276,9 +304,11 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Commonwealth Fusion Systems&#39; own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>About Commonwealth Fusion Systems:</p><p>Commonwealth Fusion Systems is on a mission to deliver the urgent transition to fusion energy.</p><p>Combining decades of research, top talent, and new technologies, we’re designing and building commercially viable fusion power plants. And we&#39;re working with policymakers, suppliers, and many others to build the energy industry of the future.</p><p>We’re in the best position to make it happen. Since 2018, we’ve raised $4 billion of capital, making us the largest and leading fusion company in the world.</p><p>Now we’re looking for more thinkers, doers, builders, and makers to join us. People who’ll bring new perspectives, solve tough problems, and thrive as part of a team.</p><p>If that’s you and this role fits, we want to hear from you.</p><p>Join the power movement as a Staff Modeling and Simulation Engineer</p><p>We’re looking for a Staff Modeling and Simulation Engineer to join our design team to help build next-generation hardware. In this role, you will serve as a lead technical expert for advanced simulations, driving the predictive validation of complex hardware systems.</p><p>This role requires a high-level practitioner in multi-physics simulation who can comfortably model complex interactions across thermal, structural, fluid flow, and chemical regimes. If you enjoy solving deeply complex physics problems, applying rigorous modeling standards, and working in a collaborative, fast-paced environment to deliver first-of-a-kind hardware, this is your opportunity to make an impact.</p><p>What you&#39;ll do:: • <strong>Execute Simulation and Modeling:</strong> Execute advanced Finite Element Analysis (FEA) and Computational Fluid Dynamics (CFD) for advanced processing equipment</p><ul><li><strong>Run Multi-Physics Analysis:</strong> Build, run, and evaluate highly coupled simulations covering structural mechanics, high-temperature thermal management, fluid/gas flow dynamics, and chemical reaction kinetics</li><li><strong>Apply Engineering Best Practices:</strong> Implement engineering workflows for simulation data management, mesh convergence criteria, and rigorous verification and validation (V&amp;V) protocols using physical test data</li><li><strong>Drive Design Reviews:</strong> Provide analytical leadership during technical design reviews, verifying structural margins, thermal stress distributions, and flow uniformity to guide design choices</li><li><strong>Collaborate &amp; Interface:</strong> Partner closely with cross-functional teams, including Mechanical Designers, Electrical Engineers, Materials Scientists, and Chemical Specialists, to translate simulation insights into actionable hardware modifications</li><li><strong>Project Accountability:</strong> Own and report on modeling milestones, timelines, and computational resources to stakeholders, ensuring on-time and in-spec delivery</li><li><strong>Get Things Done:</strong> Act with speed to solve critical engineering bottlenecks, validating design optimization paths from concept through prototype deployment What we’re looking for:: • <strong>Education:</strong> Master’s or PhD degree in Mechanical Engineering, Aerospace Engineering, Physics, or a related field with a heavy focus on computational mechanics and multi-physics modeling</li><li><strong>Experience:</strong> 7+ years of experience in simulation and predictive analysis of complex R&amp;D systems</li><li><strong>Software Mastery:</strong> Advanced, hands-on expert in ANSYS, COMSOL Multi-physics, or equivalent high-end FEA/CFD simulation platforms</li><li><strong>Multi-Disciplinary Analytical Expertise:</strong> Proven track record of successfully running coupled simulations (e.g., fluid-structure interaction, thermal-structural behavior, and chemical reaction modeling)</li><li><strong>Empirical Correlation:</strong> Ability to bridge the gap between virtual models and the shop floor by validating simulation results against physical test metrics like strain gauge data, thermal imaging, and flow sensors Bonus points for:: • <strong>Standards Knowledge:</strong> Familiarity with applying industry codes to simulation-driven design validation</li><li><strong>Motion &amp; Dynamics:</strong> Experience running transient dynamic simulations or modeling precision motion systems in extreme thermal environments Must-have requirements: : • Ability to lift up to 25 lbs occasionally</li><li>Perform activities such as stooping, climbing, standing, sitting for extended periods of time</li><li>Willingness to travel or work required nights/weekends/on-call occasionally</li><li>Dedication to safety to mitigate industrial hazards that may include heat, cold, noise, fumes, strong magnets, lead (Pb), high voltage, high current, pressure systems, and cryogenics</li></ul></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/e1d0f3f773ac9c4bff7b.html"><span class="more-job-t">Senior Electrical Engineer</span><span class="more-job-m">Commonwealth Fusion Systems &middot; Milpitas, CA</span></a><a class="more-job" href="/jobs/3416f938932f4c904928.html"><span class="more-job-t">Senior Mechanical Engineer - Vacuum</span><span class="more-job-m">Commonwealth Fusion Systems &middot; Milpitas, CA</span></a><a class="more-job" href="/jobs/19753e40d7f5fdd6853e.html"><span class="more-job-t">Senior Mechanical Engineer</span><span class="more-job-m">Commonwealth Fusion Systems &middot; Milpitas, CA</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-engineering-salary.html">What grid engineering roles pay</a><a class="more-chip" href="/careers/grid-engineering.html">What grid engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Grid&amp;location=California">All grid jobs in California</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Commonwealth Fusion Systems&#39; site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h"><i class="ti ti-map-pin"></i>In Milpitas, CA</div><a class="rc-k" href="#nearby">Clean energy jobs within 60 miles</a><a class="rc-big" href="#nearby">314</a><div class="rc-t">from 14 employers, including Bloom Energy, Form Energy, Sila Nanotechnologies</div><a class="rc-more" href="#nearby">See jobs near Milpitas &rarr;</a></div><div class="rc-card"><div class="rc-h">Commonwealth Fusion Systems hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">41 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/commonwealth-fusion-systems.html">All Commonwealth Fusion Systems jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h" id="nearby">Jobs near Milpitas</div><div class="more-jobs"><a class="more-job" href="/jobs/8279ee950afecb76f349.html"><span class="more-job-t">Controls Engineering Intern</span><span class="more-job-m">Bloom Energy &middot; San Jose, CA &middot; 8 mi &middot; $46-$61 per hour</span></a><a class="more-job" href="/jobs/1821a75e3f0d6148bed5.html"><span class="more-job-t">MLOps Software Engineering Intern (MS/PhD)</span><span class="more-job-m">Bloom Energy &middot; San Jose, CA &middot; 8 mi &middot; $46-$61 per hour</span></a><a class="more-job" href="/jobs/2b9beec4178d71c787fe.html"><span class="more-job-t">Senior Controls Engineer</span><span class="more-job-m">Bloom Energy &middot; San Jose, CA &middot; 8 mi &middot; $114,800.00 - $165,200.00</span></a><a class="more-job" href="/jobs/c0734d7c452a06c02915.html"><span class="more-job-t">Senior Staff Field Quality Engineer</span><span class="more-job-m">Bloom Energy &middot; San Jose, CA &middot; 8 mi &middot; $134,500.00 - $193,500.00</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-engineering-salary.html">What grid engineering roles pay</a><a class="more-chip" href="/careers/grid-engineering.html">What grid engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Grid&amp;location=California">All grid jobs in California</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +527,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

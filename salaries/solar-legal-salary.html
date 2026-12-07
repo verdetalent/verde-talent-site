@@ -163,6 +163,37 @@ border-top:0.5px solid var(--bdr);padding-top:1rem;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.s8-base{font-size:12.5px;color:var(--t3);margin:1rem 0 0;line-height:1.55;}
+.s8-base b{color:var(--t2);font-weight:600;}
+.s8-base a{color:var(--grn);text-decoration:none;white-space:nowrap;}
+.s8-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:.9rem 0 0;}
+.s8-tiles>div{background:var(--card);border:0.5px solid var(--bdr);border-radius:12px;padding:.8rem 1rem;}
+.s8-big{display:block;font-size:20px;font-weight:700;color:var(--t1);}
+.s8-k{font-size:12px;color:var(--t3);}
+.s8-card{background:var(--card);border:0.5px solid var(--bdr);border-radius:14px;padding:1rem 1.1rem .8rem;}
+.s8-hist,.s8-trend{width:100%;height:auto;display:block;}
+.s8-hist rect{fill:rgba(34,224,154,0.28);}
+.s8-hist rect.m{fill:#22E09A;}
+.s8-hist text,.s8-trend text{fill:var(--t3);font-size:11px;font-family:inherit;}
+.s8-trend .l{fill:none;stroke:#22E09A;stroke-width:2;}
+.s8-trend .d{fill:#22E09A;}
+.s8-trend text.v{fill:var(--t1);font-size:11.5px;font-weight:600;}
+.s8-note{font-size:12.5px;color:var(--t3);line-height:1.55;margin:.6rem 0 0;}
+.s8-note b{color:var(--t2);}
+.s8-n{font-size:11px;color:var(--t3);font-weight:400;margin-left:4px;}
+.s8-emp{display:flex;flex-direction:column;}
+.s8-emp .s8-row{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:.55rem .2rem;border-bottom:0.5px solid var(--bdr);font-size:13.5px;color:var(--t2);text-decoration:none;}
+.s8-emp a.s8-row:hover .s8-co{color:var(--grn);}
+.s8-emp .s8-row:last-child{border-bottom:none;}
+.s8-emp .s8-hd{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--t3);}
+.s8-co{color:var(--t1);}
+.s8-pay{font-weight:600;color:var(--t1);text-align:right;}
+.s8-method{background:var(--card);border:0.5px solid var(--bdr);border-radius:14px;padding:.4rem 1.2rem;}
+.s8-method ul{margin:.6rem 0;padding-left:1.1rem;}
+.s8-method li{font-size:13px;color:var(--t2);line-height:1.6;margin:.35rem 0;}
+.s8-method b{color:var(--t1);font-weight:600;}
+@media (max-width:640px){.s8-tiles{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -210,7 +241,7 @@ border-top:0.5px solid var(--bdr);padding-top:1rem;}
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/salaries.html">Salaries</a><span class="sep">&rsaquo;</span><span aria-current="page">Solar Legal</span></nav>
   <h1>Solar Legal Salary</h1>
-  <div class="updated">Updated December 6, 2026</div>
+  <div class="updated">Updated December 7, 2026</div>
   <p class="lede">The median solar legal role advertised on Verde Talent posts $155,000 a year. Here is the spread, how it moves by state, and how it compares to neighbouring roles.</p>
 <a class="worth" href="/salary-check.html"><span class="worth-k">What am I worth?</span><span class="worth-t">Compare your pay with live postings for your role, state and experience.</span><span class="worth-go">Check your pay &rarr;</span></a>
 
@@ -223,23 +254,27 @@ border-top:0.5px solid var(--bdr);padding-top:1rem;}
     <div class="band-item"><span class="band-v">$74.52</span><span class="band-k">per hour equivalent</span></div>
     <div class="band-item"><span class="band-v">$82,000 &ndash; $205,000</span><span class="band-k">full posted range</span></div>
   </div>
+  <p class="s8-base">Based on <b>16</b> open postings that list pay, from <b>6</b> employers &middot; 20 open now &middot; 38 with pay tracked since July 2026. <a href="#method">How these are worked out</a></p>
+  <div class="s8-tiles"><div><span class="s8-big">0%</span><span class="s8-k">of these postings advertise an hourly rate</span></div><div><span class="s8-big">80%</span><span class="s8-k">of open postings list their pay</span></div><div><span class="s8-big">$205,000</span><span class="s8-k">where the top 10% start</span></div></div>
   
+  <h2>How pay is spread</h2><div class="s8-card"><svg viewBox="0 0 640 170" class="s8-hist" role="img" aria-label="Postings by advertised starting pay"><rect x="30.0" y="119.2" width="37.7" height="22.8" rx="3"><title>$80k-$90k: 1 postings</title></rect><rect x="71.7" y="119.2" width="37.7" height="22.8" rx="3"><title>$90k-$100k: 1 postings</title></rect><rect x="113.4" y="119.2" width="37.7" height="22.8" rx="3"><title>$100k-$110k: 1 postings</title></rect><rect x="155.1" y="142.0" width="37.7" height="0.0" rx="3"><title>$110k-$120k: 0 postings</title></rect><rect x="196.9" y="142.0" width="37.7" height="0.0" rx="3"><title>$120k-$130k: 0 postings</title></rect><rect x="238.6" y="142.0" width="37.7" height="0.0" rx="3"><title>$130k-$140k: 0 postings</title></rect><rect x="280.3" y="73.6" width="37.7" height="68.4" rx="3"><title>$140k-$150k: 3 postings</title></rect><rect x="322.0" y="28.0" width="37.7" height="114.0" rx="3" class="m"><title>$150k-$160k: 5 postings</title></rect><rect x="363.7" y="119.2" width="37.7" height="22.8" rx="3"><title>$160k-$170k: 1 postings</title></rect><rect x="405.4" y="142.0" width="37.7" height="0.0" rx="3"><title>$170k-$180k: 0 postings</title></rect><rect x="447.1" y="142.0" width="37.7" height="0.0" rx="3"><title>$180k-$190k: 0 postings</title></rect><rect x="488.9" y="142.0" width="37.7" height="0.0" rx="3"><title>$190k-$200k: 0 postings</title></rect><rect x="530.6" y="50.8" width="37.7" height="91.2" rx="3"><title>$200k-$210k: 4 postings</title></rect><rect x="572.3" y="142.0" width="37.7" height="0.0" rx="3"><title>$210k-$220k: 0 postings</title></rect><text x="48.9" y="162" text-anchor="middle">$80k</text><text x="132.3" y="162" text-anchor="middle">$100k</text><text x="215.7" y="162" text-anchor="middle">$120k</text><text x="299.1" y="162" text-anchor="middle">$140k</text><text x="382.6" y="162" text-anchor="middle">$160k</text><text x="466.0" y="162" text-anchor="middle">$180k</text><text x="549.4" y="162" text-anchor="middle">$200k</text></svg><p class="s8-note">Each bar is a $10k band of advertised starting pay. The most common band is <b>$150k&ndash;$160k</b> (5 postings); the median ($155,000) is highlighted.</p></div>
   <h2>Posted pay by role</h2><div class="bars"><a class="bar-row" href="/salaries/legal-compliance-salary.html"><span class="bar-name">Legal &amp; Compliance</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#22E09A;opacity:.55;"></div></div><span class="bar-v">$155,000</span></a></div>
 
   
+  <h2>Who pays what</h2><div class="s8-card s8-emp"><div class="s8-row s8-hd"><span>Employer</span><span>Postings</span><span style="text-align:right;">Median starting pay</span></div><a class="s8-row" href="/companies/invenergy.html"><span class="s8-co">Invenergy</span><span class="s8-n">7 postings</span><span class="s8-pay">$205,000</span></a><a class="s8-row" href="/companies/clearway-energy.html"><span class="s8-co">Clearway Energy</span><span class="s8-n">5 postings</span><span class="s8-pay">$155,000</span></a></div><p class="s8-note">Each employer's median advertised starting pay for solar legal roles, from employers with 3+ open postings that list pay. Pay in a posting is what the employer advertises; offers can differ.</p>
 
   <h2>How this compares</h2><div class="cmp"><a class="cmp-row" href="/salaries/battery-storage-legal-salary.html"><span class="cmp-name">Battery Storage Legal</span><span class="cmp-v">$155,000</span></a><a class="cmp-row" href="/salaries/wind-legal-salary.html"><span class="cmp-name">Wind Legal</span><span class="cmp-v">$155,000</span></a><div class="cmp-row self"><span class="cmp-name">Solar Legal</span><span class="cmp-v">$155,000</span></div><a class="cmp-row" href="/salaries/grid-legal-salary.html"><span class="cmp-name">Grid Legal</span><span class="cmp-v">$62,400</span></a></div>
+  <h2 id="method">How these figures are worked out</h2><div class="s8-method"><ul><li><b>Source:</b> pay ranges employers advertise in their own postings, read every day from their careers sites. Not offers made, not self-reported surveys.</li><li><b>Which figure:</b> the bottom of each advertised range (what the employer commits to), so these read as starting pay. Hourly rates are turned into a yearly figure at 2,080 hours.</li><li><b>Which postings:</b> US roles on site; remote roles are left out, as their pay follows the person rather than the place.</li><li><b>Thresholds:</b> a range shows from 8 postings, a state from 8, a level from 5 and an employer from 3. If one employer is over 60% of the postings, the page says so.</li><li><b>Updated:</b> daily. Postings that close drop out of the current figures but stay in the trend.</li></ul></div>
 
-  <h2>Common questions</h2><div class="faq"><div class="faq-q">What is the average solar legal salary?</div><p class="faq-a">The median advertised solar legal salary is $155,000 a year. Half of the postings behind that figure fall between $144,000 and $205,000, and the full advertised range runs $82,000 to $205,000.</p><div class="faq-q">What is solar legal pay per hour?</div><p class="faq-a">The median works out at $74.52 an hour, annualised over 2,080 hours. Postings that quote an hourly rate are converted the same way.</p><div class="faq-q">How does solar legal pay compare with similar roles?</div><p class="faq-a">Against the same benchmark on Verde Talent: Battery Storage Legal at $155,000, Wind Legal at $155,000 and Grid Legal at $62,400, versus $155,000 for solar legal.</p><div class="faq-q">Where do these solar legal salary figures come from?</div><p class="faq-a">From 16 live US postings that advertise pay, across 6 employers, out of 20 open solar legal roles on Verde Talent. They are what employers advertise rather than offers made or salaries paid, and the page is rebuilt daily.</p></div>
+  <h2>Common questions</h2><div class="faq"><div class="faq-q">What is the average solar legal salary?</div><p class="faq-a">The median advertised solar legal salary is $155,000 a year. Half of the postings behind that figure fall between $144,000 and $205,000, and the full advertised range runs $82,000 to $205,000.</p><div class="faq-q">What is solar legal pay per hour?</div><p class="faq-a">The median works out at $74.52 an hour, annualised over 2,080 hours. Postings that quote an hourly rate are converted the same way.</p><div class="faq-q">How does solar legal pay compare with similar roles?</div><p class="faq-a">Against the same benchmark on Verde Talent: Battery Storage Legal at $155,000, Wind Legal at $155,000 and Grid Legal at $62,400, versus $155,000 for solar legal.</p><div class="faq-q">Where do these solar legal salary figures come from?</div><p class="faq-a">From 16 live US postings that advertise pay, across 6 employers, out of 20 open solar legal roles on Verde Talent. They are what employers advertise rather than offers made or salaries paid, and the page is rebuilt daily.</p><div class="faq-q">Which employers pay the most for solar legal roles?</div><p class="faq-a">On advertised starting pay, Invenergy ($205,000), Clearway Energy ($155,000) lead, among employers with 3 or more open postings that list pay.</p></div>
 
   <div class="cta"><a class="btn btn-primary" href="/browse/solar-jobs.html">See open solar roles</a><a class="btn btn-ghost" href="/hire/solar-recruiting.html">Hiring solar talent?</a></div>
 
-  <p class="method">Figures are what employers advertise in live postings, not offers made
-  or salaries paid. Hourly rates are annualised. Updated daily.</p>
+  
 
   
 </div>
-<p class="data-updated" style="max-width:1180px;margin:0 auto;padding:0 1.5rem 2rem;font-size:12px;color:var(--t3);">Data updated December 6, 2026</p>
+<p class="data-updated" style="max-width:1180px;margin:0 auto;padding:0 1.5rem 2rem;font-size:12px;color:var(--t3);">Data updated December 7, 2026</p>
 <footer class="site-footer">
   <div class="footer-links">
     <a href="/jobs.html">Jobs</a>
@@ -280,7 +315,7 @@ document.addEventListener('click', function(){
   document.getElementById('signinMenu').classList.remove('open');
 });
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the average solar legal salary?", "acceptedAnswer": {"@type": "Answer", "text": "The median advertised solar legal salary is $155,000 a year. Half of the postings behind that figure fall between $144,000 and $205,000, and the full advertised range runs $82,000 to $205,000."}}, {"@type": "Question", "name": "What is solar legal pay per hour?", "acceptedAnswer": {"@type": "Answer", "text": "The median works out at $74.52 an hour, annualised over 2,080 hours. Postings that quote an hourly rate are converted the same way."}}, {"@type": "Question", "name": "How does solar legal pay compare with similar roles?", "acceptedAnswer": {"@type": "Answer", "text": "Against the same benchmark on Verde Talent: Battery Storage Legal at $155,000, Wind Legal at $155,000 and Grid Legal at $62,400, versus $155,000 for solar legal."}}, {"@type": "Question", "name": "Where do these solar legal salary figures come from?", "acceptedAnswer": {"@type": "Answer", "text": "From 16 live US postings that advertise pay, across 6 employers, out of 20 open solar legal roles on Verde Talent. They are what employers advertise rather than offers made or salaries paid, and the page is rebuilt daily."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://verdetalent.com/salaries/solar-legal-salary.html", "name": "Solar Legal", "dateModified": "2026-12-06", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://verdetalent.com/"}, {"@type": "ListItem", "position": 2, "name": "Salaries", "item": "https://verdetalent.com/salaries.html"}, {"@type": "ListItem", "position": 3, "name": "Solar Legal", "item": "https://verdetalent.com/salaries/solar-legal-salary.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the average solar legal salary?", "acceptedAnswer": {"@type": "Answer", "text": "The median advertised solar legal salary is $155,000 a year. Half of the postings behind that figure fall between $144,000 and $205,000, and the full advertised range runs $82,000 to $205,000."}}, {"@type": "Question", "name": "What is solar legal pay per hour?", "acceptedAnswer": {"@type": "Answer", "text": "The median works out at $74.52 an hour, annualised over 2,080 hours. Postings that quote an hourly rate are converted the same way."}}, {"@type": "Question", "name": "How does solar legal pay compare with similar roles?", "acceptedAnswer": {"@type": "Answer", "text": "Against the same benchmark on Verde Talent: Battery Storage Legal at $155,000, Wind Legal at $155,000 and Grid Legal at $62,400, versus $155,000 for solar legal."}}, {"@type": "Question", "name": "Where do these solar legal salary figures come from?", "acceptedAnswer": {"@type": "Answer", "text": "From 16 live US postings that advertise pay, across 6 employers, out of 20 open solar legal roles on Verde Talent. They are what employers advertise rather than offers made or salaries paid, and the page is rebuilt daily."}}, {"@type": "Question", "name": "Which employers pay the most for solar legal roles?", "acceptedAnswer": {"@type": "Answer", "text": "On advertised starting pay, Invenergy ($205,000), Clearway Energy ($155,000) lead, among employers with 3 or more open postings that list pay."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://verdetalent.com/salaries/solar-legal-salary.html", "name": "Solar Legal", "dateModified": "2026-12-07", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://verdetalent.com/"}, {"@type": "ListItem", "position": 2, "name": "Salaries", "item": "https://verdetalent.com/salaries.html"}, {"@type": "ListItem", "position": 3, "name": "Solar Legal", "item": "https://verdetalent.com/salaries/solar-legal-salary.html"}]}}</script>
 </body>
 </html>

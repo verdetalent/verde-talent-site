@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -261,7 +289,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Vestas&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Vestas&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#4FB3FF66;color:#4FB3FF;background:#4FB3FF1a;">Wind</span><span class="tag">Python</span></div>
-  <div class="visa-note no"><i class="ti ti-world"></i><span>This posting says the role does not offer visa sponsorship.</span></div>
+  
   
   <div class="jp-fit" id="jpFit" hidden></div>
   <script type="application/json" id="vt-job">{"job_title": "Backend Engineer (Python)", "company": "Vestas", "location": "Leça do Balio, Gran, PT", "region": "International", "sector_buckets": ["Wind"], "job_category": "Engineering", "seniority_level": "Individual Contributor", "work_style": "Hybrid", "is_remote": false, "skills": ["Python"]}</script>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Vestas&#39; own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Visa</b><span>This posting says the role does not offer visa sponsorship</span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>In Vestas, we #PowerTheSolution – Can you?</strong></p><p><strong>Technology &amp; Operations &gt; Research &amp; Development (R&amp;D) &gt; DevEx</strong></p><p>Come and be part of the energy transition - Vestas&#39;s products have until now helped our customers avoid 1.7 billion tons of carbon emissions.</p><p>You will be part of the DevEx department; our purpose is to let module developers focus on development by providing services, applications, and automation to delivery teams. Our mission is to accelerate development time and enhance developer experience. We are looking for an experienced Tech Lead to guide a team of software engineers building reliable, scalable applications and backend services using Python and .NET. In this role, you will combine practical development, technical leadership, and planning responsibility, playing a key part in both delivery execution and the long‑term evolution of our systems and engineering practices.</p><p><strong>Responsibilities</strong></p><ul><li>Design, develop, and maintain scalable software solutions using Python</li><li>Build and enhance APIs, backend services, and microservice-based applications</li><li>Collaborate with product managers, architects, and engineers to deliver high-quality solutions</li><li>Write clean, maintainable, and thoroughly tested code</li><li>Lead code reviews and mentor engineers across the team</li><li>Diagnose and resolve complex technical issues in production environments</li><li>Improve performance, scalability, security, and reliability</li><li>Contribute to architecture decisions and engineering best practices</li></ul><p><strong>Qualifications</strong></p><ul><li>Bachelor&#39;s degree in Computer Science, Engineering, or a related field</li><li>5+ years of professional software development experience</li><li>Solid proficiency in Python and modern frameworks such as FastAPI, Flask, or Django</li><li>Experience developing and maintaining web applications, REST APIs, and backend services</li><li>Knowledge of software design principles, testing frameworks, and CI/CD practices</li><li>Experience with Graph DB (e.g., Neo4j) or other database technologies</li><li>Familiarity with building modern web applications, APIs, and frontend-backend integrations</li><li>Effective problem-solving capabilities and clear communication skills</li><li>Familiarity with .NET technologies</li></ul><p><strong>Competencies</strong></p><ul><li>Collaboration: Ability to work effectively with cross-functional teams</li><li>Comfortable working in an environment with shifting priorities</li><li>Communication: Effective verbal and written communication skills</li><li>Structured Approach: Ability to analyze complex systems and solve issues</li><li>Initiative: Takes initiative to identify and address potential problems</li><li>Continuous Learning: Keeps up-to-date with the latest industry trends and technologies</li><li>Customer Focus: Understands the importance of delivering high-quality services to end-users</li></ul><p><strong>What We Offer</strong></p><p>Work with a purpose, clearly understanding the value of what you&#39;re delivering and how it&#39;s contributing to avoid climate change.</p><p><strong>Additional information</strong></p><p>This is a hybrid position based in Porto, Portugal. Applicants must be authorized to work in Portugal. We are unable to sponsor or take over sponsorship of an employment visa at this time.</p><p>We will be reviewing applications on a rolling basis, therefore, early applications are encouraged. To apply for this opportunity, please submit your CV in English.</p><p>Please note: We reserve the right to amend or withdraw this job posting at any time.</p><p><strong>Our commitment to a fair hiring</strong></p><p>At Vestas, we evaluate all candidates solely based on their professional experience, education, and relevant skills. To support a fair recruitment process, we kindly ask that you remove any photos, dates of birth or graduation, gender pronouns, marital status, or other personal information not relevant to the role before submitting your CV/resume. Your CV/resume should focus on your professional and educational background, along with the necessary contact details (email and phone number). We train our hiring teams in inclusive evaluation and regularly review process outcomes to ensure fairness.</p><p><strong>DEIB Statement</strong></p><p>At Vestas, we recognize the value of diversity, equity, and inclusion in driving innovation and success. We strongly encourage individuals from all backgrounds to apply, particularly those who may hesitate due to their identity or feel they do not meet every criterion. As our CEO states, &quot;Expertise and talent come in many forms, and a diverse workforce enhances our ability to think differently and solve the complex challenges of our industry&quot;. Your unique perspective is what will help us powering the solution for a sustainable, green energy future.</p><p><strong>BEWARE – RECRUITMENT FRAUD</strong></p><p>It has come to our attention that there are a number of fraudulent emails from people pretending to work for Vestas. Read more via this link, https://www.vestas.com/en/careers/our-recruitment-process</p><p><strong>About Vestas</strong></p><p>Vestas is the energy industry’s global partner on sustainable energy solutions. We are specialised in designing, manufacturing, installing, and servicing wind turbines, both onshore and offshore.</p><p>Across the globe, we have installed more wind power than anyone else. We consider ourselves pioneers within the industry, as we continuously aim to design new solutions and technologies to create a more sustainable future for all of us. With more than 200 GW of wind power installed worldwide and 40+ years of experience in wind energy, we have an unmatched track record demonstrating our expertise within the field.</p><p>With 39,000 employees globally, we are a diverse team united by a common goal: to power the solution – today, tomorrow, and far into the future.</p><p>Vestas promotes a diverse workforce which embraces all social identities and is free of any discrimination. We commit to create and sustain an environment that acknowledges and harvests different experiences, skills, and perspectives. We also aim to give everyone equal access to opportunity.</p><p>To learn more about our company and life at Vestas, we invite you to visit our website at www.vestas.com and follow us on our social media channels. We also encourage you to join our Talent Universe to receive notifications on new and relevant postings.</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/33bd0219fe1eeaa97b73.html"><span class="more-job-t">Assistant Lead Engineer</span><span class="more-job-m">Vestas &middot; IN, TN</span></a><a class="more-job" href="/jobs/07ab694d4c9ab8c2b644.html"><span class="more-job-t">Logistics Senior Manager</span><span class="more-job-m">Vestas &middot; Windsor, CO</span></a><a class="more-job" href="/jobs/349c455d66f9819f3ba4.html"><span class="more-job-t">AI Innovation Consultant</span><span class="more-job-m">Vestas &middot; IN, TN</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-engineering-salary.html">What wind engineering roles pay</a><a class="more-chip" href="/careers/wind-engineering.html">What wind engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Wind">All wind jobs</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Vestas&#39; site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Vestas hiring</div><div class="rc-big rc-mid up">Hiring more</div><div class="rc-t">1210 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/vestas.html">All Vestas jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/49988df1ae662f89819a.html"><span class="more-job-t">Civil BoP Engineer Lead</span><span class="more-job-m">Vestas &middot; Melbourne, VIC, AU</span></a><a class="more-job" href="/jobs/72dbfca5721261514e5c.html"><span class="more-job-t">Evergreen - Offshore Service Technician</span><span class="more-job-m">Vestas &middot; Cheongsong-gun, Chun, KR</span></a><a class="more-job" href="/jobs/e6b46d291cbd9bb3485e.html"><span class="more-job-t">Lead Technical Bid Engineer (m/w/d)</span><span class="more-job-m">Vestas &middot; HH, DE</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-engineering-salary.html">What wind engineering roles pay</a><a class="more-chip" href="/careers/wind-engineering.html">What wind engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Wind">All wind jobs</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

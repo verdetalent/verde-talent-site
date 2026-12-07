@@ -17,13 +17,13 @@
 <script src="/alerts.js" defer></script>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-<title>Stem Inc Jobs and Careers | Verde Talent</title>
-<meta name="description" content="1 open Stem Inc job tracked on Verde Talent, including sales roles. Updated daily."/>
+<title>Stem Inc Jobs: Pay, Hiring Trend and Open Roles | Verde Talent</title>
+<meta name="description" content="1 open Stem Inc job. Pay by role, benefits, hiring trend and similar employers, from their own postings. Updated daily."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Verde Talent"/>
 <meta property="og:url" content="https://verdetalent.com/companies/stem-inc.html"/>
-<meta property="og:title" content="Stem Inc Jobs and Careers | Verde Talent"/>
-<meta property="og:description" content="1 open Stem Inc job tracked on Verde Talent, including sales roles. Updated daily."/>
+<meta property="og:title" content="Stem Inc Jobs: Pay, Hiring Trend and Open Roles | Verde Talent"/>
+<meta property="og:description" content="1 open Stem Inc job. Pay by role, benefits, hiring trend and similar employers, from their own postings. Updated daily."/>
 <meta property="og:image" content="https://verdetalent.com/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="canonical" href="https://verdetalent.com/companies/stem-inc.html"/>
@@ -228,6 +228,13 @@ list-style:none;}
 .bc-emp-sub{font-size:13px;color:var(--t2);margin-top:2px;}
 .bc-emp a{background:#4FB3FF;color:#052846;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;}
 .bc-emp a:hover{background:#6FC2FF;}
+.bc-empline{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;margin:0 0 1.25rem;padding:.55rem .85rem;border:0.5px solid rgba(79,179,255,0.22);border-radius:10px;background:rgba(79,179,255,0.04);font-size:13px;color:var(--t2);line-height:1.45;}
+.bc-empline i{color:#4FB3FF;font-size:15px;flex-shrink:0;}
+.bc-empline span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bc-empline b{color:var(--t1);font-weight:600;}
+.bc-empline a{margin-left:auto;color:#4FB3FF;font-weight:600;text-decoration:none;white-space:nowrap;}
+.bc-empline a:hover{color:#6FC2FF;text-decoration:underline;}
+@media (max-width:640px){.bc-empline .bc-empline-p{display:none;}}
 @media (max-width:640px){
   .bc-resume{padding:1.5rem 1rem 1.35rem;}
   .bc-title{font-size:18px;}
@@ -238,6 +245,35 @@ list-style:none;}
   .bc-search{flex-direction:column;}
   .bc-emp a{width:100%;text-align:center;}
 }
+
+.cv-kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:1.2rem 0;}
+.cv-kf-i{background:var(--card);border:0.5px solid var(--bdr);border-radius:10px;padding:.8rem .95rem;}
+.cv-kf-n{font-size:20px;font-weight:700;color:var(--grn);}
+.cv-kf-k{font-size:12.5px;color:var(--t3);margin-top:2px;}
+.cv-sn{margin:-.4rem 0 1.3rem;padding:.15rem 0;border-top:0.5px solid var(--bdr);border-bottom:0.5px solid var(--bdr);}
+.cv-sn-l{display:flex;gap:10px;font-size:12.5px;line-height:1.5;padding:.32rem 0;color:var(--t3);}
+.cv-sn-l + .cv-sn-l{border-top:0.5px dashed var(--bdr);}
+.cv-sn-h{flex:none;width:62px;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px;}
+.cv-sn-t{flex:1;min-width:0;color:var(--t2);}
+.cv-sn-t b{color:var(--t1,#fff);font-weight:600;}
+.cv-sn-t a{color:var(--grn);font-size:12px;margin-left:4px;}
+.wrap > .bc-resume{margin:1.2rem 0 1.8rem;}
+.cv-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 .6rem;}
+.cv-chips-k{font-size:11.5px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;width:52px;}
+.cv-chip{font-size:12.5px;color:var(--t2);background:var(--card);border:0.5px solid var(--bdr);border-radius:999px;
+padding:.25rem .65rem;text-decoration:none;}
+.cv-chip b{color:var(--t3);font-weight:500;margin-left:3px;}
+a.cv-chip:hover{border-color:var(--grn);}
+.cv-chips:last-of-type{margin-bottom:.9rem;}
+.cv-card{background:var(--card);border:0.5px solid var(--bdr);border-radius:12px;padding:1rem 1.1rem .4rem;}
+.cv-chart{width:100%;height:auto;display:block;}
+.cv-chart .b{stroke:var(--bdr2);stroke-width:1}
+.cv-chart .a{fill:var(--grn);opacity:.12}
+.cv-chart .l{fill:none;stroke:var(--grn);stroke-width:2}
+.cv-chart .d{fill:var(--grn)}
+.cv-chart text{fill:var(--t3);font-size:11px}
+.cv-sub{font-size:12px;color:var(--t3);font-weight:400;margin-left:6px;}
+.cv-head .row-name,.cv-head .row-n{font-size:11.5px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;}
 </style>
 </head>
 <body>
@@ -284,27 +320,21 @@ list-style:none;}
 </nav>
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/companies.html">Companies</a><span class="sep">&rsaquo;</span><span aria-current="page">Stem Inc</span></nav>
-  <div class="co-head"><h1>Stem Inc Jobs and Careers</h1>
+  <div class="co-head"><h1>Stem Inc jobs, pay and hiring</h1>
   <div class="co-follow"><button type="button" data-vt-follow data-company="Stem Inc" data-slug="stem-inc">Follow</button>
   <span class="co-follow-note">Get an email when they post a new role</span></div></div>
-  <div class="updated">Updated December 6, 2026</div>
-  <p class="lede">1 open Stem Inc role is tracked on Verde Talent right now, across battery storage work. It links through to the full posting.</p>
+  <div class="updated">Updated December 7, 2026</div>
+  <p class="lede">Yes, Stem Inc is hiring: 1 open role, mostly sales work, about the same as in July.</p>
 
-  <div class="stats"><div class="stat"><div class="stat-n">1</div><div class="stat-k">role open now</div></div><div class="stat"><div class="stat-n">1</div><div class="stat-k">locations tracked</div></div><div class="stat"><div class="stat-n">~569</div><div class="stat-k">employees</div></div></div>
+  <div class="cv-kf"><div class="cv-kf-i"><div class="cv-kf-n">1</div><div class="cv-kf-k">open role now</div></div><div class="cv-kf-i"><div class="cv-kf-n">Steady</div><div class="cv-kf-k">open roles since July</div></div></div>
 
   <aside class="bc" data-nosnippet aria-label="Get matched, search jobs or post a job" data-src="company-stem-inc"><div class="bc-resume"><p class="bc-title">Get found by Stem Inc and other clean energy employers</p><label class="bc-drop" id="bcDrop"><input type="file" accept=".pdf,.doc,.docx" id="bc-resume" aria-label="Upload your resume"/><span class="bc-btn"><i class="ti ti-upload"></i><span id="bcLabel">Upload your resume</span></span></label><div class="bc-free">Free &middot; your profile is built in less than a minute</div><ul class="bc-flow" aria-label="What you get"><li><i class="ti ti-check"></i>Get matched to jobs and employers</li><li><i class="ti ti-currency-dollar"></i>See what you should be paid</li><li><i class="ti ti-lock"></i>Stay hidden from current employer</li></ul><div class="bc-alt">No resume? <a class="bc-manual" href="/create-profile.html?src=company-stem-inc-linkedin&amp;li=1">Use your LinkedIn profile</a> or <a class="bc-manual" href="/create-profile.html?src=company-stem-inc-manual">fill it in by hand</a></div></div></aside>
 
-  
+  <h2>Open roles at Stem Inc</h2><div class="cv-chips"><span class="cv-chips-k">What</span><span class="cv-chip">Sales <b>1</b></span></div><div class="job-rows"><a class="job-row" href="/jobs/3da1b7f23839fa05de00.html"><div class="job-title">Senior Account Executive</div><div class="job-meta">Berlin, Germany</div></a></div>
 
-  
+  <h2>Stem Inc open roles over time</h2><div class="cv-card"><svg viewBox="0 0 640 150" class="cv-chart" role="img" aria-label="Open Stem Inc roles by day"><line x1="30" y1="120" x2="610" y2="120" class="b"/><polygon points="30.0,120 30.0,30.0 33.9,30.0 37.7,30.0 41.6,30.0 45.5,30.0 49.3,30.0 53.2,90.0 57.1,90.0 60.9,90.0 64.8,90.0 68.7,90.0 72.5,90.0 76.4,90.0 80.3,90.0 84.1,90.0 88.0,90.0 91.9,90.0 95.7,90.0 99.6,90.0 103.5,90.0 107.3,90.0 111.2,90.0 115.1,90.0 118.9,90.0 122.8,90.0 126.7,90.0 130.5,90.0 134.4,90.0 138.3,90.0 142.1,90.0 146.0,90.0 149.9,90.0 153.7,90.0 157.6,90.0 161.5,90.0 165.3,90.0 169.2,90.0 173.1,90.0 176.9,90.0 180.8,90.0 184.7,90.0 188.5,90.0 192.4,90.0 196.3,90.0 200.1,90.0 204.0,90.0 207.9,90.0 211.7,90.0 215.6,90.0 219.5,90.0 223.3,90.0 227.2,90.0 231.1,90.0 234.9,90.0 238.8,90.0 242.7,90.0 246.5,90.0 250.4,90.0 254.3,90.0 258.1,90.0 262.0,90.0 265.9,90.0 269.7,90.0 273.6,90.0 277.5,90.0 281.3,90.0 285.2,90.0 289.1,90.0 292.9,90.0 296.8,90.0 300.7,90.0 304.5,90.0 308.4,90.0 312.3,90.0 316.1,90.0 320.0,90.0 323.9,90.0 327.7,90.0 331.6,90.0 335.5,90.0 339.3,90.0 343.2,90.0 347.1,90.0 350.9,90.0 354.8,90.0 358.7,90.0 362.5,90.0 366.4,90.0 370.3,90.0 374.1,90.0 378.0,90.0 381.9,90.0 385.7,90.0 389.6,90.0 393.5,90.0 397.3,90.0 401.2,90.0 405.1,90.0 408.9,90.0 412.8,90.0 416.7,90.0 420.5,90.0 424.4,90.0 428.3,90.0 432.1,90.0 436.0,90.0 439.9,90.0 443.7,90.0 447.6,90.0 451.5,90.0 455.3,90.0 459.2,90.0 463.1,90.0 466.9,90.0 470.8,90.0 474.7,90.0 478.5,90.0 482.4,90.0 486.3,90.0 490.1,90.0 494.0,90.0 497.9,90.0 501.7,90.0 505.6,90.0 509.5,90.0 513.3,90.0 517.2,90.0 521.1,90.0 524.9,90.0 528.8,90.0 532.7,90.0 536.5,90.0 540.4,90.0 544.3,90.0 548.1,90.0 552.0,90.0 555.9,90.0 559.7,90.0 563.6,90.0 567.5,90.0 571.3,90.0 575.2,90.0 579.1,90.0 582.9,90.0 586.8,90.0 590.7,90.0 594.5,90.0 598.4,90.0 602.3,90.0 606.1,90.0 610.0,90.0 610.0,120" class="a"/><polyline points="30.0,30.0 33.9,30.0 37.7,30.0 41.6,30.0 45.5,30.0 49.3,30.0 53.2,90.0 57.1,90.0 60.9,90.0 64.8,90.0 68.7,90.0 72.5,90.0 76.4,90.0 80.3,90.0 84.1,90.0 88.0,90.0 91.9,90.0 95.7,90.0 99.6,90.0 103.5,90.0 107.3,90.0 111.2,90.0 115.1,90.0 118.9,90.0 122.8,90.0 126.7,90.0 130.5,90.0 134.4,90.0 138.3,90.0 142.1,90.0 146.0,90.0 149.9,90.0 153.7,90.0 157.6,90.0 161.5,90.0 165.3,90.0 169.2,90.0 173.1,90.0 176.9,90.0 180.8,90.0 184.7,90.0 188.5,90.0 192.4,90.0 196.3,90.0 200.1,90.0 204.0,90.0 207.9,90.0 211.7,90.0 215.6,90.0 219.5,90.0 223.3,90.0 227.2,90.0 231.1,90.0 234.9,90.0 238.8,90.0 242.7,90.0 246.5,90.0 250.4,90.0 254.3,90.0 258.1,90.0 262.0,90.0 265.9,90.0 269.7,90.0 273.6,90.0 277.5,90.0 281.3,90.0 285.2,90.0 289.1,90.0 292.9,90.0 296.8,90.0 300.7,90.0 304.5,90.0 308.4,90.0 312.3,90.0 316.1,90.0 320.0,90.0 323.9,90.0 327.7,90.0 331.6,90.0 335.5,90.0 339.3,90.0 343.2,90.0 347.1,90.0 350.9,90.0 354.8,90.0 358.7,90.0 362.5,90.0 366.4,90.0 370.3,90.0 374.1,90.0 378.0,90.0 381.9,90.0 385.7,90.0 389.6,90.0 393.5,90.0 397.3,90.0 401.2,90.0 405.1,90.0 408.9,90.0 412.8,90.0 416.7,90.0 420.5,90.0 424.4,90.0 428.3,90.0 432.1,90.0 436.0,90.0 439.9,90.0 443.7,90.0 447.6,90.0 451.5,90.0 455.3,90.0 459.2,90.0 463.1,90.0 466.9,90.0 470.8,90.0 474.7,90.0 478.5,90.0 482.4,90.0 486.3,90.0 490.1,90.0 494.0,90.0 497.9,90.0 501.7,90.0 505.6,90.0 509.5,90.0 513.3,90.0 517.2,90.0 521.1,90.0 524.9,90.0 528.8,90.0 532.7,90.0 536.5,90.0 540.4,90.0 544.3,90.0 548.1,90.0 552.0,90.0 555.9,90.0 559.7,90.0 563.6,90.0 567.5,90.0 571.3,90.0 575.2,90.0 579.1,90.0 582.9,90.0 586.8,90.0 590.7,90.0 594.5,90.0 598.4,90.0 602.3,90.0 606.1,90.0 610.0,90.0" class="l"/><circle cx="610.0" cy="90.0" r="3.5" class="d"/><text x="2" y="34.0">3</text><text x="115.1" y="144">Aug</text><text x="234.9" y="144">Sep</text><text x="350.9" y="144">Oct</text><text x="470.8" y="144">Nov</text><text x="586.8" y="144">Dec</text></svg><p class="note">Steady since July 10. Busiest day: July 10, quietest: July 16. Postings live on Stem Inc&#39;s careers site, counted every day.</p></div>
 
-  <h2>Open roles at Stem Inc</h2><div class="job-rows"><a class="job-row" href="/jobs/3da1b7f23839fa05de00.html"><div class="job-title">Senior Account Executive</div><div class="job-meta">Berlin, Germany</div></a></div>
-
-  
-
-  <h2>What Stem Inc posts most</h2><div class="rows"><div class="row"><span class="row-name">Sales</span><span class="row-n">1</span></div></div>
-
-  
+  <h2>Stem Inc in the news</h2><div class="job-rows"><a class="job-row" href="/news/edc4e6de58b5f5aa5894.html"><div class="job-title">ESS Inc files for Chapter 7 bankruptcy; Stem Inc flags ‘going concern’ doubts amidst Athena optimisation platform sale</div><div class="job-meta">Energy Storage News · 2026-11-18</div></a></div>
 
   <h2>Common questions</h2><div class="faq"><div class="faq-q">Is Stem Inc hiring?</div><p class="faq-a">Yes - 1 open role from Stem Inc is tracked on Verde Talent today. The list is rebuilt daily, so roles that close drop off and new postings appear the day after they go up.</p><div class="faq-q">What kinds of jobs does Stem Inc post?</div><p class="faq-a">Mostly sales (1), counted across every open Stem Inc posting tracked today.</p><div class="faq-q">How big is Stem Inc?</div><p class="faq-a">Stem Inc employs about 569 people.</p></div>
 
@@ -312,7 +342,7 @@ list-style:none;}
   <p class="method">Counts are open roles tracked on Verde Talent today, rebuilt daily from
   Stem Inc&#39;s live postings. Pay figures are what the postings advertise, not offers made.</p>
 </div>
-<p class="data-updated" style="max-width:1180px;margin:0 auto;padding:0 1.5rem 2rem;font-size:12px;color:var(--t3);">Data updated December 6, 2026</p>
+<p class="data-updated" style="max-width:1180px;margin:0 auto;padding:0 1.5rem 2rem;font-size:12px;color:var(--t3);">Data updated December 7, 2026</p>
 <footer class="site-footer">
   <div class="footer-links">
     <a href="/jobs.html">Jobs</a>
@@ -355,7 +385,7 @@ document.addEventListener('click', function(){
 </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Stem Inc", "industry": "Storage", "url": "https://stem.wd12.myworkdayjobs.com/StemInc", "numberOfEmployees": {"@type": "QuantitativeValue", "value": 569}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Stem Inc hiring?", "acceptedAnswer": {"@type": "Answer", "text": "Yes - 1 open role from Stem Inc is tracked on Verde Talent today. The list is rebuilt daily, so roles that close drop off and new postings appear the day after they go up."}}, {"@type": "Question", "name": "What kinds of jobs does Stem Inc post?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly sales (1), counted across every open Stem Inc posting tracked today."}}, {"@type": "Question", "name": "How big is Stem Inc?", "acceptedAnswer": {"@type": "Answer", "text": "Stem Inc employs about 569 people."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://verdetalent.com/companies/stem-inc.html", "name": "Stem Inc", "dateModified": "2026-12-06", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://verdetalent.com/"}, {"@type": "ListItem", "position": 2, "name": "Companies", "item": "https://verdetalent.com/companies.html"}, {"@type": "ListItem", "position": 3, "name": "Stem Inc", "item": "https://verdetalent.com/companies/stem-inc.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://verdetalent.com/companies/stem-inc.html", "name": "Stem Inc", "dateModified": "2026-12-07", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://verdetalent.com/"}, {"@type": "ListItem", "position": 2, "name": "Companies", "item": "https://verdetalent.com/companies.html"}, {"@type": "ListItem", "position": 3, "name": "Stem Inc", "item": "https://verdetalent.com/companies/stem-inc.html"}]}}</script>
 
 <script>
 (function wireBrowseConvert() {

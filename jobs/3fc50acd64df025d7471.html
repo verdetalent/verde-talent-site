@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -261,7 +289,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Nextpower (formerly Nextracker)&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Nextpower (formerly Nextracker)&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#22E09A66;color:#22E09A;background:#22E09A1a;">Solar</span><span class="tag">inverter</span></div>
-  <div class="visa-note"><i class="ti ti-world"></i><span>Nextpower (formerly Nextracker) had 38 H-1B visa petitions approved in FY2026 (USCIS). This posting doesn't say whether this role sponsors. <a href="/browse/visa-sponsorship-jobs.html">Visa sponsorship jobs</a></span></div>
+  
   
   <div class="jp-fit" id="jpFit" hidden></div>
   <script type="application/json" id="vt-job">{"job_title": "Sr. Test Engineer", "company": "Nextpower (formerly Nextracker)", "location": "AZ", "region": "US", "sector_buckets": ["Solar"], "job_category": "Engineering", "seniority_level": "Individual Contributor", "work_style": "On-site", "is_remote": false, "skills": ["inverter"]}</script>
@@ -276,8 +304,11 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Nextpower (formerly Nextracker)&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Visa history</b><span>Nextpower (formerly Nextracker): 38 H-1B approvals in FY2026 <span class="js-co" title="U.S. government (USCIS) data on the company. This posting doesn&#39;t say whether this role sponsors.">company-wide, not this posting</span></span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>Job Description:</strong></p><p><strong>Senior Test Engineer</strong></p><p><strong>Onsite: Mesa, AZ with Travel</strong></p><p>Nextpower is seeking a <strong>Senior Test Engineer</strong> to lead the development, deployment, and continuous improvement of manufacturing test systems for high-power electronic and power conversion products. This role ensures inverter products meet established performance, safety, quality, and reliability requirements prior to shipment.</p><p>As a senior individual contributor, this position will independently solve complex manufacturing test challenges, establish test methods and procedures, and provide technical guidance across engineering, manufacturing, quality, and contract manufacturing teams. The ideal candidate brings deep expertise in automated testing and high-power electronics, with experience in grid-scale power conversion systems strongly preferred.</p><p><strong>**Key Responsibilities</strong>**</p><ul><li>Develop, implement, and optimize <strong>end-of-line (EOL) manufacturing test systems</strong> for inverter and power conversion products.</li><li>Serve as a technical subject matter expert for manufacturing test, providing guidance and solutions for complex test and production issues.</li><li>Define test strategies, methods, procedures, and acceptance criteria for new and existing products.</li><li>Validate and qualify <strong>automated test equipment (ATE)</strong> and test processes prior to deployment into production.</li><li>Evaluate test coverage and develop solutions to improve defect detection, product quality, and manufacturing reliability.</li><li>Lead analysis and root-cause troubleshooting of complex production failures involving product hardware, software, test equipment, and manufacturing processes.</li><li>Develop, maintain, and improve manufacturing test software, automated test sequences, and associated test infrastructure.</li><li>Analyze test data and production trends to identify systemic issues, reduce false failures, improve first-pass yield, and increase test efficiency.</li><li>Support <strong>NPI, factory commissioning, production ramp, and transfer of test systems</strong> into manufacturing environments.</li><li>Act as a senior escalation resource for <strong>contract manufacturers (CMs)</strong>, guiding troubleshooting and resolution of complex test equipment and production issues.</li><li>Partner across Manufacturing, Quality, Product Engineering, Reliability, and external manufacturing organizations to resolve technical issues and drive continuous improvement.</li><li>Evaluate and adapt existing test methodologies while developing new approaches for complex or emerging manufacturing requirements.</li><li>Develop and maintain test specifications, procedures, technical documentation, and troubleshooting standards.</li><li>Provide technical guidance and mentorship to engineers and other team members as needed.</li></ul><p><strong>**Qualifications</strong>**</p><ul><li>Bachelor’s degree in <strong>Electrical Engineering</strong> or a related technical field.</li><li><strong>8+ years of relevant experience</strong> in manufacturing test engineering, test automation, electrical engineering, or a related discipline.</li><li>Advanced experience developing, validating, and supporting automated test systems in a manufacturing environment.</li><li>Demonstrated experience testing <strong>high-power electronics and power conversion systems</strong>.</li><li>Strong knowledge of electrical test methods, instrumentation, automated test equipment, data acquisition, and failure analysis.</li><li>Demonstrated ability to independently troubleshoot and resolve complex electrical, hardware, software, and manufacturing test issues.</li><li>Experience developing or maintaining manufacturing test software and automated test sequences.</li><li>Ability to analyze complex technical data, evaluate multiple variables, and determine appropriate methods and solutions.</li><li>Experience working across engineering disciplines and influencing technical decisions without direct authority.</li><li>Strong communication skills with the ability to advise internal and external stakeholders on complex technical matters.</li></ul><p><strong>**Preferred Qualifications</strong>**</p><ul><li>Experience with <strong>grid-scale power conversion, inverters, renewable energy systems, or similar high-power electrical products</strong>.</li><li>Experience supporting manufacturing test systems throughout <strong>NPI, factory commissioning, production ramp, and high-volume manufacturing</strong>.</li><li>Experience working directly with contract manufacturers and serving as a technical escalation point for production test issues.</li><li>Experience developing new test methodologies or significantly improving existing test processes.</li><li>Demonstrated success improving test coverage, reducing false failures, increasing first-pass yield, or improving manufacturing test efficiency.</li></ul><p>At Nextpower, we are driving the global energy transition with an integrated clean energy technology platform that combines intelligent structural, electrical, and digital solutions for utility-scale power plants. Our comprehensive portfolio enables faster project delivery, higher performance, and greater reliability, helping our customers capture the full value of solar power. Our talented worldwide teams are redefining how solar power plants are designed, built, and operated every day with smart technology, data-driven insights, and advanced automation. Together, we’re building the foundation for the world’s next generation of clean energy infrastructure.</p><p>Nextpower is an equal opportunity employer. We celebrate diversity and are committed to creating an inclusive environment for all employees.</p><p><strong>**We are Nextpower</strong>**</p></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Nextpower (formerly Nextracker)&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Nextpower (formerly Nextracker) hiring</div><div class="rc-t">86 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/nextpower-formerly-nextracker.html">All Nextpower (formerly Nextracker) jobs &rarr;</a></div><div class="rc-src">Visa history: USCIS H-1B Employer Data Hub. Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
   <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/200f0039db60fd8f0c21.html"><span class="more-job-t">Senior Technical Sales Engineer – Power Conversion &amp; Energy Storage</span><span class="more-job-m">Nextpower (formerly Nextracker) &middot; AZ</span></a><a class="more-job" href="/jobs/36da21570074bdd1a4b5.html"><span class="more-job-t">Manufacturing Reliability Engineer - Power Conversion</span><span class="more-job-m">Nextpower (formerly Nextracker) &middot; AZ</span></a><a class="more-job" href="/jobs/cb5930c81c6b728b5c0b.html"><span class="more-job-t">Chief Engineer, Manufacturing Excellence</span><span class="more-job-m">Nextpower (formerly Nextracker) &middot; AZ</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/solar-engineering-salary.html">What solar engineering roles pay</a><a class="more-chip" href="/careers/solar-engineering.html">What solar engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Solar&amp;location=Arizona">All solar jobs in Arizona</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

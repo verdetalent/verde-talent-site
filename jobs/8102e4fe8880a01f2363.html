@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to GE Vernova&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Benefits listed</b><span>Relocation help</span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>*</strong><strong>*Job Description Summary</strong><strong>*</strong>*</p><p>As a Substation Automation Engineer, you will support the technical delivery of digital control and protection systems for complex HVDC projects. Operating across New Product Introduction (NPI), requisition (ITO/OTR), and Product Care, you will combine hands-on engineering execution—such as IEC 61850 configuration, schematic design, and system testing—with continuous learning and collaboration alongside senior technical experts to meet project cost, schedule, and quality targets.</p><p><strong>**Job Description</strong>**</p><p><strong>Key Responsibilities</strong></p><p><strong>1. Design, Implementation and Integration</strong></p><p>·        Support project designs and delivery in alignment with customer specifications, internal reference solutions, and senior engineer guidance.</p><p>·        Assist in the preparation of base and detailed design documents for HVDC Control and Protection systems, including communication architecture descriptions, HMI Functional Design Specifications (FDS), test specifications, I/O lists, and switchgear interlocking specifications.</p><p>·        Prepare IED configurations for Bay Control Units (BCU) and Merging Units (MU) based on approved I/O lists.</p><p>·        Configure IEC 61850-based systems (GOOSE, SV, MMS) utilizing vendor-specific tools and System Configuration Tools to generate Substation Configuration Description Language (SCL) files.</p><p>·        Assist in preparing HMI and Communication Gateway database configurations based on I/O lists.</p><p>·        Support the integration of IEDs, HMIs, and Gateways during Factory Acceptance Testing (FAT).</p><p>·        Assist in preparing Fibre Optic Cable schedules (interconnection diagrams) based on communication architecture and panel layouts.</p><p>·        Produce control panel and cabinet manufacturing documentation using standard design tools (e.g., Engineering Base):</p><p>o   Panel General Assembly (GA) drawings, Cabinet Design, and Electrical Schematics.</p><p>o   Interconnection Diagrams and Cable Schedules.</p><p>o   Bills of Materials (BOM) and Routine Test specifications.</p><p>·        Verify electrical and physical interfaces between HVDC Control and Protection cabinets and primary equipment (e.g., Circuit Breakers, Disconnectors, Earth Switches, and Instrument Transformers [CT/VT/CVT]) under the direction of senior engineers.</p><p><strong>2. Testing and Debugging</strong></p><p>·        Assist with systematic root-cause analysis and debugging for electrical circuits, auxiliary power systems, control panels, and automation hardware during manufacturing and Factory Acceptance Testing (FAT).</p><p>·        Troubleshoot IEC 61850 communication streams, sampled values (SV), and Layer 2/3 substation network switches using industry-standard tools (e.g., Wireshark, IED Scout) with guidance from senior staff.</p><p>·        Support FAT execution, help coordinate control system integration with Balance of Plant (BoP) and SCADA/HMI platforms, and work closely with assembly and QA teams during cabinet wiring and integration.</p><p><strong>3. Continuous Improvement &amp; Collaboration</strong></p><p>·        Actively participate in technical training, skill development, and knowledge-sharing initiatives within the department.</p><p>·        Collaborate with cross-functional teams (project management, primary design, quality) to ensure design quality and support delivery targets.</p><p>·        Review design documents under the mentorship of senior engineers, contributing fresh perspectives to continuous improvement initiatives.</p><p><strong>Required Qualifications</strong></p><p>·        Bachelor’s or master’s degree in electrical engineering, or a related field.</p><p>·        <strong>4-8 years</strong> of professional experience in IEC 61850-based substation control and protection system design, integration, testing, or commissioning.</p><p>·        Foundational hands-on debugging and troubleshooting experience across hardware, wiring, measurement circuits, and IEC 61850 communication protocols (GOOSE, SV, MMS).</p><p>·        Familiarity with electrical schematic design, cabinet engineering, interconnection engineering, and C&amp;P relay logic development.</p><p>·        Basic technical understanding of substation measurement circuits, hardware signal mapping, and tripping/interlocking schemes.</p><p><strong>Desired Characteristics</strong></p><p>·        Familiarity with industrial cybersecurity best practices.</p><p>·        Strong oral, written, and interpersonal communication skills with a willingness to learn in a complex system engineering environment.</p><p>·        Demonstrated ability to take direction, solve routine engineering problems, and work effectively within a multidisciplinary team.</p><p>·        A detail-oriented mindset focused on producing quality designs that meet performance and reliability targets.</p><p><strong>*</strong><strong>*Additional Information</strong><strong>*</strong>*</p><p><strong>Relocation Assistance Provided:</strong>Yes</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/55af81011d766978920e.html"><span class="more-job-t">3D Substation Physical Designer</span><span class="more-job-m">GE Vernova &middot; Remote</span></a><a class="more-job" href="/jobs/3346c107ae4c08e6faeb.html"><span class="more-job-t">High Voltage Substation Senior Project Manager</span><span class="more-job-m">GE Vernova &middot; Remote</span></a><a class="more-job" href="/jobs/81c7940a3225818601d9.html"><span class="more-job-t">Lead Automation Test Engineer (HVDC Power Systems)</span><span class="more-job-m">GE Vernova &middot; Stafford, United Kingdom</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-engineering-salary.html">What grid engineering roles pay</a><a class="more-chip" href="/careers/grid-engineering.html">What grid engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Grid">All grid jobs</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on GE Vernova&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">GE Vernova hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">129 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/ge-vernova.html">All GE Vernova jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/c4db67d934cd0bf4b180.html"><span class="more-job-t">Grid Integration Program Manager &amp; Operations-1</span><span class="more-job-m">GE Vernova &middot; Location not listed</span></a><a class="more-job" href="/jobs/599a4fe919f2be53f08e.html"><span class="more-job-t">HVDC Site Commissioning Manager</span><span class="more-job-m">GE Vernova &middot; Remote</span></a><a class="more-job" href="/jobs/0e26a03e892f89bd3487.html"><span class="more-job-t">Technical Leader – Wind Turbine Blade Structural Components</span><span class="more-job-m">GE Vernova &middot; Bengaluru, India</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-engineering-salary.html">What grid engineering roles pay</a><a class="more-chip" href="/careers/grid-engineering.html">What grid engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Grid">All grid jobs</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

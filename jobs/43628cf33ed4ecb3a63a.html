@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -261,7 +289,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Eversource Energy&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Eversource Energy&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#B588FF66;color:#B588FF;background:#B588FF1a;">Grid</span></div>
-  <div class="visa-note no"><i class="ti ti-world"></i><span>This posting says the role does not offer visa sponsorship.</span></div>
+  
   
   <div class="jp-fit" id="jpFit" hidden></div>
   <script type="application/json" id="vt-job">{"job_title": "Supervisor, Construction Transmission", "company": "Eversource Energy", "location": "Berlin, CT", "region": "US", "sector_buckets": ["Grid"], "job_category": "Construction/Field", "seniority_level": "Individual Contributor", "work_style": "On-site", "is_remote": false, "salary_annual_max": 144560.0}</script>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Eversource Energy&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Visa</b><span>This posting says the role does not offer visa sponsorship</span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>Eversource will not offer immigration-related sponsorship for this position (e.g., H-1B, O-1, J-1, TN, E-3, etc.).  Applicants requiring visa sponsorship to start employment with Eversource will not be considered.</p><p>Eversource is looking for a <strong>Supervisor, Construction</strong> in Connecticut to support Transmission. In this role you are responsible for all aspects of the construction field management and construction inspection process of projects for transmission lines and substations in Connecticut and Massachusetts. Directly supervise Transmission Construction Representatives. Supervisors will work with Project Managers, Engineering, Scheduling, Contract Administration, other Transmission Group managers, CONVEX, Legal, Purchasing, and field staff to ensure the safe and timely completion of work meeting Eversource&#39;s quality standards. Responsible for ensuring compliance with environmental programs, policies, rules, and regulations; will direct safety awareness and compliance initiatives within the department; and be responsible for monitoring the safety and environmental performance of contractors.</p><p><strong>Essential Functions:</strong></p><ul><li>Supervises the performance of all aspects of construction field management activities for Substation and Transmission Lines where contractor resources are utilized.</li><li>Works effectively with Project Managers, Engineering, Scheduling, Contract Administration, other transmission business managers, CONVEX, Legal, Purchasing and field staff to provide support using contractor resources to ensure the safe and timely completion of work meeting Eversource’s quality standards.</li><li>Responsible for managing all aspects of the construction phase of projects relative to cost, productivity, schedule, best practices, and Eversource Policies and Procedures.</li><li>Ensures compliance with environmental programs, policies, rules and regulations.</li><li>Directs efforts to achieve world-class excellence regarding safe work practices and safety performance.</li><li>Promotes teamwork among and between all members of the Transmission and Distribution organizations in his/her jurisdiction and other internal groups.</li><li>The position requires system-wide on-call responsibilities.</li></ul><p><strong>Technical Knowledge/Skill/Education/Licenses/Certifications:</strong></p><p>Technical Knowledge/Skill:</p><ul><li>Detailed knowledge of transmission construction</li><li>Thorough knowledge of applicable work practices and procedures, and safety requirements</li><li>Possess a detailed knowledge of transmission power system operations, maintenance, and construction.</li><li>Must have good human resource management and business planning skills</li><li>Must have a working knowledge of information technology and the use of Eversource&#39;s office automation and information systems.</li><li>Must have good written and oral communications ability.</li></ul><p>Education:</p><ul><li>Bachelor&#39;s degree in Applied Science, Engineering, Finance, Business, or the equivalent.</li></ul><p>Experience:</p><ul><li>A minimum of five (5) to ten (10) years of construction, maintenance, or related experience are required.</li><li>Experience in Energy Delivery and transmission experience is preferred.</li><li>Supervisory experience of both non-bargaining unit and bargaining unit employees is preferred.</li></ul><p>Licenses &amp; Certifications:</p><ul><li>Must hold a valid motor vehicle driver’s license.</li></ul><p><strong>Working Conditions:</strong></p><ul><li>Must be available to work emergency restoration assignment as required.</li><li>Must be available to travel between MA/CT/NH as necessary.</li></ul><p><strong>Mental Aspects</strong>:</p><ul><li>N/A</li></ul><p>#LI-ES3</p><p>#tranajd</p><p><strong>Competencies:</strong></p><p>Build trusting relationships</p><p>Manage and develop people</p><p>Foster teamwork and cross-functional collaboration</p><p>Lead change</p><p>Communicate strategic vision</p><p>Create an engaged workforce</p><p>Focus on the customer</p><p>Take ownership &amp; accountability</p><p><strong>Compensation and Benefits:</strong></p><p>Eversource offers a competitive total rewards program. Check out our careers site for an overview of our benefits programs. Salary is commensurate with your experience. This position is eligible for a potential incentive. The annual salary range for this position is:</p><p>$130,100.00-$144,560.00</p><p><strong>Worker Type:</strong></p><p>Regular</p><p><strong>Number of Openings:</strong></p><p>1</p><p><strong>Emergency Response:</strong></p><p>Responding to emergency situations to meet customers’ needs is part of every employee’s role. If employed, you will be given an Emergency Restoration assignment.  This means you may be called to assist during an emergency outside of your normal responsibilities, work hours and location.</p><p><strong>EEO Statement</strong>:</p><p>Eversource Energy is an Equal Opportunity Employer.  All qualified applicants will receive consideration for employment without regard to age, race, color, sex, sexual orientation, gender identity, national origin, religion, disability status, or protected veteran status.</p><p>VEVRRA Federal Contractor</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/fa19c4f6bb01c35dcb82.html"><span class="more-job-t">Substation Automation Technician - Berlin, CT</span><span class="more-job-m">Eversource Energy &middot; Berlin, CT</span></a><a class="more-job" href="/jobs/07f9abde375cc1ac7993.html"><span class="more-job-t">Meter Service Mechanic</span><span class="more-job-m">Eversource Energy &middot; Norwalk, CT</span></a><a class="more-job" href="/jobs/5b10c9a19e0c03c9e106.html"><span class="more-job-t">Line Mechanic (East Hampton, CT)</span><span class="more-job-m">Eversource Energy &middot; East Hampton, CT</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-construction-field-salary.html">What grid construction &amp; field roles pay</a><a class="more-chip" href="/careers/grid-construction-field.html">What grid construction &amp; field work involves</a><a class="more-chip" href="/jobs.html?sector=Grid&amp;location=Connecticut">All grid jobs in Connecticut</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Eversource Energy&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h"><i class="ti ti-map-pin"></i>In Berlin, CT</div><a class="rc-k" href="#nearby">Clean energy jobs within 60 miles</a><a class="rc-big" href="#nearby">186</a><div class="rc-t">from 6 employers, including Eversource Energy, Trinity Solar, Avangrid Renewables</div><a class="rc-more" href="#nearby">See jobs near Berlin &rarr;</a></div><div class="rc-card"><div class="rc-h">Eversource Energy hiring</div><div class="rc-big rc-mid ">Steady</div><div class="rc-t">124 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/eversource-energy.html">All Eversource Energy jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h" id="nearby">Jobs near Berlin</div><div class="more-jobs"><a class="more-job" href="/jobs/557ea956850d2aa985cd.html"><span class="more-job-t">Solar Electrician</span><span class="more-job-m">Green Power Energy &middot; Durham, CT &middot; 11 mi</span></a><a class="more-job" href="/jobs/738d747a62773d2b7673.html"><span class="more-job-t">Solar Field Service Technician</span><span class="more-job-m">Palmetto &middot; Hartford, CT &middot; 11 mi</span></a><a class="more-job" href="/jobs/20cf5d56117b28f76b59.html"><span class="more-job-t">Lead Solar Installer</span><span class="more-job-m">Green Power Energy &middot; Wallingford, CT &middot; 17 mi</span></a><a class="more-job" href="/jobs/1db2e8042a3633af935e.html"><span class="more-job-t">PM - Major Construction</span><span class="more-job-m">Avangrid Renewables &middot; Orange, CT &middot; 28 mi &middot; $116,640 - $145,800</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-construction-field-salary.html">What grid construction &amp; field roles pay</a><a class="more-chip" href="/careers/grid-construction-field.html">What grid construction &amp; field work involves</a><a class="more-chip" href="/jobs.html?sector=Grid&amp;location=Connecticut">All grid jobs in Connecticut</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

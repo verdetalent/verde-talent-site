@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to GE Vernova&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Benefits listed</b><span>Relocation help</span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>*</strong><strong>*Job Description Summary</strong><strong>*</strong>*</p><p><strong>**Job Description</strong>**</p><p><strong>Job Description</strong></p><p><strong>Role</strong></p><p>The Secondary Design Engineer HVDC is responsible for HVDC projects within the Grid Solutions &#39; Control &amp; Protection engineering team. The primary business aim is to provide specialized IT network and Scada engineering for control systems, ensuring robust and secure project delivery. To meet this objective, the role is structured around three core areas: IT Network &amp; SCADA Engineering for the design and implementation of the system&#39;s communication backbone and Project Coordination to manage stakeholder communication and documentation throughout the project lifecycle. Given the focus on industrial control systems, the ideal candidate will possess advanced knowledge of network engineering for industrial applications (e.g., SCADA) and hands-on experience configuring network hardware.</p><p>This position will work closely with other designers, engineers, and the project managers to ensure compliance with contractual specifications, project schedules, and budget constraints.</p><p><strong>Key Missions</strong></p><p>The Secondary Design Engineer HVDC will have the following key missions:</p><ul><li>Design and implement IT network infrastructure (LAN/WAN, time synchronization, remote access) for HVDC control and protection systems.</li><li>Configure communication components such as routers, switches, and firewalls (e.g., Cisco, RuggedCom) while adhering to stringent IT security requirements.</li><li>Create and maintain project-specific technical specifications, network diagrams, and system documentation.</li><li>Conduct and support Factory Acceptance Tests (FAT) with sub-suppliers and customers to ensure system compliance</li><li>Provide advanced technical support during the on-site commissioning phase to troubleshoot and resolve network and security issues.</li><li>Strong hands-on experience with Human-Machine Interface (HMI) and SCADA software development, with specific expertise in platforms such as COPA-DATA <strong>Zenon</strong>, for real-time visualization, alarm management, and industrial process control.</li></ul><p><strong>Performance Measurements</strong></p><p>The performance of the Secondary Design Engineer HVDC will be measured based on:</p><ul><li>Quality of design and accuracy of technical specifications</li><li>Efficient management of detailed design using CAD tools i.e. Engineering Base</li><li>Compliance with contractual specifications, project schedules, and budget constraints</li><li>Ability to effectively communicate and collaborate with team members</li><li>Ability to analyse technical proposals and make informed decisions</li></ul><p><strong>Desired Profile</strong></p><p>The ideal candidate for the Secondary Design Engineer HVDC position should possess the following qualifications and competencies:</p><ul><li>Graduate from Electrical or Electro-technical school</li><li>Solid knowledge of High Voltage (HV) substation control and protection systems, operational networks, and SCADA (Supervisory Control and Data Acquisition) architectures.</li><li>Strong communication skills and ability to work in a team</li><li>Fluent in English, reading / writing.</li><li>Ability to compare materials to identify deviations from contractual specs and standards</li><li>Ability to design schematics and cable synoptic using principle diagrams</li><li>Knowledge of different telecom interfaces for each technology</li><li>Knowledge of basic electro technique rules, apparent power, and power factors</li><li>Pro-active, problem-solving mindset and good team player</li><li>Relevant IT knowledge and experience with secondary design realizations tools</li></ul><p><strong>Experience</strong></p><ul><li>Minimum of 5 years of experience in High Voltage (HV) Transmission Substation activities, including knowledge of electrical installations, control and protection systems, turnkey projects development, and interfaces.</li><li>Skills in Network &amp; Security Engineering</li><li>IT Security (Industrial Networks)</li><li>Network Protocols (TCP/IP, Routing, Switching)</li><li>Network Hardware Configuration (Routers, Switches, Firewalls)</li><li>Engineering Design Process</li><li>SCADA Systems experience in designing schematics and cable synoptic using principle diagrams, and knowledge</li></ul><p><strong>What we offer</strong></p><ul><li>Working in an international team within Grid Systems Integration based in Berlin.</li><li>A key design engineer role in a dynamic, international working environment with a large degree of flexibility of work arrangements</li><li>Competitive benefits, performance allowance based on annual performance reviews and great development opportunities.</li></ul><p><strong>Additional Information</strong></p><p><strong>Relocation Assistance Provided:</strong>No</p><p><strong>*</strong><strong>*Additional Information</strong><strong>*</strong>*</p><p><strong>Relocation Assistance Provided:</strong>No</p><p>Candidates should be aware that this role involves a client&#39;s critical infrastructure; shortlisted candidates would therefore be subject to heightened security checks as directed by our clients. All personal data will be handled with the utmost confidentiality and in accordance with our data protection policies, solely for recruitment and security purposes.</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/55af81011d766978920e.html"><span class="more-job-t">3D Substation Physical Designer</span><span class="more-job-m">GE Vernova &middot; Remote</span></a><a class="more-job" href="/jobs/3346c107ae4c08e6faeb.html"><span class="more-job-t">High Voltage Substation Senior Project Manager</span><span class="more-job-m">GE Vernova &middot; Remote</span></a><a class="more-job" href="/jobs/81c7940a3225818601d9.html"><span class="more-job-t">Lead Automation Test Engineer (HVDC Power Systems)</span><span class="more-job-m">GE Vernova &middot; Stafford, United Kingdom</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-engineering-salary.html">What grid engineering roles pay</a><a class="more-chip" href="/careers/grid-engineering.html">What grid engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Grid">All grid jobs</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on GE Vernova&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">GE Vernova hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">129 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/ge-vernova.html">All GE Vernova jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/c4db67d934cd0bf4b180.html"><span class="more-job-t">Grid Integration Program Manager &amp; Operations-1</span><span class="more-job-m">GE Vernova &middot; Location not listed</span></a><a class="more-job" href="/jobs/599a4fe919f2be53f08e.html"><span class="more-job-t">HVDC Site Commissioning Manager</span><span class="more-job-m">GE Vernova &middot; Remote</span></a><a class="more-job" href="/jobs/0e26a03e892f89bd3487.html"><span class="more-job-t">Technical Leader – Wind Turbine Blade Structural Components</span><span class="more-job-m">GE Vernova &middot; Bengaluru, India</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-engineering-salary.html">What grid engineering roles pay</a><a class="more-chip" href="/careers/grid-engineering.html">What grid engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Grid">All grid jobs</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

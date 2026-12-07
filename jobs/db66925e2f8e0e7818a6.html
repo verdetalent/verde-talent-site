@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -258,10 +286,10 @@ footer a{color:var(--t3);text-decoration:none;}
     <span><i class='ti ti-stairs'></i>Individual Contributor</span>
     <span class='salary'><i class='ti ti-currency-dollar'></i>$29.49 - $49.97</span>
     <span><i class='ti ti-calendar'></i>Posted Jun 2, 2026</span>
-    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Invenergy&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Invenergy&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><span class="mh mh-warn" tabindex="0" title="Most Invenergy roles close within about 5 weeks." aria-label="Open 187 days. Most Invenergy roles close within about 5 weeks."><i class="ti ti-clock"></i>Open 187 days</span><span class="mh mh-warn" tabindex="0" title="Invenergy has posted this role 2 times since Jul 1, taking it down and putting it back up. That usually means the search is still going." aria-label="Reposted 1&times; since Jul 1. Invenergy has posted this role 2 times since Jul 1, taking it down and putting it back up. That usually means the search is still going."><i class="ti ti-clock"></i>Reposted 1&times; since Jul 1</span><!--/vt-history-->
+    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Invenergy&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Invenergy&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><span class="mh mh-warn" tabindex="0" title="Most Invenergy roles close within about 5 weeks." aria-label="Open 188 days. Most Invenergy roles close within about 5 weeks."><i class="ti ti-clock"></i>Open 188 days</span><span class="mh mh-warn" tabindex="0" title="Invenergy has posted this role 2 times since Jul 1, taking it down and putting it back up. That usually means the search is still going." aria-label="Reposted 1&times; since Jul 1. Invenergy has posted this role 2 times since Jul 1, taking it down and putting it back up. That usually means the search is still going."><i class="ti ti-clock"></i>Reposted 1&times; since Jul 1</span><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#4FB3FF66;color:#4FB3FF;background:#4FB3FF1a;">Wind</span></div>
-  <div class="visa-note no"><i class="ti ti-world"></i><span>This posting says the role does not offer visa sponsorship.</span></div>
+  
   
   <div class="jp-fit" id="jpFit" hidden></div>
   <script type="application/json" id="vt-job">{"job_title": "Wind Technician", "company": "Invenergy", "location": "Lenorah, TX", "region": "US", "sector_buckets": ["Wind"], "job_category": "Construction/Field", "seniority_level": "Individual Contributor", "work_style": "On-site", "is_remote": false, "salary_annual_max": 103937.59999999999}</script>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Invenergy&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Benefits listed</b><span>Health insurance, Paid time off, Retirement plan</span></div><div class="js-item"><b>Visa</b><span>This posting says the role does not offer visa sponsorship</span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>Invenergy is North America’s largest privately held developer, owner, and operator of power infrastructure. With 25 years of trusted execution, we deliver reliable, affordable energy through a diverse portfolio that includes natural gas, solar, land-based wind, energy storage, transmission, and domestic manufacturing. Headquartered in Chicago, we develop, own, and operate large scale projects that power communities and support the energy future.</p><p>This position will be open for application for at least 3 calendar days from the posting date. This position will remain open for application based on business need, which may be before or after the 3-day posting window.</p><p><strong>Job Description</strong></p><p><strong>About The Site</strong></p><p>The Stanton Energy Center is a 120 MW wind power generation facility located in Lenorah, TX utilizing GE 1.5 SLE turbine technology.</p><p><strong>Position Overview</strong></p><p>As a Wind Technician you will be responsible for operating and maintaining the Stanton Energy Center.</p><p><strong>Responsibilities</strong></p><ul><li>Perform routine mechanical and electrical maintenance on GE wind turbine and associated equipment</li><li>Climb wind turbine towers daily, wearing all required safety equipment, to inspect, maintain, or repair equipment.</li><li>Understand electrical and mechanical functions of all components of a wind turbine generator and associated equipment</li><li>Troubleshoot mechanical and electrical faults; repair and/or replace components</li><li>Maintain company tooling, facilities and equipment and a clean safe work environment</li><li>Work a 40-hour work week and be subject to scheduled and unscheduled overtime. The work schedule will vary during the peak maintenance periods</li></ul><p><strong>Required Skills</strong></p><ul><li><strong>High School Diploma or equivalent required</strong></li><li>One (1) year technical experience (mechanical, electrical, etc.) and/or technical education.</li><li>Must be able to work outdoors in inclement weather, climb ladders without assistance, and work at heights greater than 80 meters (250 feet).</li><li>Ability to move and manipulate up to 45 kg (100 pounds).</li><li>Weight must not exceed 129 kg (265 lbs.) excluding equipment/gear worn when performing job related tasks</li><li>Valid driver’s license and acceptable driving record.</li><li>Eligible to work in the United States without the need for employer vias sponsorship now or in the future.</li></ul><p>This is a safety sensitive position. Individuals receiving conditional offers of employment will be subject to drug testing and must receive a negative result to begin working for the company.</p><p><strong>Base Pay</strong></p><p>$29.49 - $49.97 USD Hourly</p><p>Bonus: 0% - 10%</p><p>The base pay range reflects the minimum and maximum target salary for the position. Invenergy considers a number of factors when determining base pay offers such as the scope and responsibilities of the position and the candidate&#39;s experience, education and skills.</p><p>In addition to base pay, the total annual compensation package may also include eligibility to participate in our bonus program(s) which are designed to reward individual and company performance. Your recruiter can share more about bonus eligibility for this position during the hiring process.</p><p>Invenergy offers a variety of other benefits including medical, dental and vision insurance, 401k, profit sharing, paid time off, etc.</p><p>Invenergy LLC is an equal opportunity employer. All qualified applicants will receive consideration for employment without regard to, among other things, race, color, religion, sex, sexual orientation, gender identity, national origin, age, status as a protected veteran, or disability.</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/a2dc34f9ec88235b3bb5.html"><span class="more-job-t">Wind Technician</span><span class="more-job-m">Invenergy &middot; McAdoo, TX</span></a><a class="more-job" href="/jobs/7f84a2dad9e74e6e41da.html"><span class="more-job-t">100% Travel MCE Technician II - South</span><span class="more-job-m">Vestas &middot; Austin, TX</span></a><a class="more-job" href="/jobs/0b7563b0326f2024c543.html"><span class="more-job-t">100% Travel MCE Wind Technician II -South</span><span class="more-job-m">Vestas &middot; Austin, TX</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-technician-salary.html">What wind technician roles pay</a><a class="more-chip" href="/careers/wind-technician.html">What a wind technician does</a><a class="more-chip" href="/jobs.html?sector=Wind&amp;location=Texas">All wind jobs in Texas</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Invenergy&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h"><i class="ti ti-map-pin"></i>In Lenorah, TX</div><a class="rc-k" href="#nearby">Clean energy jobs within 60 miles</a><a class="rc-big" href="#nearby">8</a><div class="rc-t">from 7 employers, including Siemens Gamesa / Siemens Energy, Vestas, NextEra Energy</div><a class="rc-more" href="#nearby">See jobs near Lenorah &rarr;</a></div><div class="rc-card"><div class="rc-h">Invenergy hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">45 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/invenergy.html">All Invenergy jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h" id="nearby">Jobs near Lenorah</div><div class="more-jobs"><a class="more-job" href="/jobs/7c4ad3e5086e426a03af.html"><span class="more-job-t">Operations &amp; Maintenance Technician III</span><span class="more-job-m">Terra-Gen &middot; Big Spring, TX &middot; 27 mi</span></a><a class="more-job" href="/jobs/402a5b789916a6a53b9b.html"><span class="more-job-t">Wind Technician</span><span class="more-job-m">Clearway Energy &middot; Forsan, TX &middot; 33 mi &middot; $41,600 - $49,920</span></a><a class="more-job" href="/jobs/a194c0e79ea8b0ee8872.html"><span class="more-job-t">Wind Site Technician II - Garden City, TX</span><span class="more-job-m">Vestas &middot; Garden City, TX &middot; 38 mi</span></a><a class="more-job" href="/jobs/ddc856fed2d0da04441b.html"><span class="more-job-t">Technician II - (Andrews, TX)</span><span class="more-job-m">NovaSource Power &middot; Andrews, TX &middot; 39 mi &middot; $37 - $44</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-technician-salary.html">What wind technician roles pay</a><a class="more-chip" href="/careers/wind-technician.html">What a wind technician does</a><a class="more-chip" href="/jobs.html?sector=Wind&amp;location=Texas">All wind jobs in Texas</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

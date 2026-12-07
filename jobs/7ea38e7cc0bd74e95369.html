@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -258,7 +286,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <span><i class='ti ti-stairs'></i>Individual Contributor</span>
     <span class='salary'><i class='ti ti-currency-dollar'></i>$15.00 - $20.19</span>
     <span><i class='ti ti-calendar'></i>Posted Apr 16, 2026</span>
-    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on First Solar&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on First Solar&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><span class="mh mh-warn" tabindex="0" title="Most First Solar roles close within about 3 weeks." aria-label="Open 234 days. Most First Solar roles close within about 3 weeks."><i class="ti ti-clock"></i>Open 234 days</span><!--/vt-history-->
+    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on First Solar&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on First Solar&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><span class="mh mh-warn" tabindex="0" title="Most First Solar roles close within about 3 weeks." aria-label="Open 235 days. Most First Solar roles close within about 3 weeks."><i class="ti ti-clock"></i>Open 235 days</span><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#22E09A66;color:#22E09A;background:#22E09A1a;">Solar</span><span class="tag">Excel</span></div>
   
@@ -276,9 +304,11 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to First Solar&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>First Solar reserves the right to offer you a role most applicable to your experience and skillset.</p><p>Basic Job Functions:</p><ul><li>The Production Operator is the entry-level position for solar panel manufacturing at First Solar. The assigned area will be limited to our Finishing operation within the plant. The Production Operator is responsible for safe operation of specific equipment, materials, and processes to manufacture high-quality photovoltaic solar modules at the required rate is the core function. The Production Operator performs operational preventative maintenance procedures, responds to machine alarms, performs basic quality control procedures, and interfaces with equipment and factory computer systems.</li></ul><p>Education/Experience:</p><ul><li>No diploma or experience required.</li></ul><p>Required Skills/Competencies:</p><ul><li>Safety First mindset.</li><li>Must be able to work in a team environment.</li><li>Basic problem solving and critical thinking skills.</li><li>Basic reading, writing, and math skills.</li><li>Good communication skills.</li><li>Ability to use mobile systems, communication devices, and simple tool interfaces.</li><li>Ability to interface with machine control panels, recognize quality, perform data analytics, troubleshoot issues, and problem-solve.</li></ul><p>Essential Responsibilities:</p><ul><li>Adheres to all safety procedures and practices good housekeeping.</li><li>Performs assigned job duties in accordance with all written work instructions and procedures.</li><li>Works in a large manufacturing space, often without line-of-sight to direct supervision.</li><li>Performs simple maintenance on equipment in the required time with hand tools and instrumentation.</li><li>Safely operates and maintains tools and equipment used to manufacture solar modules at acceptable quality and throughput levels per control plan.</li><li>Ensures proper inventory levels of materials and parts at point of use.</li><li>Monitors process data and makes decisions based on procedures to maintain process control.</li><li>Loads or unloads photovoltaic modules as needed to support line rate, isolate quality issues, or as otherwise instructed. Properly identifies modules removed from line.</li><li>Responds to tool alarms or non-standard conditions per work instruction and escalates issues that cannot be fixed immediately.</li><li>Collects data and provides reporting (written, oral, or via computer/devices) when requested.</li><li>Provides communication with team members and leadership during shift changes.</li><li>Ensures waste materials are discarded in their designated containers and containers properly sealed.</li><li>Job description subject to change at any time.</li><li>Other duties as assigned.</li></ul><p>Reporting Relationships:</p><ul><li>No direct reports.</li></ul><p>Travel:</p><ul><li>No regular travel is required outside the First Solar work site.</li><li>If hired during plant start up, you may be expected to travel to other First Solar locations for training.</li></ul><p>Estimated Salary Range:  $15.00 - $20.19, hourly</p><p>US Physical Requirements:</p><ul><li>Will sit, stand, or walk short distances for up to 12 hours per day.</li><li>Will climb stairs or steps on a frequent basis.</li><li>Will lift up to 58 pounds on an occasional basis, according to work instruction.</li><li>Will lift up to 37 pounds on a frequent basis.</li><li>Will push or pull up to 50 pounds of force on an occasional basis.</li><li>Will push or pull up to 37 pounds of force on a frequent basis.</li><li>Required to use hands to grasp, lift, handle, carry or feel objects on a frequent basis.</li><li>20/40 vision in both eyes (with or without correction) and the ability to distinguish between red, yellow, and green is required.</li><li>May reach above shoulder heights and below the waist on a frequent basis.</li><li>May stoop, kneel, or bend, on an occasional basis.</li><li>Must comply with all safety standards and procedures.</li><li>Ability to wear personal protective equipment is required (including, but not limited to: steel-toed shoes, cut-resistant gloves, jackets, aprons &amp;/or arm guards, safety glasses or goggles, hearing protection &amp; respirators) and a condition of employment and continued employment (may require little or no facial hair).</li></ul><p>Potential candidates will meet the education and experience requirements provided on the above job description and excel in completing the listed responsibilities for this role.   All candidates receiving an offer of employment must successfully complete a background check and any other tests that may be required.</p><p>Equal Opportunity Employer Statement: First Solar is an Equal Opportunity Employer that values and respects the importance of a diverse and inclusive workforce. It is the policy of the company to recruit, hire, train and promote persons in all job titles without regard to race, color, religion, sex, age, national origin, veteran status, disability, sexual orientation, or gender identity. We recognize that diversity and inclusion are a driving force in the success of our company.</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/2d3010d41253d36a80f6.html"><span class="more-job-t">Team Lead- Production USA (Day Crew/AM Shift)</span><span class="more-job-m">First Solar &middot; Gaffney, SC</span></a><a class="more-job" href="/jobs/23d663d1d4805ce14e58.html"><span class="more-job-t">Team Lead- Production USA (Night Crew/PM Shift)</span><span class="more-job-m">First Solar &middot; Gaffney, SC</span></a><a class="more-job" href="/jobs/5b11f6655a11ec49fd47.html"><span class="more-job-t">Production Operator (Day Crew)</span><span class="more-job-m">First Solar &middot; Gaffney, SC</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/solar-operator-salary.html">What solar operator roles pay</a><a class="more-chip" href="/careers/solar-operator.html">What a solar operator does</a><a class="more-chip" href="/jobs.html?sector=Solar&amp;location=South%20Carolina">All solar jobs in South Carolina</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on First Solar&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h"><i class="ti ti-map-pin"></i>In Gaffney, SC</div><a class="rc-k" href="#nearby">Clean energy jobs within 60 miles</a><a class="rc-big" href="#nearby">50</a><div class="rc-t">from 4 employers, including Duke Energy, First Solar, Siemens Gamesa / Siemens Energy</div><a class="rc-more" href="#nearby">See jobs near Gaffney &rarr;</a></div><div class="rc-card"><div class="rc-h">First Solar hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">71 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/first-solar.html">All First Solar jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h" id="nearby">Jobs near Gaffney</div><div class="more-jobs"><a class="more-job" href="/jobs/2d3010d41253d36a80f6.html"><span class="more-job-t">Team Lead- Production USA (Day Crew/AM Shift)</span><span class="more-job-m">First Solar &middot; Gaffney, SC</span></a><a class="more-job" href="/jobs/23d663d1d4805ce14e58.html"><span class="more-job-t">Team Lead- Production USA (Night Crew/PM Shift)</span><span class="more-job-m">First Solar &middot; Gaffney, SC</span></a><a class="more-job" href="/jobs/5b11f6655a11ec49fd47.html"><span class="more-job-t">Production Operator (Day Crew)</span><span class="more-job-m">First Solar &middot; Gaffney, SC &middot; $15.00 - $20.19</span></a><a class="more-job" href="/jobs/6df79e85d4403fa33f79.html"><span class="more-job-t">Transmission Substation Tech I or II</span><span class="more-job-m">Duke Energy &middot; Spartanburg, SC &middot; 15 mi</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/solar-operator-salary.html">What solar operator roles pay</a><a class="more-chip" href="/careers/solar-operator.html">What a solar operator does</a><a class="more-chip" href="/jobs.html?sector=Solar&amp;location=South%20Carolina">All solar jobs in South Carolina</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +527,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

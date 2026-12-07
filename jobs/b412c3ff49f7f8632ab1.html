@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -261,7 +289,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Array Technologies&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Array Technologies&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#22E09A66;color:#22E09A;background:#22E09A1a;">Solar</span></div>
-  <div class="visa-note"><i class="ti ti-world"></i><span>Array Technologies had 8 H-1B visa petitions approved in FY2026 (USCIS). This posting doesn't say whether this role sponsors. <a href="/browse/visa-sponsorship-jobs.html">Visa sponsorship jobs</a></span></div>
+  
   
   <div class="jp-fit" id="jpFit" hidden></div>
   <script type="application/json" id="vt-job">{"job_title": "Director of Global Technical Accounting & SEC Reporting", "company": "Array Technologies", "location": "Location not listed", "region": "US", "sector_buckets": ["Solar"], "job_category": "Finance/Accounting", "seniority_level": "Director+", "work_style": "On-site", "is_remote": false}</script>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Array Technologies&#39; own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Visa history</b><span>Array Technologies: 8 H-1B approvals in FY2026 <span class="js-co" title="U.S. government (USCIS) data on the company. This posting doesn&#39;t say whether this role sponsors.">company-wide, not this posting</span></span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>Job Description:</strong></p><p><strong>Director, Global Technical Accounting</strong></p><p><strong>Job Summary:</strong></p><p>Array Tech, Inc. is a global pioneer in renewable energy solutions, steadfastly shining for over three decades. As we continue to grow, we remain committed to sustainability and innovation. Our trajectory has paved the way for numerous rewarding opportunities within our passionate and forward-thinking team. If you have unparalleled expertise and are driven by the challenge to foster the global transition to cleaner, more efficient energy sources, we invite you to be part of a transformative journey.</p><p>We are in search of accomplished professionals who have held pivotal roles in financial leadership, spanning both BIG 4 and industry experiences across multiple public companies. The Director of Global Technical Accounting reports to the Chief Accounting Officer and frequently liaises with global divisions. This role demands a profound grasp of international accounting standards, top-tier financial reporting capabilities, expertise in global financial statement consolidation, and advanced technical accounting skills with up to day US GAAP knowledge and SEC reporting. Traveling internationally on a as needed basis, the ideal candidate will embrace the vibrancy and diversity of global financial landscapes.</p><p><strong>Key Job Responsibilities:</strong></p><ul><li>Provide strategic leadership on all technical accounting matters on a global scale.</li><li>Work in partnership with the Sr. Director, Global Revenue Recognition on all revenue related matters.</li><li>Provide training and ongoing US GAAP support to the global Controller’s organization on all technical accounting matters.</li><li>Lead and oversee global financial statement consolidation processes, ensuring accurate and timely reporting across various regions and entities.</li><li>Oversee the quarterly and annual financial reporting and ensure financial statements in compliance with US GAAP and SEC regulations.</li><li>Work cohesively with the Controller’s organization to ensure alignment of financial practices across different international standards.</li><li>Play a pivotal role in setting, reviewing, and refining accounting policies and procedures.</li><li>Provide primary support on all technical accounting matters including white paper authoring.</li><li>Support the annual audit and quarterly review with the auditors on relevant technical accounting matters.</li><li>Responsible for timely performance of all relevant controls over financial reporting.</li><li>Spearhead research initiatives to stay abreast of U.S. GAAP, global accounting trends and regulatory changes.</li><li>Foster a culture of continuous improvement and uphold the highest standards of financial integrity.</li></ul><p><strong>Qualifications:</strong></p><ul><li>A Bachelor&#39;s degree in Accounting, Finance, or a related field is required; however, a Master&#39;s degree is preferable.</li><li>CPA certification is required.</li><li>12+ years of accounting experience, including significant roles in BIG 4 and other public companies.</li><li>Extensive international experience, especially in financial reporting and in-depth understanding of international accounting standards.</li><li>Robust analytical, strategic, and problem-solving skills.</li><li>Demonstrated leadership in collaborative environments, with a talent for fostering strong international relationships.</li><li>Technical proficiency in ASC 606, ASC 842, purchase price allocations, and other complex accounting transactions.</li><li>Excellent written and verbal communication skills.</li><li>High level of adaptability, thriving in fast-paced, dynamic global settings.</li><li>Expertise in global financial statement consolidation methodologies and tools.</li></ul><p>At Array Tech, Inc., we strive to lead with our culture, and believe that our people are a key enabler of our future state. Our total rewards philosophy supports Array’s ability to attract, develop, and retain our employees. We offer competitive compensation, benefits and wellness programs that align with the local markets where we do business.</p><p><strong>Array Tech, Inc. offers equal employment opportunity without regard to race, color, gender, age, creed, sex, religion, national origin, disability (physical or mental), marital status, citizenship, ancestry, sexual orientation, gender identity, and gender expression, or any other legally protected status.</strong></p><p>#LI-SB1</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/a2ed653dbb4de58fe178.html"><span class="more-job-t">Engineering Program Manager</span><span class="more-job-m">Array Technologies &middot; Location not listed</span></a><a class="more-job" href="/jobs/ac05c2fad2863944e80d.html"><span class="more-job-t">Senior Manager Global Strategy</span><span class="more-job-m">Array Technologies &middot; Location not listed</span></a><a class="more-job" href="/jobs/b6b977ad9bb0c2cb750b.html"><span class="more-job-t">Service Technician 2</span><span class="more-job-m">Array Technologies &middot; Remote</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/solar-finance-accounting-salary.html">What solar finance &amp; accounting roles pay</a><a class="more-chip" href="/careers/solar-finance-accounting.html">What solar finance &amp; accounting work involves</a><a class="more-chip" href="/jobs.html?sector=Solar">All solar jobs</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Array Technologies&#39; site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Array Technologies hiring</div><div class="rc-t">15 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/array-technologies.html">All Array Technologies jobs &rarr;</a></div><div class="rc-src">Visa history: USCIS H-1B Employer Data Hub. Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/748abb755c8c24483320.html"><span class="more-job-t">Warranty Manager</span><span class="more-job-m">Array Technologies &middot; Location not listed</span></a><a class="more-job" href="/jobs/a2ed653dbb4de58fe178.html"><span class="more-job-t">Engineering Program Manager</span><span class="more-job-m">Array Technologies &middot; Location not listed</span></a><a class="more-job" href="/jobs/ac05c2fad2863944e80d.html"><span class="more-job-t">Senior Manager Global Strategy</span><span class="more-job-m">Array Technologies &middot; Location not listed</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/solar-finance-accounting-salary.html">What solar finance &amp; accounting roles pay</a><a class="more-chip" href="/careers/solar-finance-accounting.html">What solar finance &amp; accounting work involves</a><a class="more-chip" href="/jobs.html?sector=Solar">All solar jobs</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

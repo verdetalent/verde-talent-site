@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -261,7 +289,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Zanskar&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Zanskar&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#FF705566;color:#FF7055;background:#FF70551a;">Geothermal</span></div>
-  <div class="visa-note"><i class="ti ti-world"></i><span>Zanskar had 3 H-1B visa petitions approved in FY2026 (USCIS). This posting doesn't say whether this role sponsors. <a href="/browse/visa-sponsorship-jobs.html">Visa sponsorship jobs</a></span></div>
+  
   
   <div class="jp-fit" id="jpFit" hidden></div>
   <script type="application/json" id="vt-job">{"job_title": "Project Engineering Manager", "company": "Zanskar", "location": "Salt Lake City, UT", "region": "US", "sector_buckets": ["Geothermal"], "job_category": "Engineering", "seniority_level": "Manager+", "work_style": "On-site", "is_remote": false}</script>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Zanskar&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Benefits listed</b><span>Health insurance, Paid time off, Retirement plan</span></div><div class="js-item"><b>Visa history</b><span>Zanskar: 3 H-1B approvals in FY2026 <span class="js-co" title="U.S. government (USCIS) data on the company. This posting doesn&#39;t say whether this role sponsors.">company-wide, not this posting</span></span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>Role Overview</p><p>Title: Project Engineering Manager</p><p>Hours: Full-time; Salaried</p><p>Location: Salt Lake City, UT (on-site)</p><p>Benefits Eligible: Yes</p><p>Manager: VP of Project Delivery</p><p>Mission – Why we exist and why we need you</p><p>Geothermal energy is the most abundant renewable energy source in the world. There is 2,300 times more energy in geothermal heat in the ground than in oil, gas, coal, and methane combined. However, historically it’s been hard to find and expensive to develop. At Zanskar, we’re using better technology to find and develop new geothermal resources in order to make geothermal a cheap and vital contributor to a carbon-free electrical grid.</p><p>Zanskar&#39;s first geothermal plants will become the template for every plant we build after them. As Project Engineering Manager, you will own the technical backbone of that template, from the design basis and company-wide technical specifications to the lessons learned that make each new plant cheaper and faster to build, so every plant after it gets built better.</p><p>Outcomes – Problems you’ll solve</p><p>Success in this role in 6 months means the design basis and engineering scope for the power plant, substation, and gen-tie are clear, owned by you, and understood by the EPC contractor and the rest of Project Delivery. You will have put the engineering and design management plan in place, including the design deliverable schedule and review process, and scheduled the constructability, operability/maintainability, design model, and HAZOP reviews so that actions are closed before the project advances through each stage gate.</p><p>You will have the management of change process running, so technical and scope changes are evaluated, approved, and documented, with their cost and schedule impact understood. You will also have started capturing technical lessons learned and developing company-wide technical specifications and the standard design basis, so what we learn on the first project feeds directly into our standardized plant design.</p><p>Along the way, you will be the technical voice of Project Delivery: representing engineering at stage gates and with the independent engineer, coordinating technical interfaces with our interconnection group, approving technical submittals and procurement packages with the procurement team, and building strong working relationships with the engineers and contractors who will carry the design through construction and commissioning.</p><p>Competencies – What we’re looking for</p><p>Engineering depth: A BS in mechanical, civil, electrical, chemical, or construction engineering and 10+ years of engineering in heavy infrastructure, including at least one project taken from design through commissioning. Experience in geothermal, binary ORC, power plants, oil and gas, or chemicals is helpful, as is working knowledge of substation and high-voltage gen-tie design.</p><p>Review leadership: You have led design, constructability, and HAZOP reviews, and you know how to make sure every action is closed before a project moves forward.</p><p>Standards builder: You like turning hard-won project lessons into repeatable standards. You will own our company-wide technical specifications and the process for approving deviations from them, so experience developing standardized designs or technical specifications across multiple projects is helpful.</p><p>Owner-side contractor management: You have managed outside engineers and contractors, including engineering-of-record and EPC teams, through design reviews, RFIs, and change orders. Owner-side experience on EPC-contracted projects and experience working with an independent engineer or lender&#39;s technical advisor are helpful.</p><p>Leader and communicator: You have managed people and can hire and mentor engineers. You can explain technical tradeoffs clearly to articulate optimal design solutions and achieve buy in from stakeholders.</p><p>Location, Salary, and Benefits</p><p>The position is located in Salt Lake City, UT, on-site, with periodic travel to project locations, the EPC contractor&#39;s office, and key equipment suppliers.</p><p>Full-time; Salaried</p><p>Paid holidays</p><p>18 days PTO + PTO accrual increase based on tenure</p><p>Medical, Dental &amp; Vision coverage</p><p>Group Life, STD &amp; LTD</p><p>Equity Packages</p><p>401k</p><p>Paid Parental Leave</p><p>A direct impact in displacing carbon emissions, and growth opportunities in a growing startup environment</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/133b86a09dc5e4665b13.html"><span class="more-job-t">High Voltage Engineer</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a><a class="more-job" href="/jobs/092642e14a9c537949b8.html"><span class="more-job-t">Sr Drilling and Completions Engineer</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a><a class="more-job" href="/jobs/4e069d75c026146ba026.html"><span class="more-job-t">Senior Geothermal Reservoir Engineer</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/geothermal-engineering-salary.html">What geothermal engineering roles pay</a><a class="more-chip" href="/careers/geothermal-engineering.html">What geothermal engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Geothermal&amp;location=Utah">All geothermal jobs in Utah</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Zanskar&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h"><i class="ti ti-map-pin"></i>In Salt Lake City, UT</div><a class="rc-k" href="#nearby">Clean energy jobs within 60 miles</a><a class="rc-big" href="#nearby">20</a><div class="rc-t">from 5 employers, including Zanskar, Sunrun, AES Corporation</div><a class="rc-more" href="#nearby">See jobs near Salt Lake City &rarr;</a></div><div class="rc-card"><div class="rc-h">Zanskar hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">A few new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/zanskar.html">All Zanskar jobs &rarr;</a></div><div class="rc-src">Visa history: USCIS H-1B Employer Data Hub. Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h" id="nearby">Jobs near Salt Lake City</div><div class="more-jobs"><a class="more-job" href="/jobs/4deb9e4165212b3966bc.html"><span class="more-job-t">Senior Owner&#x27;s Engineer, Wind</span><span class="more-job-m">AES Corporation &middot; Salt Lake City, UT &middot; $108,000 and $135,150/year</span></a><a class="more-job" href="/jobs/133b86a09dc5e4665b13.html"><span class="more-job-t">High Voltage Engineer</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a><a class="more-job" href="/jobs/092642e14a9c537949b8.html"><span class="more-job-t">Sr Drilling and Completions Engineer</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a><a class="more-job" href="/jobs/4e069d75c026146ba026.html"><span class="more-job-t">Senior Geothermal Reservoir Engineer</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/geothermal-engineering-salary.html">What geothermal engineering roles pay</a><a class="more-chip" href="/careers/geothermal-engineering.html">What geothermal engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Geothermal&amp;location=Utah">All geothermal jobs in Utah</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

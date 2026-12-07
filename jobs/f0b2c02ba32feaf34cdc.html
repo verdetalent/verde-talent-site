@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -261,7 +289,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Eversource Energy&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Eversource Energy&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#B588FF66;color:#B588FF;background:#B588FF1a;">Grid</span></div>
-  <div class="visa-note no"><i class="ti ti-world"></i><span>This posting says the role does not offer visa sponsorship.</span></div>
+  
   
   <div class="jp-fit" id="jpFit" hidden></div>
   <script type="application/json" id="vt-job">{"job_title": "Electric Distribution Designer 3 (HYBRID)", "company": "Eversource Energy", "location": "Chocorua, NH", "region": "US", "sector_buckets": ["Grid"], "seniority_level": "Individual Contributor", "work_style": "Hybrid", "is_remote": false, "salary_annual_max": 73798.4}</script>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Eversource Energy&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Visa</b><span>This posting says the role does not offer visa sponsorship</span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>Eversource will not offer immigration-related sponsorship for this position (e.g., H-1B, O-1, J-1, TN, E-3, etc.).  Applicants requiring visa sponsorship to start employment with Eversource will not be considered.</p><p><strong>**Starting Rate of Pay: $35.48/hourly and progresses in accordance with the union contract ($38.54, $41.59, $44.91,$48.24, $53.17)</strong>**</p><p><strong>Experience</strong>:</p><p>Successful completion of on-the job training of an Electric Distribution Designer 3L which</p><p>normally takes 6 months, or equivalent level of related work experience. (A Bachelor&#39;s degree in</p><p>Engineering or Engineering Technology meets the experience requirement)</p><p><strong>Knowledge/Skills:</strong></p><ul><li>A Working knowledge of electrical and construction nomenclature equipment and procedures.</li><li>Capable of accurately interpreting blueprints and company circuit maps</li><li>Effective written and oral communication skills.</li><li>Effective computer skills.</li><li>Knowledge of National Electric Code as it pertains to Eversource service requirements. Knowledge of</li><li>the National Electric Code as it pertains to service installations and customer requirements, and</li><li>knowledge of the National Electric Safety Code as it pertains to the Eversource distribution system.</li><li>Must hold a valid motor vehicle operator’s license.</li><li>Must have a high school diploma or equivalent (GED).</li><li>Candidates must successfully pass the TECH Test.</li></ul><p><strong>Bargaining unit employees with rights to this posting will be given first consideration.</strong></p><p><strong>This is a union represented position so anyone going into this position would be required to become a member of the union.</strong></p><p><strong>Note: The closing date is at 12:01 a.m. on the date shown; interested candidates must apply by previous day.</strong></p><p><strong>Qualified candidates must submit a resume with their application.</strong></p><p>#engajd</p><p>#LI-ES3</p><p><strong>Competencies:</strong></p><p>Build trusting relationships</p><p>Manage and develop people</p><p>Foster teamwork and cross-functional collaboration</p><p>Lead change</p><p>Communicate strategic vision</p><p>Create an engaged workforce</p><p>Focus on the customer</p><p>Take ownership &amp; accountability</p><p>Build trusting relationships</p><p><strong>Worker Type:</strong></p><p>Regular</p><p><strong>Number of Openings:</strong></p><p>1</p><p><strong>Emergency Response:</strong></p><p>Responding to emergency situations to meet customers’ needs is part of every employee’s role. If employed, you will be given an Emergency Restoration assignment.  This means you may be called to assist during an emergency outside of your normal responsibilities, work hours and location.</p><p><strong>EEO Statement:</strong></p><p>Eversource Energy is an Equal Opportunity Employer.  All qualified applicants will receive consideration for employment without regard to age, race, color, sex, sexual orientation, gender identity, national origin, religion, disability status, or protected veteran status.</p><p>VEVRRA Federal Contractor</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/a4ba8d66f232dc0eef8d.html"><span class="more-job-t">Senior Engineer, Substation Design Engineering (Hybrid Schedule)</span><span class="more-job-m">Eversource Energy &middot; Manchester, NH</span></a><a class="more-job" href="/jobs/8e878db2f3762876456e.html"><span class="more-job-t">Associate Engineer - Substation Engineering</span><span class="more-job-m">Eversource Energy &middot; Manchester, NH</span></a><a class="more-job" href="/jobs/54fb1961cc91496561c8.html"><span class="more-job-t">Senior Engineer, Substation Engineering (Manchester, NH-Hybrid Schedule)</span><span class="more-job-m">Eversource Energy &middot; Manchester, NH</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-salary.html">What grid roles pay</a><a class="more-chip" href="/jobs.html?sector=Grid&amp;location=New%20Hampshire">All grid jobs in New Hampshire</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Eversource Energy&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h"><i class="ti ti-map-pin"></i>In Chocorua, NH</div><a class="rc-k" href="#nearby">Clean energy jobs within 60 miles</a><a class="rc-big" href="#nearby">22</a><div class="rc-t">from Eversource Energy and EDF Renewables North America</div><a class="rc-more" href="#nearby">See jobs near Chocorua &rarr;</a></div><div class="rc-card"><div class="rc-h">Eversource Energy hiring</div><div class="rc-big rc-mid ">Steady</div><div class="rc-t">124 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/eversource-energy.html">All Eversource Energy jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h" id="nearby">Jobs near Chocorua</div><div class="more-jobs"><a class="more-job" href="/jobs/14e67d7bf255b00a8c04.html"><span class="more-job-t">Athletic Trainer - Field Ergonomics &amp; Mobility</span><span class="more-job-m">Eversource Energy &middot; Tilton, NH &middot; 30 mi &middot; $63,000.00-$70,000.00</span></a><a class="more-job" href="/jobs/d060f91cfd0a507a0542.html"><span class="more-job-t">Senior Analyst, Project Controls, Risk Management &amp; EVM (Hybrid Schedule)</span><span class="more-job-m">Eversource Energy &middot; Hooksett, NH &middot; 58 mi &middot; $114,300.00-$127,000.00</span></a><a class="more-job" href="/jobs/7c2351a5cfbdee76fdbe.html"><span class="more-job-t">Transmission Lineworker</span><span class="more-job-m">Eversource Energy &middot; Hooksett, NH &middot; 58 mi &middot; $56.06 per hour</span></a><a class="more-job" href="/jobs/0ec42c377a8019347025.html"><span class="more-job-t">Analyst, Project Controls, Risk Management &amp; EVM (Hybrid Schedule)</span><span class="more-job-m">Eversource Energy &middot; Hooksett, NH &middot; 58 mi &middot; $92,700.00-$103,000.00</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-salary.html">What grid roles pay</a><a class="more-chip" href="/jobs.html?sector=Grid&amp;location=New%20Hampshire">All grid jobs in New Hampshire</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

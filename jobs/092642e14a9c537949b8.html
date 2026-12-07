@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -261,7 +289,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Zanskar&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Zanskar&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#FF705566;color:#FF7055;background:#FF70551a;">Geothermal</span><span class="tag">permitting</span></div>
-  <div class="visa-note"><i class="ti ti-world"></i><span>Zanskar had 3 H-1B visa petitions approved in FY2026 (USCIS). This posting doesn't say whether this role sponsors. <a href="/browse/visa-sponsorship-jobs.html">Visa sponsorship jobs</a></span></div>
+  
   
   <div class="jp-fit" id="jpFit" hidden></div>
   <script type="application/json" id="vt-job">{"job_title": "Sr Drilling and Completions Engineer", "company": "Zanskar", "location": "Salt Lake City, UT", "region": "US", "sector_buckets": ["Geothermal"], "job_category": "Engineering", "seniority_level": "Individual Contributor", "work_style": "On-site", "is_remote": false, "skills": ["permitting"]}</script>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Zanskar&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Benefits listed</b><span>Health insurance, Paid time off, Retirement plan</span></div><div class="js-item"><b>Visa history</b><span>Zanskar: 3 H-1B approvals in FY2026 <span class="js-co" title="U.S. government (USCIS) data on the company. This posting doesn&#39;t say whether this role sponsors.">company-wide, not this posting</span></span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>Senior Drilling and Completions Engineer</p><p>Role Overview</p><p>Title: Senior Drilling and Completions Engineer</p><p>Hours: Full Time; Salaried</p><p>Location: Salt Lake City, UT</p><p>BenefitsEligible: Yes</p><p>Manager: Head of Drilling</p><p>Mission - Why we exist and why we need you</p><p>Geothermal energy is the most abundant renewable energy source in the world. There is 2,300 times more energy in geothermal heat in the ground than in oil, gas, coal, and methane combined. However, historically it’s been hard to find and expensive to develop. At Zanskar, we’re using better technology to find and develop new geothermal resources in order to make geothermal a cheap and vital contributor to a carbon-free electrical grid.</p><p>In order to find and develop a portfolio of new geothermal projects, we need a Drilling and Completions Engineer to join our Drilling team to enable large-scale drill programs, scope completion parameters, monitor drilling programs in-field, and identify ways to drill safely and more rapidly in frontier geothermal systems.</p><p>Outcomes - Problems you’ll solve</p><p>The Engineer is responsible for leading the design, plan, and operational execution of drilling campaigns ranging from temperature gradient wells to full-size production and injection geothermal well construction, including completions. The scope of work includes owning the technical, business, and operational aspects of drilling.</p><p>Develop and implement step-by-step well program design(s) to achieve well objectives</p><p>and maintain full compliance with regulatory and HSE requirements</p><p>Provide technical and management support on daily drilling activities and serve as the</p><p>primary point of contact for field engineering issues</p><p>Design, Procure, and write procedures for ESP installations</p><p>Work on completions designs for EGS stimulations</p><p>Negotiate contracts from drilling companies on drilling/completions services and materials cost estimates ranging from simple scoping to probabilistic cost estimates</p><p>Support cross-functional field development optimization efforts through well planning, in-field mobilization, and design optimization</p><p>Compile technical and operations data for permitting and all other regulatory filings</p><p>Lead after-action review to identify best practices and lessons learned; provide internal and external benchmarking and end of project reports</p><p>Prepare tenders, analyze vendor responses, and support contract negotiation and administration</p><p>Travel to the field frequently to oversee operations, and foster strong working relationships with contracted drillers, field personnel and 3rd party vendors and suppliers, to effectively coordinate and provide support to business-critical needs</p><p>Competencies – What we’re looking for</p><p>Engineering Experience: Hands-on field experience in drilling</p><p>engineering/completions/operations. Competent with standard drilling calculations, drill string design and performing casing design. Experience with EGS stimulation design preferred. Bachelor’s Degree in an Engineering discipline and geothermal experience preferred.</p><p>Vendor and project management: Experienced with procurement and onboarding new vendors. Can evaluate drilling contractors’ performance and manage to improve performance in speed and cost. Ability to travel up to 20% of the time to field locations to manage projects.</p><p>Balances safety and adaptability: Understands and manages the risk trade-offs needed to both create safe, standardized operations and well control while working in a fast-paced, innovative environment and shift priorities/focus depending on the business needs</p><p>Location and Benefits</p><p>The position is based out of our headquarters in Salt Lake City, Utah</p><p>Paid holidays</p><p>18 days PTO + PTO accrual increase based on tenure</p><p>Medical, Dental &amp; Vision Coverage</p><p>Paid Parental Leave</p><p>401k</p><p>Stock options</p><p>Growth opportunities at a company with a direct impact in displacing carbon emissions</p><p>Equal Opportunity Employer</p><p>Zanskar is an equal-opportunity employer and complies with all applicable federal, state, and local fair employment practice laws.</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/133b86a09dc5e4665b13.html"><span class="more-job-t">High Voltage Engineer</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a><a class="more-job" href="/jobs/2041980b618ea89f7c88.html"><span class="more-job-t">Project Engineering Manager</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a><a class="more-job" href="/jobs/4e069d75c026146ba026.html"><span class="more-job-t">Senior Geothermal Reservoir Engineer</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/geothermal-engineering-salary.html">What geothermal engineering roles pay</a><a class="more-chip" href="/careers/geothermal-engineering.html">What geothermal engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Geothermal&amp;location=Utah">All geothermal jobs in Utah</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Zanskar&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h"><i class="ti ti-map-pin"></i>In Salt Lake City, UT</div><a class="rc-k" href="#nearby">Clean energy jobs within 60 miles</a><a class="rc-big" href="#nearby">20</a><div class="rc-t">from 5 employers, including Zanskar, Sunrun, AES Corporation</div><a class="rc-more" href="#nearby">See jobs near Salt Lake City &rarr;</a></div><div class="rc-card"><div class="rc-h">Zanskar hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">A few new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/zanskar.html">All Zanskar jobs &rarr;</a></div><div class="rc-src">Visa history: USCIS H-1B Employer Data Hub. Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h" id="nearby">Jobs near Salt Lake City</div><div class="more-jobs"><a class="more-job" href="/jobs/4deb9e4165212b3966bc.html"><span class="more-job-t">Senior Owner&#x27;s Engineer, Wind</span><span class="more-job-m">AES Corporation &middot; Salt Lake City, UT &middot; $108,000 and $135,150/year</span></a><a class="more-job" href="/jobs/133b86a09dc5e4665b13.html"><span class="more-job-t">High Voltage Engineer</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a><a class="more-job" href="/jobs/2041980b618ea89f7c88.html"><span class="more-job-t">Project Engineering Manager</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a><a class="more-job" href="/jobs/4e069d75c026146ba026.html"><span class="more-job-t">Senior Geothermal Reservoir Engineer</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/geothermal-engineering-salary.html">What geothermal engineering roles pay</a><a class="more-chip" href="/careers/geothermal-engineering.html">What geothermal engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Geothermal&amp;location=Utah">All geothermal jobs in Utah</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

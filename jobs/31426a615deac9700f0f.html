@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -260,7 +288,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <span><i class='ti ti-calendar'></i>Posted Aug 23, 2026</span>
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Solar States&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Solar States&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
-  <div><span class="tag sector" style="border-color:#22E09A66;color:#22E09A;background:#22E09A1a;">Solar</span><span class="tag">NABCEP</span></div>
+  <div><span class="tag sector" style="border-color:#22E09A66;color:#22E09A;background:#22E09A1a;">Solar</span></div>
   
   
   <div class="jp-fit" id="jpFit" hidden></div>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Solar States&#39; own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Certifications</b><span>NABCEP</span></div><div class="js-item"><b>Benefits listed</b><span>Paid time off, Retirement plan</span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>For more than 15 years, Solar States, LLC has been a regional leader in the solar power field – both in terms of system installs, and workforce development in the emerging Green Collar economy.  Based in Philadelphia, Pennsylvania, we have installed over 1,200 residential systems including rooftop solar, canopies,  ground mounts, carports, EV chargers, storage.  We have also installed 6+ MW of commercial solar, typically behind the meter and typically in the 50 kw to 1.5 MW project size. Keeping true to our founding mission, we have trained over 400 new entries to the Green Collar economy.  For 15 years, Solar States has been a dominant solar services provider in the Philadelphia region, and especially within the Philadelphia City limits.</p><p>We are now expanding our commercial services team and are seeking to fill a key position – Commercial Project Developer. In general, the ambitious individual in this position is expected to:</p><ul><li>Identify and prospect potential commercial clients through inbound commercial leads,  networking, referrals, and other lead generation techniques.</li><li>Manage the sales cycle from lead generation to close</li><li>Act as a knowledgeable and credible consultative sales professional to ensure a high integrity process that fully informs the client</li><li>Conduct thorough analysis of client’s projected electrical usage and financial ROI and successfully execute a sales proposal and contract</li><li>Select solar energy products, systems, or services for clients based on energy requirements, site conditions and price</li><li>Prepare proposals, quotes, contracts or presentations for potential clients</li><li>Negotiate contract terms, pricing, and financing options to secure sales agreements.</li><li>Serve as an enthusiastic representative of our core values and enthusiasm for clean, renewable energy.</li><li>Coordinate with internal teams including engineering, project management, and installation to ensure seamless delivery of solar projects.</li><li>Perform daily activities in a highly organized and interconnected team environment, using all company communication platforms (strong organizational ability required)</li><li>Stay informed about industry trends, market developments, and competitor activities. Use market insights to identify new sales opportunities and refine sales strategies.</li><li>Close $3 to $5  Million in sales per year.</li></ul><p><strong>Reporting Structure</strong></p><p>This role will report to the Director of Sales. This role collaborates with :</p><ul><li>Director of Commercial Projects</li><li>Commercial Project Managers</li><li>Engineering Team</li></ul><p><strong>Prerequisites For This Role</strong></p><ul><li>Minimum of two years project development experience in commercial solar or a related B2B energy role, or in a commercial construction field</li><li>Strong communication skills</li><li>Creative problem solving skills for custom projects</li><li>Organized, detailed-oriented</li><li>A working understanding of solar power, electrical distribution, solar tariffs, and economic incentives</li></ul><p><strong>Special Considerations (Not Prerequisite)</strong></p><ul><li>NABCEP PV Associates</li><li>NABCEP PV Technical Sales</li><li>Bachelor’s degree in Business Administration, Marketing or Engineering</li></ul><p><strong>Compensation:</strong></p><p><strong>Our Commercial Project Developer (CPD) compensation plan is designed to yield an annual income of $90,000 to $150,000 per year for a typical successful BDM; while an exceptional CPD could readily earn in excess of $200,000 annually</strong>.   Compensation is in the form of commissions against a non-recoverable draw of $52,000 to $80,000 per year, depending upon documentable experience.   Separate substantial bonuses are available to applicants who bring pre-existing prospective deals to the Company when hired</p><p>Benefits include:</p><ul><li>Health Care (includes some vision coverage) with $150/mo employer contribution</li><li>Dental Insurance</li><li>Short Term Disability</li><li>401k program with 3% employer contribution</li><li>15 vacation days and 5 sick days per year</li><li>Paid Holidays – 10 per year</li><li>Company profit share program</li></ul><p><strong>COMPANY CULTURE</strong></p><p>Solar States is a genuine triple bottom line company, focused on People, Planet and Profits equally. We are among the oldest certified B Corp companies in the nation, and we are the primary provider of solar related career development services in the Philadelphia region.  We are an equal opportunity employer and actively seek to place qualified candidates within our team, including candidates with past justice records or other factors that are sometimes employment limiting.  We have a collaborative workplace in which every employee, from our interns to senior management, is treated with respect and dignity.   Come be a part of our terrific organization!</p><p>Apply Here – Link for Job Posting</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/f53956223f8572d88469.html"><span class="more-job-t">Land Development Coordinater (Paradise, PA)</span><span class="more-job-m">Paradise Energy Solutions &middot; Paradise, PA</span></a><a class="more-job" href="/jobs/b07cc2e2eae86e117b58.html"><span class="more-job-t">Asset and Development Manager</span><span class="more-job-m">Paradise Energy Solutions &middot; Paradise, PA</span></a><a class="more-job" href="/jobs/712ac04ba1a85b4c4c22.html"><span class="more-job-t">Commercial Construction Manager</span><span class="more-job-m">Solar States &middot; Philadelphia, PA</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/solar-development-salary.html">What solar development roles pay</a><a class="more-chip" href="/careers/solar-development.html">What solar development work involves</a><a class="more-chip" href="/jobs.html?sector=Solar&amp;location=Pennsylvania">All solar jobs in Pennsylvania</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Solar States&#39; site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h"><i class="ti ti-map-pin"></i>In Philadelphia, PA</div><a class="rc-k" href="#nearby">Clean energy jobs within 60 miles</a><a class="rc-big" href="#nearby">113</a><div class="rc-t">from 11 employers, including Trinity Solar, Bloom Energy, Paradise Energy Solutions</div><a class="rc-more" href="#nearby">See jobs near Philadelphia &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h" id="nearby">Jobs near Philadelphia</div><div class="more-jobs"><a class="more-job" href="/jobs/f53956223f8572d88469.html"><span class="more-job-t">Land Development Coordinater (Paradise, PA)</span><span class="more-job-m">Paradise Energy Solutions &middot; Paradise, PA &middot; 51 mi</span></a><a class="more-job" href="/jobs/b07cc2e2eae86e117b58.html"><span class="more-job-t">Asset and Development Manager</span><span class="more-job-m">Paradise Energy Solutions &middot; Paradise, PA &middot; 51 mi</span></a><a class="more-job" href="/jobs/a3ac8afdf604f49f5fc7.html"><span class="more-job-t">Territory Sales Representative – Home Improvement (Warm Leads Provided)</span><span class="more-job-m">Trinity Solar &middot; Cherry Hill, NJ &middot; 10 mi &middot; $130,000–$150,000 OTE</span></a><a class="more-job" href="/jobs/e374413c33feca0a9221.html"><span class="more-job-t">Sales - Entry Level</span><span class="more-job-m">Trinity Solar &middot; Cherry Hill, NJ &middot; 10 mi &middot; $68000 - $120000 / year</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/solar-development-salary.html">What solar development roles pay</a><a class="more-chip" href="/careers/solar-development.html">What solar development work involves</a><a class="more-chip" href="/jobs.html?sector=Solar&amp;location=Pennsylvania">All solar jobs in Pennsylvania</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>

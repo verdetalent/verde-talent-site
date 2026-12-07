@@ -195,6 +195,34 @@ footer a{color:var(--t3);text-decoration:none;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
+.js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
+.js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
+.rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
+.rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
+.rc-apply .btn-apply{flex:1;padding:11px 14px;text-align:center;}
+.rc-apply .btn-save{padding:11px 16px;}
+.rc-card{background:var(--card);border:0.5px solid var(--bdr2);border-radius:14px;padding:18px;}
+.rc-h{font-size:15.5px;font-weight:700;color:var(--t1);margin-bottom:.8rem;display:flex;align-items:center;gap:6px;}
+.rc-h .ti{color:var(--grn);}
+.rc-k{display:block;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);margin-bottom:.25rem;text-decoration:none;}
+.rc-big{display:block;font-size:28px;font-weight:700;line-height:1.15;color:var(--t1);text-decoration:none;}
+.rc-big.up{color:var(--grn);}.rc-big.down{color:var(--amb);}
+.rc-mid{font-size:20px;}
+.rc-t{font-size:14px;color:var(--t2);line-height:1.5;margin-top:.2rem;}
+.rc-rule{height:0.5px;background:var(--bdr2);margin:1rem 0;}
+.rc-more{display:inline-block;margin-top:.8rem;font-size:14px;font-weight:600;color:var(--grn);text-decoration:none;}
+.rc-more:hover{text-decoration:underline;}
+.rc-src{font-size:11px;color:var(--t3);line-height:1.45;padding:0 4px;}
+.jp-grid{margin-top:.5rem;}
+@media(min-width:1000px){
+  .wrap{max-width:1120px;}
+  .jp-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;align-items:stretch;}
+  .rail{margin-top:-12px;}
+}
+@media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
 </style>
 </head>
 <body>
@@ -261,7 +289,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Canadian Solar&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Canadian Solar&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#22E09A66;color:#22E09A;background:#22E09A1a;">Solar</span></div>
-  <div class="visa-note"><i class="ti ti-world"></i><span>Canadian Solar had 28 H-1B visa petitions approved in FY2026 (USCIS). This posting doesn't say whether this role sponsors. <a href="/browse/visa-sponsorship-jobs.html">Visa sponsorship jobs</a></span></div>
+  
   
   <div class="jp-fit" id="jpFit" hidden></div>
   <script type="application/json" id="vt-job">{"job_title": "Supply Quality Engineer", "company": "Canadian Solar", "location": "Mesquite, TX", "region": "US", "sector_buckets": ["Solar"], "job_category": "Engineering", "seniority_level": "Individual Contributor", "work_style": "On-site", "is_remote": false}</script>
@@ -276,9 +304,12 @@ footer a{color:var(--t3);text-decoration:none;}
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
     <div class="apply-note">Applying takes you to Canadian Solar&#39;s own careers site to complete your application.</div>
   </div>
+  <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
+  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Visa history</b><span>Canadian Solar: 28 H-1B approvals in FY2026 <span class="js-co" title="U.S. government (USCIS) data on the company. This posting doesn&#39;t say whether this role sponsors.">company-wide, not this posting</span></span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>At CS Power Systems, we&#39;re on a mission to transform lives by delivering clean, solar-powered electricity to millions worldwide—and we&#39;re just getting started.</strong> As a cutting-edge division of Canadian Solar, a global leader founded in 2001, we stand at the forefront of manufacturing high-performance solar panels, inverters, and advanced energy storage solutions. In this fast-growing, high-impact industry, our deep commitment to sustainability drives everything we do, creating innovative technologies that power a brighter, greener future.</p><p>Across Canadian Solar&#39;s powerful ecosystem—including CS Power Systems, CSPowerTech, e-STORAGE, Recurrent Energy, MSS, and CSI Solar—we&#39;re deeply invested in our people&#39;s success. If you&#39;re passionate about renewable energy and want to <strong>&quot;Make the Difference&quot;</strong> by building a lasting positive impact on the planet and communities everywhere, join us at <strong>CS Power Systems</strong>—where your talent can help shape the clean energy revolution.</p><p><strong>Job Description – Canadian Solar Solutions Inc.</strong></p><p>Canadian Solar Inc. is one of the world’s largest solar modular producers.  As a leading vertically integrated provider of ingots, wafers, solar cells, solar modules, solar power systems and specialized solar products, Canadian Solar delivers uncompromising value to its customers across the globe.</p><p><strong>Position Title:    Supplier Quality Engineer (SQE)</strong></p><p><strong>Department</strong>:  Quality</p><p><strong>Reports To:      Quality Supervisor</strong></p><p><strong>Description:</strong></p><p><strong>The Supplier Quality Engineer (SQE) is responsible for ensuring that products and components sourced from suppliers meet the company&#39;s quality standards and specifications. The SQE will work closely with suppliers to develop and maintain robust quality systems, resolve quality issues, and drive continuous improvement initiatives. This role requires strong technical skills, problem-solving abilities, and the ability to collaborate effectively with cross-functional teams and external suppliers.</strong></p><p><strong>Responsibilities:</strong></p><ul><li>Investigate and resolve supplier-related quality issues, including non-conformances, defects, claim, and customer complaints.</li><li>Evaluate supplier performance, introduce new supplier/material, review and approve supplier engineering change, do first article inspection.</li><li>Lead cross-functional teams to investigate material related quality issues and drive solutions.</li><li>Collaborate with suppliers to ensure timely resolution of quality issues and prevent recurrence.</li><li>Develop and maintain strong relationships with suppliers to foster continuous improvement.</li><li>Assume responsibility for technical responses to suppliers on quality issues; lead investigations and drive corrective actions.</li><li>Liaise with Suppliers during visits, conduct process/system audits.</li><li>Track and resolve open issues pertaining to new product launches, develop control documents and other Customer/Supplier required quality documentation.</li><li>Drive continuous improvement initiatives with suppliers to enhance product quality and reliability</li><li>Identify opportunities for process improvements and cost reductions related to supplier quality.</li><li>Support IQC inspection training, test equipment set up, Control plan and SIP updates</li><li>Ensure that all business activities are performed with the highest ethical standards and in compliance with the Canadian Solar Solution Code of Business Conduct</li><li>Support ISO 9001 activities</li><li>Adhere to all environmental, health and safety rules and policies.</li><li>Conduct other duties as required.</li></ul><p><strong>Qualifications and Experience:</strong></p><ul><li>Bachelor’s Degree (minimum of 4 years) or equivalent years of education; Special consideration given to Quality Accreditation’s (AQC/AIAG) and technical courses completed (Auditor, etc.)</li><li>Minimum of three years’ experience in a Quality capacity within a manufacturing environment</li><li>Demonstrated ability to drive process/product quality control, lean manufacturing.</li><li>Good current working knowledge of AIAG standards (PQP, PPAP &amp; PFMEA, Cpk, SPC, 8D )</li><li>Strong Knowledge in SAP system or other related software applications</li><li>Six sigma an asset</li><li>Quality Control background, including problem solving and root cause analysis.</li><li>Professional demeanour at all times</li><li>Strong leadership abilities and confident, consistent, decisive personality</li><li>Must be able to work with little supervision, must be self-directed.</li><li>Attention to detail in all area of work</li><li>Desire for innovative thinking and continual learning</li><li>Excellent coaching, mentoring, mediating and negotiating skills.</li><li>Computer literacy, including effective working skills with MS Office and e-mail required.</li><li>Good written and verbal communication skills in English</li></ul><p><strong>Note:</strong>The company reserves the right to change the duties and responsibilities of this position at any time as its own discretion.</p><p>Canadian Solar Inc. is an equal opportunity employer.</p><p>We are committed to ensuring accessibility for persons with disabilities by identifying, removing and preventing barriers to promote the rights of all persons and to create an inclusive and accessible working environment.</p><p>Upon individual request, Canadian Solar will endeavor to remove any barrier to the hiring process to accommodate those candidates with disabilities.</p><p>#CSPowerSystems</p></div>
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/bb6a0705af63a1d51bf8.html"><span class="more-job-t">Assistant IE Engineer</span><span class="more-job-m">Canadian Solar &middot; Mesquite, TX</span></a><a class="more-job" href="/jobs/f11c5dab099d37b40723.html"><span class="more-job-t">Customer Quality Engineer</span><span class="more-job-m">Canadian Solar &middot; Mesquite, TX</span></a><a class="more-job" href="/jobs/50dfa31244b8f0baa9a3.html"><span class="more-job-t">Engineer, SAP</span><span class="more-job-m">Canadian Solar &middot; Mesquite, TX</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/solar-engineering-salary.html">What solar engineering roles pay</a><a class="more-chip" href="/careers/solar-engineering.html">What solar engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Solar&amp;location=Texas">All solar jobs in Texas</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Canadian Solar&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h"><i class="ti ti-map-pin"></i>In Mesquite, TX</div><a class="rc-k" href="#nearby">Clean energy jobs within 60 miles</a><a class="rc-big" href="#nearby">91</a><div class="rc-t">from 9 employers, including Canadian Solar, T1 Energy, Sunrun</div><a class="rc-more" href="#nearby">See jobs near Mesquite &rarr;</a></div><div class="rc-card"><div class="rc-h">Canadian Solar hiring</div><div class="rc-t">33 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/canadian-solar.html">All Canadian Solar jobs &rarr;</a></div><div class="rc-src">Visa history: USCIS H-1B Employer Data Hub. Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h" id="nearby">Jobs near Mesquite</div><div class="more-jobs"><a class="more-job" href="/jobs/67b9d7b90866634a8fd4.html"><span class="more-job-t">IT Software Development Engineer</span><span class="more-job-m">T1 Energy &middot; Dallas, TX &middot; 9 mi</span></a><a class="more-job" href="/jobs/5f1230c1af877b833027.html"><span class="more-job-t">Process Engineer</span><span class="more-job-m">T1 Energy &middot; Dallas, TX &middot; 9 mi</span></a><a class="more-job" href="/jobs/c0e3950729c7eebb1ca3.html"><span class="more-job-t">Incoming Quality Assurance Engineer</span><span class="more-job-m">T1 Energy &middot; Dallas, TX &middot; 9 mi</span></a><a class="more-job" href="/jobs/9970a7ac279201aec676.html"><span class="more-job-t">Senior Quality Engineer</span><span class="more-job-m">Enphase Energy &middot; Arlington, TX &middot; 31 mi &middot; $90,000 to $135,000</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/solar-engineering-salary.html">What solar engineering roles pay</a><a class="more-chip" href="/careers/solar-engineering.html">What solar engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Solar&amp;location=Texas">All solar jobs in Texas</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -497,6 +528,11 @@ document.addEventListener('click', function(){
   });
 })();
 
+</script>
+<script>
+(function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
+function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
+s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
 </script>
 </body>
 </html>
