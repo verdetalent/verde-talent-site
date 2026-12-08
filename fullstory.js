@@ -93,12 +93,15 @@ return g._w[u].apply(this,arguments)}),g("init",{env:{orgId:o,host:e,script:t}})
   }
 })();
 
-/* --- 4. Signed-in nav (added 2026-11-20) ------------------------------------
-   Every page's top bar is static HTML that always says "Sign in". When this
-   browser holds a candidate or employer session, relabel it "My account", put
-   Dashboard + Sign out in its menu for that account type, and drop the
-   "Create profile" button for a signed-in candidate. Uses the same test as the
-   job search's match labels (a stored session with an id), so the two agree. */
+/* --- 4. Account menu (added 2026-11-20, create links 2026-12-08) -----------
+   Every page's top bar is static HTML whose menu only says "Sign in". This
+   rebuilds the menu on every page: each side (Candidates, Employers) offers
+   Sign in + a create-account link, or Dashboard + Sign out when this browser
+   holds that kind of session. Signed in at all, the button reads "My account",
+   and a signed-in candidate loses the "Create profile" button. Uses the same
+   test as the job search's match labels (a stored session with an id), so the
+   two agree. "Create employer account" opens employer-login.html?signup=1,
+   already on its Create account form. */
 (function () {
   function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function run() {
@@ -107,15 +110,25 @@ return g._w[u].apply(this,arguments)}),g("init",{env:{orgId:o,host:e,script:t}})
     if (!btn || !menu) return;
     var cand = get('vt_session'), emp = get('vt_employer_session');
     var isCand = !!(cand && cand.candidate_id), isEmp = !!(emp && emp.user_id);
-    if (!isCand && !isEmp) return;
-    var first = btn.firstChild;
-    if (first && first.nodeType === 3) first.nodeValue = 'My account ';
+    if (!document.getElementById('vt-acct-css')) {
+      var st = document.createElement('style');
+      st.id = 'vt-acct-css';
+      st.textContent = '.signin-menu .si-sep{height:0.5px;background:var(--bdr2);margin:6px 8px;}' +
+        '.signin-menu a.si-new{display:flex;align-items:center;gap:8px;white-space:nowrap;}' +
+        '.signin-menu a.si-new.grn{color:var(--grn);}.signin-menu a.si-new.amb{color:var(--amb);}' +
+        '.signin-menu a.si-new small{margin-left:auto;font-size:11px;color:var(--t3);}';
+      document.head.appendChild(st);
+    }
+    if (isCand || isEmp) {
+      var first = btn.firstChild;
+      if (first && first.nodeType === 3) first.nodeValue = 'My account ';
+    }
     var html = '<div class="si-label grn">Candidates</div>' +
       (isCand ? '<a href="/dashboard.html">Dashboard</a><a href="#" data-vt-signout="vt_session">Sign out</a>'
-              : '<a href="/login.html">Sign in</a>') +
-      '<div class="si-label amb">Employers</div>' +
+              : '<a href="/login.html">Sign in</a><a href="/create-profile.html?src=account-menu" class="si-new grn">Create profile<small>free</small></a>') +
+      '<div class="si-sep"></div><div class="si-label amb">Employers</div>' +
       (isEmp ? '<a href="/employer-dashboard.html">Dashboard</a><a href="#" data-vt-signout="vt_employer_session">Sign out</a>'
-             : '<a href="/employer-login.html">Sign in</a>');
+             : '<a href="/employer-login.html">Sign in</a><a href="/employer-login.html?signup=1" class="si-new amb">Create employer account</a>');
     menu.innerHTML = html;
     menu.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('[data-vt-signout]');

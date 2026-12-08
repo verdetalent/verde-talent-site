@@ -132,6 +132,11 @@ toggleLink.addEventListener('click', function(e){
     toggleLink.innerHTML = 'New here? <a>Create an employer account</a>';
   }
 });
+// ?signup=1 (the site menu's "Create employer account") opens on the Create account form.
+if (new URLSearchParams(window.location.search).get('signup') === '1') {
+  const a = toggleLink.querySelector('a');
+  if (a) a.click();
+}
 
 // Creating an employer account happens on the server: the account is tagged
 // as an employer, the employer gets a welcome email, and we get an alert.
