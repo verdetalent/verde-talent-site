@@ -44,8 +44,40 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 
 /* Dashboard shell: fixed left rail + scrolling content, distinct from the
    single-column signup-form layout create-profile.html uses. */
+/* Site header - the same menu as every public page, so a signed-in candidate can get around. */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.6rem 2rem;border-bottom:0.5px solid var(--bdr);position:sticky;top:0;z-index:40;height:var(--navh);box-sizing:border-box;background:var(--blk);}
+:root{--navh:77px;}
+.nav-toggle{display:none;background:none;border:0.5px solid var(--bdr2);color:var(--t2);width:44px;height:44px;border-radius:10px;align-items:center;justify-content:center;font-size:20px;cursor:pointer;flex-shrink:0;}
+.nav .logo{display:flex;align-items:center;text-decoration:none;}
+.nav .logo-img{height:56px;width:auto;display:block;}
+.nav-links{display:flex;align-items:center;gap:1.1rem;font-size:13px;}
+.nav-links a{color:var(--t2);text-decoration:none;white-space:nowrap;}
+.nav-links a:hover{color:var(--grn);}
+.nav-groups{display:flex;align-items:flex-end;flex:1;justify-content:space-evenly;}
+.nav-group{display:flex;flex-direction:column;gap:6px;}
+.nav-group + .nav-group{margin-left:14px;padding-left:14px;border-left:0.5px solid var(--bdr2);}
+.nav-group-label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;height:12px;line-height:12px;}
+.nav-group-label.grn{color:var(--grn);}
+.nav-group-label.amb{color:var(--amb);}
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.nav-acct{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:9px;font-size:13px;border:0.5px solid var(--bdr2);color:var(--t2);background:none;cursor:pointer;font-family:var(--font-sans);white-space:nowrap;}
+.nav-acct:hover{color:var(--cor);border-color:rgba(255,112,85,0.35);}
+@media (max-width:1200px){.nav{padding:.6rem 1.25rem;}.nav-group + .nav-group{margin-left:10px;padding-left:10px;}.nav-links{gap:.7rem;}}
+@media (max-width:940px){
+  .nav-toggle{display:flex;}
+  .nav .logo-img{height:48px;}
+  .nav-groups{display:none;flex-direction:column;align-items:flex-start;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--blk);border-bottom:0.5px solid var(--bdr);padding:1rem 1.5rem 1.25rem;z-index:50;}
+  .nav-groups.open{display:flex;}
+  .nav-group{width:100%;padding-top:.85rem;margin-top:.85rem;border-top:0.5px solid var(--bdr2);}
+  .nav-group:first-child{padding-top:0;margin-top:0;border-top:none;}
+  .nav-group + .nav-group{margin-left:0;padding-left:0;border-left:none;}
+  .nav-links{flex-direction:column;align-items:flex-start;gap:.7rem;margin-top:.5rem;}
+  .nav{padding:.5rem 1rem;}
+  :root{--navh:65px;}
+  .nav-acct{padding:7px 10px;font-size:12px;}
+}
 .dash-shell{display:flex;min-height:100vh;align-items:flex-start;}
-.dash-rail{width:212px;flex-shrink:0;background:var(--card);border-right:0.5px solid var(--bdr);display:flex;flex-direction:column;padding:1.25rem 0.9rem;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.dash-rail{width:212px;flex-shrink:0;background:var(--card);border-right:0.5px solid var(--bdr);display:flex;flex-direction:column;padding:1.25rem 0.9rem;position:sticky;top:var(--navh);height:calc(100vh - var(--navh));overflow-y:auto;}
 .dash-logo{display:flex;align-items:center;margin-bottom:1.75rem;padding:0 .35rem;}
 .dash-logo img{height:40px;width:auto;display:block;}
 .dash-nav{display:flex;flex-direction:column;gap:2px;flex:1;}
@@ -413,9 +445,46 @@ a.app-title:hover{color:var(--grn);}
 </style>
 </head>
 <body>
+<nav class="nav">
+  <div style="display:flex;align-items:center;gap:1.15rem;flex:1;">
+    <a class="logo" href="/"><img src="logo.webp" alt="Verde Talent" class="logo-img"></a>
+    <div class="nav-groups">
+      <div class="nav-group grn">
+        <div class="nav-group-label grn">Candidates</div>
+        <div class="nav-links">
+          <a href="jobs.html">Find jobs</a>
+          <a href="companies.html">Companies</a>
+          <a href="professional-development.html">Training</a>
+        </div>
+      </div>
+      <div class="nav-group amb">
+        <div class="nav-group-label amb">Employers</div>
+        <div class="nav-links">
+          <a href="resume-vault.html">Resume Vault</a>
+          <a href="intelligence.html">Intelligence</a>
+        </div>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label"></div>
+        <div class="nav-links">
+          <a href="news.html">News</a>
+          <a href="about.html">About</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button type="button" class="nav-acct sign-out-btn"><i class="ti ti-logout"></i>Sign out</button>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
+  </div>
+</nav>
+<script>
+document.getElementById('navToggle').addEventListener('click', function(){
+  document.querySelector('.nav-groups').classList.toggle('open');
+});
+</script>
 <div class="dash-shell">
   <aside class="dash-rail">
-    <a class="dash-logo" href="/"><img src="logo.webp" alt="Verde Talent"></a>
     <nav class="dash-nav">
       <button type="button" class="dash-nav-item on" data-tab="overview"><i class="ti ti-grid-dots"></i><span>Overview</span></button>
       <button type="button" class="dash-nav-item" data-tab="profile"><i class="ti ti-user"></i><span>Profile</span></button>
