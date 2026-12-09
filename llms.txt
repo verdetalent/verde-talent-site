@@ -9,7 +9,7 @@
 > employer discloses them, and the site publishes its own salary benchmarks and
 > hiring data. Contact: contact@verdetalent.com
 
-## Key facts (updated December 8, 2026)
+## Key facts (updated December 9, 2026)
 - 5,800+ open clean energy jobs, refreshed every day.
 - 104 energy companies represented, with open roles in 49 US states.
 - 138 salary benchmark pages, 56 career profiles and 104 employer profiles.
@@ -33,6 +33,7 @@
 - [Clean Energy Hiring Reports](https://verdetalent.com/reports/): a monthly look at where US clean energy is being built, what field roles pay, how to get in, and a role of the month.
 - Latest: [December 2026: Office hiring fell 11%. Field hiring held, and in Texas it grew.](https://verdetalent.com/reports/2026-12-clean-energy-hiring.html)
 - [Press and media](https://verdetalent.com/press.html): quotable findings from the latest report, how to cite it, the founder's bio and media contact.
+- [Clean energy jobs statistics](https://verdetalent.com/clean-energy-jobs-statistics.html): standing US figures, updated daily - open roles by sector, state and employer, what roles pay, entry-level share.
 
 ## Questions about Verde Talent
 - [Verde Talent answers](https://verdetalent.com/answers.html): direct answers about what Verde Talent is (a job board, not a recruiting agency), what it costs, how posting and applying work, salaries, certifications, and how it compares with Indeed, LinkedIn and recruiters.
