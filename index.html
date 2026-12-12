@@ -239,7 +239,7 @@ footer a:hover{color:var(--grn);}
 .emp-section h2{font-size:26px;font-weight:700;letter-spacing:-0.01em;margin-bottom:.4rem;}
 .emp-sub{font-size:14px;color:var(--t2);margin-bottom:1.4rem;}
 .emp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.emp-card{border-radius:16px;padding:1.6rem 1.6rem 1.4rem;display:flex;flex-direction:column;}
+.emp-guar{display:flex;gap:9px;align-items:flex-start;margin:.2rem 0 .7rem;padding:10px 12px;border-radius:10px;background:rgba(34,224,154,0.10);border:0.5px solid rgba(34,224,154,0.35);font-size:13px;color:var(--t2);line-height:1.45;}.emp-guar i{color:var(--grn);font-size:17px;flex:none;margin-top:1px;}.emp-guar b{color:var(--t1);font-weight:600;}.emp-card{border-radius:16px;padding:1.6rem 1.6rem 1.4rem;display:flex;flex-direction:column;}
 .emp-card.data{background:linear-gradient(145deg,rgba(79,179,255,0.10) 0%,rgba(79,179,255,0.02) 70%);border:0.5px solid rgba(79,179,255,0.28);}
 .emp-card.post{background:linear-gradient(145deg,rgba(34,224,154,0.10) 0%,rgba(34,224,154,0.02) 70%);border:0.5px solid rgba(34,224,154,0.28);}
 .emp-card-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:.9rem;font-size:19px;}
@@ -578,6 +578,7 @@ document.addEventListener('click', function(){
         <div><strong>$450</strong><span>5 posts<b class="sep"> · </b><em>$90 each</em></span></div>
         <div><strong>$850</strong><span>10 posts<b class="sep"> · </b><em>$85 each</em></span></div>
       </div>
+      <div class="emp-guar"><i class="ti ti-circle-check"></i><span><b>No Apply clicks in 30 days? Get it extended for free.</b></span></div>
       <p class="emp-price-note">Pack posts run 30 days each and can be used any time within 12 months.</p>
       <div class="emp-ctas">
         <a href="post-job.html" class="emp-cta grn" data-emp-cta="post_job" data-emp-place="section">Post a job →</a>

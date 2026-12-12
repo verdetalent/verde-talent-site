@@ -1,4 +1,4 @@
-// "No Apply clicks? Free 30 more days" - the Post a Job promise. Run daily by Supabase Cron.
+// DISABLED 2026-12-12 - see ON_REQUEST_ONLY below. Was: "No Apply clicks? Free 30 more days", run daily by Supabase Cron.
 //
 // Every paid posting that is about to end (within the next 24 hours, or ended in the last 7 days
 // and was missed) with ZERO clicks on its Apply button on Verde Talent (posting_apply_clicks) is
@@ -16,6 +16,7 @@ const db = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
 const resend = new Resend(Deno.env.get("RESEND_API_KEY")!);
 const DAY_MS = 24 * 60 * 60 * 1000;
 const EXTRA_DAYS = 30;
+const ON_REQUEST_ONLY = true;
 
 async function isTrustedCaller(req: Request): Promise<boolean> {
   const bearer = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
@@ -37,6 +38,10 @@ function json(body: unknown, status = 200) {
 
 Deno.serve(async (req) => {
   if (!(await isTrustedCaller(req))) return json({ error: "Not allowed." }, 401);
+  // Switched off 2026-12-12 (Adam): the free extension is now given only when the employer requests
+  // it ("extend" action in manage-posting, button on manage-posting.html). The daily cron still calls
+  // this; it does nothing. The old automatic code is kept below, unreachable, for reference.
+  if (ON_REQUEST_ONLY) return json({ disabled: true, reason: "free extension is on request only (manage-posting)" });
   const dryRun = new URL(req.url).searchParams.get("dry_run") === "1";
   const now = Date.now();
   try {

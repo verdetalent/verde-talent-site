@@ -26,7 +26,7 @@
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
   --blk:#0A0A0A;--card:#131313;--bdr:rgba(255,255,255,0.08);--bdr2:rgba(255,255,255,0.14);
-  --grn:#22E09A;--cor:#FF7055;
+  --grn:#22E09A;--cor:#FF7055;--amb:#FFB547;
   --t1:#FFFFFF;--t2:rgba(255,255,255,0.6);--t3:rgba(255,255,255,0.35);
   --font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
@@ -53,6 +53,10 @@ h1{font-size:22px;font-weight:700;margin-bottom:.5rem;}
 .note{font-size:13px;color:var(--t3);margin-top:12px;line-height:1.6;}
 .note.error{color:var(--cor);}
 .note.success{color:var(--grn);}
+.ext-row{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(34,224,154,0.06);border:0.5px solid rgba(34,224,154,0.35);font-size:13px;color:var(--t2);line-height:1.5;}
+.ext-row b{color:var(--t1);}
+.btn-extend{background:var(--grn);color:#002a1a;border:none;padding:8px 14px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:var(--font-sans);margin-top:8px;}
+.btn-extend[disabled]{opacity:.55;cursor:default;}
 .state-note{font-size:14px;color:var(--t3);padding:3rem 0;text-align:center;}
 footer{border-top:0.5px solid var(--bdr);padding:1.5rem 2rem;text-align:center;font-size:12px;color:var(--t3);}
 footer a{color:var(--t3);text-decoration:none;}
@@ -124,7 +128,7 @@ async function startFeature(btn, body, headers) {
   }
 }
 
-function renderCard(posting) {
+function renderCard(posting, extensionAvailable) {
   const statusLabel = posting.status === 'paid' ? 'Live' : posting.status === 'removed' ? 'Removed' : posting.status;
   const statusClass = posting.status === 'paid' ? 'paid' : posting.status === 'removed' ? 'removed' : '';
   const expiresLine = posting.expires_at ? `Runs through ${new Date(posting.expires_at).toLocaleDateString()}` : '';
@@ -137,12 +141,34 @@ function renderCard(posting) {
       ${posting.status === 'paid'
         ? `<button type="button" class="btn-remove" id="removeBtn">Remove this posting</button><div class="note" id="manageNote"></div>`
         : `<div class="note">This posting is no longer live.</div>`}
+      ${extensionAvailable ? `<div class="ext-row" id="extRow"><b>Get it extended for free.</b> Your posting qualifies for another 30 days at no charge.<br><button type="button" class="btn-extend" id="extendBtn">Extend it free for 30 days</button><div class="note" id="extNote" style="margin-top:6px;"></div></div>` : ''}
       ${new URLSearchParams(location.search).get('featured') === '1' && posting.status === 'paid' ? '<div class="feat-row"><span class="star">&#9733;</span> <b>Thanks!</b> Your job will show as Featured within a minute or two of payment.</div>' : featureRowHtml(posting)}
     </div>
   `;
 
   const featBtn = document.querySelector('[data-action="feature"]');
   if (featBtn) featBtn.addEventListener('click', () => startFeature(featBtn, { id: posting.id, token }));
+  const extendBtn = document.getElementById('extendBtn');
+  if (extendBtn) {
+    extendBtn.addEventListener('click', async () => {
+      const note = document.getElementById('extNote');
+      extendBtn.disabled = true;
+      extendBtn.textContent = 'Extending…';
+      try {
+        const d = await callManage('extend');
+        try { gtag('event', 'posting_free_extension', { place: 'manage_posting' }); } catch (e) {}
+        const until = new Date(d.expires_at).toLocaleDateString();
+        document.getElementById('extRow').innerHTML = `<b>Done - extended free.</b> Your posting now runs through ${until}.`;
+        const sr = document.querySelector('.status-row');
+        if (sr) sr.innerHTML = 'Status: <span class="status paid">Live</span> · Runs through ' + until;
+      } catch (err) {
+        extendBtn.disabled = false;
+        extendBtn.textContent = 'Extend it free for 30 days';
+        note.className = 'note error';
+        note.textContent = err.message;
+      }
+    });
+  }
   const removeBtn = document.getElementById('removeBtn');
   if (removeBtn) {
     removeBtn.addEventListener('click', async () => {
@@ -172,7 +198,7 @@ function renderCard(posting) {
   }
   try {
     const data = await callManage('get');
-    renderCard(data.posting);
+    renderCard(data.posting, !!data.extension_available);
   } catch (err) {
     content.textContent = err.message || 'Could not load this posting.';
   }

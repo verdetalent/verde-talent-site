@@ -48,6 +48,21 @@ async function getAuthedUser(req: Request) {
   return data.user;
 }
 
+// "No Apply clicks in 30 days? Get it extended for free." - on request only (Adam, 2026-12-12).
+// A paid posting qualifies once, if nobody has clicked its Apply button on Verde Talent, from 3 days
+// before it ends to 14 days after. Click counts stay internal: only yes/no is ever returned.
+const DAY_MS = 24 * 60 * 60 * 1000;
+const EXTRA_DAYS = 30;
+async function extensionAvailable(posting: { id: string; status: string; expires_at: string | null; guarantee_extended_at: string | null }) {
+  if (posting.status !== "paid" || posting.guarantee_extended_at || !posting.expires_at) return false;
+  const end = Date.parse(posting.expires_at), now = Date.now();
+  if (now < end - 3 * DAY_MS || now > end + 14 * DAY_MS) return false;
+  const { count, error } = await supabase.from("posting_apply_clicks")
+    .select("id", { count: "exact", head: true }).eq("job_posting_id", posting.id);
+  if (error) { console.error("click count failed", posting.id, error); return false; }
+  return (count || 0) === 0;
+}
+
 function ownsPosting(posting: { employer_user_id: string | null; company_email: string }, user: { id: string; email?: string }) {
   return posting.employer_user_id === user.id || posting.company_email === user.email;
 }
@@ -115,10 +130,27 @@ Deno.serve(async (req) => {
       return jsonResponse({ success: true });
     }
 
+    if (action === "extend") {
+      if (!(await extensionAvailable(posting))) {
+        return jsonResponse({ error: "This posting doesn't qualify for a free extension. Questions? Email contact@verdetalent.com." }, 409);
+      }
+      const newEnd = new Date(Math.max(Date.parse(posting.expires_at), Date.now()) + EXTRA_DAYS * DAY_MS).toISOString();
+      const { data: updated, error: extendError } = await supabase
+        .from("job_postings")
+        .update({ expires_at: newEnd, guarantee_extended_at: new Date().toISOString() })
+        .eq("id", id).is("guarantee_extended_at", null)
+        .select("id");
+      if (extendError || !updated || !updated.length) {
+        return jsonResponse({ error: "Could not extend the posting. Please try again." }, 500);
+      }
+      console.log("free extension", id, newEnd);
+      return jsonResponse({ success: true, expires_at: newEnd });
+    }
+
     // Default action: return the posting for display (manage-posting.html)
     // or repost prefill (post-job.html) - strip internal-only fields either way.
     const { manage_token: _omit, employer_user_id: _omit2, stripe_checkout_session_id: _omit3, stripe_payment_intent_id: _omit4, ...safePosting } = posting;
-    return jsonResponse({ posting: safePosting });
+    return jsonResponse({ posting: safePosting, extension_available: await extensionAvailable(posting) });
   } catch (err) {
     console.error(err);
     return jsonResponse({ error: "Something went wrong." }, 500);
