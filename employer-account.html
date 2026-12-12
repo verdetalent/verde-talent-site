@@ -57,7 +57,12 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 .pack-card{background:var(--card);border:1.5px solid var(--bdr2);border-radius:14px;padding:1.25rem;text-align:center;}
 .pack-size{font-size:13px;color:var(--t2);margin-bottom:4px;}
 .pack-price{font-size:28px;font-weight:700;}
-.pack-per{font-size:11px;color:var(--t3);margin:4px 0 1rem;}
+.pack-per{font-size:11px;color:var(--t3);margin:4px 0 0;}
+.pack-save{color:var(--grn);font-weight:600;}
+.pack-day{font-size:12px;color:var(--grn);margin-top:6px;font-weight:500;}
+.pack-exp{font-size:11px;color:var(--t3);margin:6px 0 1rem;}
+.pack-card{position:relative;}
+.pack-badge{position:absolute;top:-9px;right:12px;background:var(--grn);color:#052e1e;font-size:10px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;}
 .btn-buy{background:var(--grn);color:#052e1e;border:none;padding:10px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;width:100%;font-family:var(--font-sans);}
 .btn-buy:disabled{opacity:.6;cursor:default;}
 .intel-card{background:var(--card);border:0.5px solid var(--bdr);border-radius:16px;padding:1.25rem 1.5rem;display:flex;
@@ -121,13 +126,18 @@ footer a{color:var(--t3);text-decoration:none;}
     <div class="pack-card">
       <div class="pack-size">5 postings</div>
       <div class="pack-price">$450</div>
-      <div class="pack-per">$90 per posting · 12-month expiry</div>
+      <div class="pack-per">$90 per posting · <span class="pack-save">Save $50</span></div>
+      <div class="pack-day">$3 a day each</div>
+      <div class="pack-exp">Credits valid for 12 months</div>
       <button type="button" class="btn-buy" data-pack="5">Buy 5-pack</button>
     </div>
     <div class="pack-card">
+      <span class="pack-badge">BEST VALUE</span>
       <div class="pack-size">10 postings</div>
       <div class="pack-price">$850</div>
-      <div class="pack-per">$85 per posting · 12-month expiry</div>
+      <div class="pack-per">$85 per posting · <span class="pack-save">Save $150</span></div>
+      <div class="pack-day">About $2.83 a day each</div>
+      <div class="pack-exp">Credits valid for 12 months</div>
       <button type="button" class="btn-buy" data-pack="10">Buy 10-pack</button>
     </div>
   </div>
