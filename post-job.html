@@ -136,6 +136,60 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 .follow-links svg{width:16px;height:16px;display:block;}
 /*/social-css*/
 .pj-guar{display:flex;gap:12px;align-items:center;text-align:left;max-width:560px;margin:18px auto 6px;padding:14px 16px;border-radius:12px;background:rgba(34,224,154,0.08);border:0.5px solid rgba(34,224,154,0.35);}.pj-guar i{font-size:22px;color:var(--grn);flex:none;margin-top:1px;}.pj-guar b{display:block;font-size:15px;color:var(--t1);font-weight:650;}.pj-guar span{font-size:13px;color:var(--t2);line-height:1.5;}.pj-proof{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 8px;}.pj-proof-item{border:0.5px solid var(--bdr2);border-radius:10px;padding:12px 14px;}.pj-proof-num{font-size:20px;font-weight:600;color:var(--grn);}.pj-proof-label{font-size:12px;color:var(--t2);margin-top:2px;}.pj-proof-note{font-size:12px;color:var(--t3);margin:0 0 6px;}@media(max-width:700px){.pj-proof{grid-template-columns:repeat(2,1fr);}}
+
+.pv-card{border:0.5px solid var(--bdr2);border-radius:12px;padding:14px;background:#171717;}
+.pv-top{display:flex;gap:11px;align-items:center;}
+.pv-av{width:38px;height:38px;border-radius:10px;background:rgba(34,224,154,0.14);color:var(--grn);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:none;}
+.pv-title{font-size:14.5px;font-weight:600;color:var(--t1);line-height:1.3;}
+.pv-title.pv-empty{color:var(--t3);}
+.pv-co{font-size:12.5px;color:var(--t2);margin-top:1px;}
+.pv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;}
+.pv-chip{font-size:11.5px;color:var(--t2);border:0.5px solid var(--bdr2);border-radius:999px;padding:3px 9px;}
+.pv-chip.pay{color:var(--grn);border-color:rgba(34,224,154,0.35);}
+.pv-chip.feat{color:var(--amb);border-color:rgba(255,181,71,0.45);}
+.pv-apply{margin-top:12px;font-size:12px;font-weight:600;color:#052e1e;background:var(--grn);border-radius:8px;padding:7px 0;text-align:center;opacity:.9;}
+.sum-row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--t2);padding:6px 0;}
+.sum-row b{color:var(--t1);font-weight:600;}
+.sum-row[hidden]{display:none;}
+.sum-total{border-top:0.5px solid var(--bdr2);margin-top:6px;padding-top:12px;font-size:15px;color:var(--t1);font-weight:600;}
+.sum-total b{font-size:22px;}
+.trust{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:14px;padding-top:14px;border-top:0.5px solid var(--bdr);}
+.trust li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--t2);line-height:1.45;}
+.trust i{color:var(--grn);font-size:15px;flex:none;margin-top:1px;}
+.trust a{color:var(--t2);}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.next-step{background:var(--card);border:0.5px solid var(--bdr);border-radius:12px;padding:14px;}
+.next-num{font-size:11.5px;font-weight:700;color:var(--grn);letter-spacing:.05em;text-transform:uppercase;}
+.next-step b{display:block;font-size:14px;margin:5px 0 4px;color:var(--t1);}
+.next-step span{font-size:12.5px;color:var(--t2);line-height:1.5;}
+.pj-sec-h{font-size:18px;font-weight:650;margin:2.2rem 0 .9rem;}
+.faq details{border-bottom:0.5px solid var(--bdr);padding:12px 2px;}
+.faq summary{cursor:pointer;font-size:14px;font-weight:550;color:var(--t1);list-style:none;display:flex;justify-content:space-between;gap:12px;}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:'+';color:var(--t3);font-size:18px;line-height:1;}
+.faq details[open] summary::after{content:'\2013';}
+.faq p{font-size:13.5px;color:var(--t2);line-height:1.6;margin-top:8px;}
+.side-card{background:var(--card);border:0.5px solid var(--bdr);border-radius:14px;padding:1.2rem 1.25rem;}
+.side-h{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:.8rem;}
+.side-card .btn-grn{margin-top:14px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--grn);margin-bottom:.7rem;}
+.fs-title{font-size:16px;font-weight:600;}
+@media(max-width:640px){.next{grid-template-columns:1fr;}}
+
+.wrap{max-width:1160px;padding:2.5rem 1.5rem 4rem;}
+.hero h1{font-size:36px;line-height:1.15;letter-spacing:-.01em;}
+.hero p{font-size:15px;max-width:560px;}
+.hero-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:14px;font-size:12.5px;color:var(--t2);}
+.hero-trust span{display:inline-flex;align-items:center;gap:6px;}
+.hero-trust i{color:var(--grn);}
+.plan-first .plan-card{padding:1.5rem 1rem;}
+.plan-first .plan-price{font-size:32px;}
+.plan-first{border:1px solid rgba(34,224,154,0.25);}
+.b-cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start;}
+.b-side{position:sticky;top:18px;display:flex;flex-direction:column;gap:14px;}
+.b-side .side-h{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin-bottom:.7rem;}
+@media(max-width:980px){.b-cols{grid-template-columns:1fr;}.b-side{position:static;}}
+@media(max-width:560px){.hero h1{font-size:28px;}}
 </style>
 </head>
 <body>
@@ -145,8 +199,11 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 </nav>
 <div class="wrap">
   <div class="hero">
-    <h1>Post a job to Verde Talent</h1>
-    <p>Reach candidates actively looking for renewable energy roles. Your listing goes live immediately after payment.</p>
+    <div class="hero-eyebrow"><i class="ti ti-building"></i>For employers</div>
+    <h1>Hire clean energy talent</h1>
+    <p>Post your role on the job board built only for clean energy. Pick a plan, add your role, and it goes live as soon as you pay.</p>
+    <div class="hero-trust"><span><i class="ti ti-circle-check"></i>Live as soon as you pay</span><span><i class="ti ti-circle-check"></i>Runs 30 days</span><span><i class="ti ti-circle-check"></i>Secure checkout with Stripe</span></div>
+    <div style="height:14px"></div>
     <div class="pj-guar"><i class="ti ti-circle-check"></i><div><b>No Apply clicks in 30 days? Get it extended for free.</b></div></div>
     <div class="pj-proof" aria-label="Verde Talent at a glance">
       <div class="pj-proof-item"><div class="pj-proof-num" id="postjob-stat-jobs">5,800+</div><div class="pj-proof-label">open clean energy roles</div></div>
@@ -165,8 +222,43 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
     <i class="ti ti-recycle" style="vertical-align:-2px;"></i> Reposting <strong id="repostTitle"></strong> — everything below is filled in from the original, edit anything you like, then continue to payment. This will be a brand new, separately paid listing.
   </div>
 
+  <div class="form-section plan-first">
+    <div class="fs-title"><i class="ti ti-calendar"></i>1. Choose your plan</div>
+    <div class="plan-grid" id="planGrid">
+      <div class="plan-card on" data-days="30" data-cents="10000">
+        <div class="plan-days">Single posting</div>
+        <div class="plan-price">$100</div>
+        <div class="plan-note">30-day listing</div>
+        <div class="plan-day">About $3.33 a day</div>
+      </div>
+      <div class="plan-card" data-pack="5" data-cents="45000">
+        <div class="plan-days">5 postings</div>
+        <div class="plan-price">$450</div>
+        <div class="plan-note">$90 per posting · <span class="plan-save">Save $50</span></div>
+        <div class="plan-day">$3 a day each</div>
+      </div>
+      <div class="plan-card" data-pack="10" data-cents="85000">
+        <span class="plan-badge">BEST VALUE</span>
+        <div class="plan-days">10 postings</div>
+        <div class="plan-price">$850</div>
+        <div class="plan-note">$85 per posting · <span class="plan-save">Save $150</span></div>
+        <div class="plan-day">About $2.83 a day each</div>
+      </div>
+      <div class="plan-card" id="creditPlanCard" data-credit="1" style="display:none;grid-column:1 / -1;">
+        <div class="plan-days"><i class="ti ti-ticket" style="vertical-align:-2px;"></i> Use a posting credit</div>
+        <div class="plan-price" id="creditBalanceText">—</div>
+        <div class="plan-note">30-day listing, no payment needed</div>
+      </div>
+    </div>
+    <div class="plan-compare plan-guarantee"><i class="ti ti-check"></i><span><b>No Apply clicks? Get it extended for free.</b> On every option above.</span></div>
+    <label class="feat-box" id="featBox"><input type="checkbox" id="featChk"/><span class="feat-body"><span class="feat-title"><span class="star">&#9733;</span> Feature it on the homepage <b>+$300</b></span><span class="feat-sub">The top of the homepage's Featured jobs for 30 days, plus a Featured badge in the job search. <span id="featSlots">Only 6 spots.</span></span></span></label>
+    <div class="feat-later" id="featLater" hidden>Want it featured on the homepage? Once it's live, use <b>Feature this job</b> on your dashboard ($300 for 30 days).</div>
+    <div class="plan-foot">Every posting runs for 30 days. Packs need a free employer account, can be used on any role, and stay valid for 12 months.</div>
+  </div>
+
+  <div class="b-cols"><div>
   <div class="form-section">
-    <div class="fs-title"><i class="ti ti-building"></i>Company</div>
+    <div class="fs-title"><i class="ti ti-building"></i>2. Company</div>
     <div class="form-row">
       <div class="field"><label>Company name <span class="req">*</span></label><input data-vt-unmask class="fs-unmask" type="text" id="company-name" placeholder="Acme Solar"/></div>
       <div class="field"><label>Contact email <span class="req">*</span></label><input type="email" id="company-email" placeholder="hiring@acmesolar.com"/></div>
@@ -180,7 +272,7 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
   </div>
 
   <div class="form-section">
-    <div class="fs-title"><i class="ti ti-briefcase"></i>Role details</div>
+    <div class="fs-title"><i class="ti ti-briefcase"></i>3. Role details</div>
     <div class="form-row">
       <div class="field"><label>Job title <span class="req">*</span></label><input data-vt-unmask class="fs-unmask" type="text" id="job-title" placeholder="Senior Solar Design Engineer"/></div>
       <div class="field"><label>Location <span class="req">*</span></label><input data-vt-unmask class="fs-unmask" type="text" id="job-location" placeholder="Austin, TX or Remote"/>
@@ -249,44 +341,48 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
       </div>
     </div>
   </div>
-
-  <div class="form-section">
-    <div class="fs-title"><i class="ti ti-calendar"></i>Choose how to post</div>
-    <div class="plan-grid" id="planGrid">
-      <div class="plan-card on" data-days="30" data-cents="10000">
-        <div class="plan-days">Single posting</div>
-        <div class="plan-price">$100</div>
-        <div class="plan-note">30-day listing</div>
-        <div class="plan-day">About $3.33 a day</div>
-      </div>
-      <div class="plan-card" data-pack="5" data-cents="45000">
-        <div class="plan-days">5 postings</div>
-        <div class="plan-price">$450</div>
-        <div class="plan-note">$90 per posting · <span class="plan-save">Save $50</span></div>
-        <div class="plan-day">$3 a day each</div>
-      </div>
-      <div class="plan-card" data-pack="10" data-cents="85000">
-        <span class="plan-badge">BEST VALUE</span>
-        <div class="plan-days">10 postings</div>
-        <div class="plan-price">$850</div>
-        <div class="plan-note">$85 per posting · <span class="plan-save">Save $150</span></div>
-        <div class="plan-day">About $2.83 a day each</div>
-      </div>
-      <div class="plan-card" id="creditPlanCard" data-credit="1" style="display:none;grid-column:1 / -1;">
-        <div class="plan-days"><i class="ti ti-ticket" style="vertical-align:-2px;"></i> Use a posting credit</div>
-        <div class="plan-price" id="creditBalanceText">—</div>
-        <div class="plan-note">30-day listing, no payment needed</div>
+  </div>
+  <aside class="b-side">
+    <div class="side-card">
+      <div class="side-h">Preview in job search</div>
+      <div class="pv-card">
+        <div class="pv-top"><div class="pv-av" id="pvAv">?</div><div><div class="pv-title" id="pvTitle">Your job title</div><div class="pv-co" id="pvCo">Your company</div></div></div>
+        <div class="pv-chips" id="pvChips"></div>
+        <div class="pv-apply">Apply</div>
       </div>
     </div>
-    <div class="plan-compare plan-guarantee"><i class="ti ti-check"></i><span><b>No Apply clicks? Get it extended for free.</b> On every option above.</span></div>
-    <div class="plan-compare"><i class="ti ti-check"></i><span><b>One flat price for 30 days.</b> No daily budget and no paying per click. Indeed and LinkedIn both recommend a daily budget for each job and charge you per click.</span></div>
-    <label class="feat-box" id="featBox"><input type="checkbox" id="featChk"/><span class="feat-body"><span class="feat-title"><span class="star">&#9733;</span> Feature it on the homepage <b>+$300</b></span><span class="feat-sub">The top of the homepage's Featured jobs for 30 days, plus a Featured badge in the job search. <span id="featSlots">Only 6 spots.</span></span></span></label>
-    <div class="feat-later" id="featLater" hidden>Want it featured on the homepage? Once it's live, use <b>Feature this job</b> on your dashboard ($300 for 30 days).</div>
-    <div class="plan-foot">Every posting runs for 30 days. Packs need a free employer account, can be used on any role, and stay valid for 12 months.</div>
+    <div class="side-card">
+      <div class="side-h">Your order</div>
+      <div class="sum-row"><span id="sumPlan">Single posting, 30 days</span><b id="sumPlanPrice">$100</b></div>
+      <div class="sum-row" id="sumFeatRow" hidden><span>Featured on the homepage</span><b>$300</b></div>
+      <div class="sum-row sum-total"><span>Total</span><b id="sumTotal">$100</b></div>
+      <button type="button" class="btn-grn" id="submitBtn">Continue to payment →</button>
+      <div class="submit-note" id="submitNote">You'll enter payment details on Stripe's secure checkout page next.</div>
+      <ul class="trust">
+        <li><i class="ti ti-circle-check"></i><span>Secure checkout with Stripe. We never see your card details.</span></li>
+        <li><i class="ti ti-circle-check"></i><span>One flat price. No daily budget and no paying per click.</span></li>
+        <li><i class="ti ti-circle-check"></i><span>No Apply clicks in 30 days? Get it extended for free.</span></li>
+        <li><i class="ti ti-circle-check"></i><span>Questions? <a href="mailto:contact@verdetalent.com">contact@verdetalent.com</a></span></li>
+      </ul>
+    </div>
+  </aside>
   </div>
 
-  <button type="button" class="btn-grn" id="submitBtn">Continue to payment →</button>
-  <div class="submit-note" id="submitNote">You'll enter payment details on Stripe's secure checkout page next.</div>
+
+  <h2 class="pj-sec-h">What happens after you pay</h2>
+  <div class="next">
+    <div class="next-step"><div class="next-num">Step 1</div><b>Your job goes live</b><span>Right away, on its own page in a job search that's clean energy only.</span></div>
+    <div class="next-step"><div class="next-num">Step 2</div><b>Matching candidates hear about it</b><span>It goes out in job-match emails to candidates whose role and location fit.</span></div>
+    <div class="next-step"><div class="next-num">Step 3</div><b>Applicants come to you</b><span>Through your application link, or their resumes are emailed straight to you.</span></div>
+  </div>
+  <h2 class="pj-sec-h">Questions</h2>
+  <div class="faq">
+    <details><summary>When does my job go live?</summary><p>As soon as your payment goes through. You'll get a confirmation email with a link to manage your posting.</p></details>
+    <details><summary>Who sees my posting?</summary><p>Job seekers searching for clean energy roles on Verde Talent, plus candidates whose role and location match it, in their job-match emails.</p></details>
+    <details><summary>Where do applications go?</summary><p>To the application link you add. If you leave it blank, applicants' resumes are emailed to you.</p></details>
+    <details><summary>Can I take it down early?</summary><p>Yes. Use the link in your confirmation email to remove it at any time.</p></details>
+    <details><summary>How do posting packs work?</summary><p>Packs of 5 or 10 need a free employer account. Each credit is a 30-day posting for any role, and credits stay valid for 12 months.</p></details>
+  </div>
 </div>
 <script>
 const SUPABASE_URL = 'https://iqcyofkosjopxsfdufvy.supabase.co';
@@ -864,5 +960,50 @@ document.getElementById('submitBtn').addEventListener('click', async function(){
   </div><!--/social-->
   <div class="footer-copy">&copy; 2026 Verde Talent &middot; <a href="mailto:contact@verdetalent.com">contact@verdetalent.com</a></div>
 </footer>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function set(id, v) { var e = $(id); if (e) e.textContent = v; }
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+  function featured() { var fc = $('featChk'), fb = $('featBox'); return !!(fc && fc.checked && !fb.hidden && !fc.disabled); }
+  function preview() {
+    if (!$('pvTitle')) return;
+    var co = $('company-name').value.trim(), title = $('job-title').value.trim(), loc = $('job-location').value.trim();
+    set('pvTitle', title || 'Your job title'); $('pvTitle').className = 'pv-title' + (title ? '' : ' pv-empty');
+    set('pvCo', co || 'Your company'); set('pvAv', co ? co.charAt(0).toUpperCase() : '?');
+    var chips = [];
+    if (loc) chips.push(['', loc]);
+    var wp = $('job-workplace').value; if (wp && wp !== 'On-site') chips.push(['', wp]);
+    chips.push(['', $('job-type').value]);
+    if ($('job-sector').value) chips.push(['', $('job-sector').value]);
+    var per = $('salary-period').value, lo = $('salary-min').value, hi = $('salary-max').value;
+    if (per && (lo || hi)) {
+      var f = function (v) { return per === 'year' && v >= 1000 ? '$' + Math.round(v / 1000) + 'k' : money(v); };
+      chips.push(['pay', (lo && hi ? f(lo) + '–' + f(hi) : f(lo || hi)) + (per === 'hour' ? '/hr' : '')]);
+    }
+    if (featured()) chips.push(['feat', '★ Featured']);
+    $('pvChips').innerHTML = chips.map(function (c) { return '<span class="pv-chip ' + c[0] + '">' + esc(c[1]) + '</span>'; }).join('');
+  }
+  function summary() {
+    var on = document.querySelector('.plan-card.on') || {dataset: {}};
+    var credit = on.dataset.credit === '1', feat = featured(), plan, price;
+    if (credit) { plan = 'One posting credit, 30 days'; price = 0; }
+    else if (on.dataset.pack) { plan = on.dataset.pack + '-posting pack'; price = Number(on.dataset.cents) / 100; }
+    else { plan = 'Single posting, 30 days'; price = 100; }
+    set('sumPlan', plan + (feat ? ' + Featured' : ''));
+    set('sumPlanPrice', credit ? 'Credit' : money(price));
+    if ($('sumFeatRow')) $('sumFeatRow').hidden = !feat;
+    set('sumTotal', credit ? '$0' : money(price + (feat ? 300 : 0)));
+  }
+  function refresh() { preview(); summary(); }
+  document.addEventListener('input', refresh);
+  document.addEventListener('change', refresh);
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.plan-card')) setTimeout(refresh, 0); });
+  window.addEventListener('load', function () { refresh(); setTimeout(refresh, 1500); });
+  refresh();
+  
+})();
+</script>
 </body>
 </html>
