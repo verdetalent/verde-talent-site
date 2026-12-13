@@ -450,8 +450,20 @@ const RESUME_SECTION_HEADERS = {
   summary: /^(professional\s+|career\s+|executive\s+|profile\s+)?summary$|^summary\s+of\s+qualifications$|^(qualifications|professional|career|executive)\s+(overview|profile|summary)$|^overview$|^(career\s+)?objective$|^about(\s+me)?$|^(professional\s+)?profile$/i,
   skills: /^(technical\s+|core\s+|key\s+)?skills?(\s*(&|and)\s*\w+)?$|^core\s+competenc(y|ies)$|^areas\s+of\s+expertise$|^technical\s+proficienc(y|ies)$|^tools(\s*(&|and)\s*technologies)?$/i,
   certs: /^(licen[cs]es?\s*(&|and)\s*)?certifications?(\s*(&|and)\s*(licen[cs]es?|training))?$|^licen[cs]es$/i,
-  experience: /^(professional\s+|work\s+)?experience$|^employment(\s+history)?$/i,
+  experience: {
+    // "Experience", "Work History", "Employment", plus any capitalised "<words> Experience" title
+    // ("Office & Administrative Experience", "Work & Research Experience") and the Spanish
+    // "Experiencia Laboral". Volunteer experience is not work history. Before 2026-12-13 only the
+    // first three were known, and resumes titled any other way saved with no jobs at all.
+    test(s) {
+      if (/volunteer/i.test(s)) return false;
+      return /^(professional\s+|work\s+|relevant\s+|career\s+)?experience$|^employment(\s+history)?$|^(work|career|professional|employment)\s+history$|^experiencia(\s+(laboral|profesional))?$/i.test(s)
+        || /^[A-Z][A-Za-z&,\/ -]{1,34}\s(EXPERIENCE|Experience)$/.test(s);
+    },
+  },
   education: /^education(\s+&\s+\w+)?$/i,
+  // Only here so a projects list ends the experience section instead of being read as more jobs.
+  projects: /^((key|relevant|selected|major|notable|academic|engineering|relevant\s+engineering)\s+)?projects?$/i,
 };
 // Designed resume templates often number or bullet their section headers
 // ("01 Profile", "✦ Education") - stripped before matching against
@@ -460,7 +472,9 @@ const RESUME_SECTION_HEADERS = {
 // "Education" are untouched since they have no leading \W/digit run to
 // strip in the first place.
 const SECTION_HEADER_PREFIX_RE = /^[\W\d]+\s*/u;
-const DATE_RANGE_RE = /((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{4}|\d{4})\s*(?:-|–|—|to)\s*((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{4}|\d{4}|present|current)/i;
+// Months in English plus the Spanish ones that differ (ene, abr, ago, dic); dates as "Mar 2021",
+// "03/2021" or "2021". Number dates ("05/2026 - Present") were added 2026-12-13.
+const DATE_RANGE_RE = /((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|ene|abr|ago|dic)[a-z]*\.?\s+\d{4}|\b(?:0?[1-9]|1[0-2])\/\d{4}|\d{4})\s*(?:-|–|—|to)\s*((?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|ene|abr|ago|dic)[a-z]*\.?\s+\d{4}|\b(?:0?[1-9]|1[0-2])\/\d{4}|\d{4}|present|current|actual(?:idad)?)/i;
 
 function findResumeSections(lines) {
   const hits = [];
@@ -473,10 +487,19 @@ function findResumeSections(lines) {
   });
   hits.sort((a, b) => a.start - b.start);
   const sections = {};
+  const ranges = {};
   hits.forEach((hit, i) => {
     const end = i + 1 < hits.length ? hits[i + 1].start : lines.length;
-    sections[hit.type] = lines.slice(hit.start + 1, end);
+    // A second experience heading ("Experience" ... "Additional Experience") adds its jobs to
+    // the first rather than replacing them.
+    const body = lines.slice(hit.start + 1, end);
+    sections[hit.type] = hit.type === 'experience' && sections.experience
+      ? sections.experience.concat(body) : body;
+    (ranges[hit.type] = ranges[hit.type] || []).push([hit.start, end]);
   });
+  // Which lines each section covered, for the no-heading fallback in parseResumeText. Not
+  // enumerable, so code looping over the sections never sees it.
+  Object.defineProperty(sections, 'ranges', { value: ranges, enumerable: false });
   return sections;
 }
 
@@ -547,15 +570,17 @@ function parseEntriesFromLines(lines, kind) {
     const dateMatch = line.match(DATE_RANGE_RE);
     if (!dateMatch) continue;
     const withoutDate = line.replace(DATE_RANGE_RE, '').replace(/[|,–—-]\s*$/, '').trim();
+    // "año 2018-2019." / "From 2019 - 2021" is still just a date line.
+    const ownText = withoutDate.replace(/\b(años?|years?|from|desde|since)\b/gi, '').replace(/[^\p{L}\d]+/gu, ' ').trim();
     // A second date range right under an entry's own title-and-date line is the same job held
     // twice ("VP Sales  2017 - 2019 \n 2014 - 2016 \n Company") - not a new entry.
-    if (withoutDate.length <= 3 && entries.length && spans[spans.length - 1][1] === i - 1
+    if (ownText.length <= 3 && entries.length && spans[spans.length - 1][1] === i - 1
         && DATE_RANGE_RE.test(trimmed[i - 1]) && trimmed[i - 1].replace(DATE_RANGE_RE, '').trim().length > 3) {
       spans[spans.length - 1][1] = i;
       continue;
     }
     let headLine, first = i, last = i;
-    if (withoutDate.length > 3) {
+    if (ownText.length > 3) {
       headLine = withoutDate; // date shared the line with the title/company
     } else {
       // The date can sit on its own line either just above the title/
@@ -638,7 +663,7 @@ function isStateExact(s) {
   return (/^[A-Z]{2}$/.test(t) && US_STATE_ABBRS.has(t)) || !!US_STATES[t.toLowerCase()];
 }
 function isBareDateLine(l) {
-  return DATE_RANGE_RE.test(l) && l.replace(DATE_RANGE_RE, '').replace(/[\s|,–—-]/g, '').length <= 3;
+  return DATE_RANGE_RE.test(l) && l.replace(DATE_RANGE_RE, '').replace(/\b(años?|years?|from|desde|since)\b/gi, '').replace(/[^\p{L}\d]+/gu, '').length <= 3;
 }
 // A short, capitalised, non-sentence line straight under the title: "Monster Worldwide<tab>Chicago, IL".
 function isCompanyLine(l) {
@@ -1074,6 +1099,20 @@ function parseResumeText(text, hints) {
 
   if (sections.experience) {
     parsed.experience = parseEntriesFromLines(sections.experience, 'experience').slice(0, 6);
+  }
+  // No jobs found under a heading - some resumes put them straight after the skills with no
+  // "Experience" title at all. Look for dated entries anywhere outside the education and
+  // certifications sections, keeping only ones whose heading reads like a job.
+  if (!parsed.experience || !parsed.experience.length) {
+    const skip = new Set();
+    for (const type of ['education', 'certs']) {
+      for (const [s, e] of (sections.ranges[type] || [])) for (let k = s; k < e; k++) skip.add(k);
+    }
+    const rest = lines.map((l, k) => (skip.has(k) ? '' : l));
+    const found = parseEntriesFromLines(rest, 'experience')
+      .filter(e => e.title && e.title.length <= 80 && headScore(e.title + ' ' + (e.co || ''), 'experience') > 0
+        && headScore(e.title, 'education') <= 0);
+    if (found.length) parsed.experience = found.slice(0, 6);
   }
 
   if (sections.education) {
