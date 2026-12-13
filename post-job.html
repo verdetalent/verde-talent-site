@@ -208,6 +208,7 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 .emm-fit i{font-style:normal;color:#0B7A55;font-weight:700;margin-left:4px;}
 .emm-pill{display:inline-block;padding:1px 7px;border-radius:999px;background:#22E09A;font-size:9px;font-weight:700;color:#052e1e;}
 .emm-note{font-size:11px;color:var(--t3);margin-top:6px;}
+.pj-proof{grid-template-columns:repeat(4,1fr);}@media(max-width:700px){.pj-proof{grid-template-columns:repeat(2,1fr);}.pj-proof-item:last-child{grid-column:auto;}}
 </style>
 </head>
 <body>
@@ -224,11 +225,13 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
     <div style="height:14px"></div>
     <div class="pj-guar"><i class="ti ti-circle-check"></i><div><b>No Apply clicks in 30 days? Get it extended for free.</b></div></div>
     <div class="pj-proof" aria-label="Verde Talent at a glance">
-      <div class="pj-proof-item"><div class="pj-proof-num" id="postjob-stat-jobs">5,800+</div><div class="pj-proof-label">open clean energy roles</div></div>
-      <div class="pj-proof-item"><div class="pj-proof-num" id="postjob-stat-companies">104</div><div class="pj-proof-label">energy companies</div></div>
+      <!-- Candidate pool stats from profiles + resumes, run 2026-12-13 (percentages only, never counts). Recheck as the pool grows. -->
+      <div class="pj-proof-item"><div class="pj-proof-num">10+ yrs</div><div class="pj-proof-label">average candidate experience</div></div>
+      <div class="pj-proof-item"><div class="pj-proof-num">Over half</div><div class="pj-proof-label">have worked in clean energy</div></div>
+      <div class="pj-proof-item"><div class="pj-proof-num">4 in 10</div><div class="pj-proof-label">have held a manager+ title</div></div>
       <div class="pj-proof-item"><div class="pj-proof-num">Weekly</div><div class="pj-proof-label">job-match emails to matching candidates</div></div>
     </div>
-    <p class="pj-proof-note">Roles on Verde Talent come from clean energy employers such as NextEra Energy, Vestas, First Solar, Sunrun and Bloom Energy.</p>
+    <p class="pj-proof-note">Candidates have worked at <b style="color:var(--t1);font-weight:600">Tesla Energy, National Grid, Duke Energy and Nordex</b>.</p>
   </div>
 
   <div class="note-banner" id="cancelNote" style="display:none;">
