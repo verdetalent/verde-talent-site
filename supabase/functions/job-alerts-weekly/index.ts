@@ -1079,7 +1079,7 @@ function withSidebar(mainHtml: string, news: NewsItem[], intelStat: string | nul
 }
 
 // One job in either digest's list. Paid employer postings link to their own
-// page and carry a small "Promoted" label - they're only in the list because
+// page. They carry no label (Adam, 2026-12-13) - they're only in the list because
 // they matched like any other job, but readers should still be able to tell
 // what's sponsored.
 type Fit = { level: "strong" | "good"; reasons: string[] } | null;
@@ -1097,9 +1097,8 @@ function fitHtml(fit: Fit): string {
 
 function jobRowHtml(job: JobListing, showVisa = false, fit: Fit = null): string {
   const href = job.link || `${SITE_ORIGIN}/jobs/${job.page_slug}.html`;
-  let badge = job.paid
-    ? ` <span style="display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#F0FBF6;border:1px solid #BFEFD9;font-size:10.5px;font-weight:700;color:#0B7A55;vertical-align:2px;">Promoted</span>`
-    : "";
+  // No "Promoted" label (Adam, 2026-12-13): paid postings get in only by matching like any other job.
+  let badge = "";
   if (showVisa && openToSponsorship(job)) {
     const label = job.visa_sponsorship === "offered" || job.visa_sponsorship === "case_by_case"
       ? "Visa sponsorship" : "Sponsors H-1B";

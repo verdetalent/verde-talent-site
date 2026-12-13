@@ -8,7 +8,7 @@
 //     data/jobs_feed.json (the general scraped/aggregated listings
 //     job-alerts-weekly also reads) in one pool, preferring jobs in each
 //     subscriber's own area - paid postings lead only where their location
-//     fits, and are marked "Promoted". Area is typed at signup into an
+//     fits, with no label (dropped 2026-12-13). Area is typed at signup into an
 //     optional "City, State, or ZIP" box and resolved to a state by
 //     subscribe-newsletter, stored on newsletter_subscribers.location.
 //     Same location rule as job-alerts-weekly: US subscribers never get
@@ -602,7 +602,7 @@ function buildEmailHtml(items: FeedItem[], featuredJobs: FeaturedJob[], intelSta
     ${featuredJobs.map((job) => `
       <div style="margin-bottom:12px;">
         <a href="${escapeHtml(job.link)}" style="font-size:12.5px;font-weight:600;color:${INK};text-decoration:none;line-height:1.4;display:block;">${escapeHtml(job.job_title)}</a>
-        <div style="font-size:11.5px;color:${MUTED};margin-top:2px;">${job.paid ? `<span style="font-size:10px;font-weight:700;color:#0B7A55;">Promoted</span> · ` : ""}${escapeHtml(job.company_name)}${job.location ? " · " + escapeHtml(job.location) : ""}</div>
+        <div style="font-size:11.5px;color:${MUTED};margin-top:2px;">${escapeHtml(job.company_name)}${job.location ? " · " + escapeHtml(job.location) : ""}</div>
       </div>`).join("")}
     <a href="${SITE_ORIGIN}/jobs.html" style="font-size:11.5px;color:${GRN};text-decoration:none;font-weight:600;">See all jobs →</a>`;
 
