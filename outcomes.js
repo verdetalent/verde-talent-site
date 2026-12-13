@@ -56,6 +56,12 @@
     ".vto-extra{margin-top:1rem;padding-top:1rem;border-top:0.5px solid var(--bdr,rgba(255,255,255,.08));}" +
     ".vto-extra:empty{display:none;}";
 
+  // Switch-story pages and the example shown in "What did you do before?".
+  var STORY = {
+    military: { prev: "e.g. Navy electrician's mate" },
+    oil_gas: { prev: "e.g. Offshore rig electrician" },
+  };
+
   function injectCss() {
     if (document.getElementById("vto-css")) return;
     var st = document.createElement("style");
@@ -74,6 +80,9 @@
   //   afterDone(report, el)  optional: add more to the final screen (e.g. update current employer)
   //   onClose(report|null)
   //   inline            an element to render into instead of a modal (landing page)
+  //   storyBackground   'military' | 'oil_gas' when it came from "Share your story" on a /switch/
+  //                     page: adds "What did you do before?" and switch-story wording, and the
+  //                     approved story appears on that page.
   function open(opts) {
     injectCss();
     var app = opts.application || null;
@@ -82,7 +91,9 @@
       job_title: app ? app.job_title || "" : "", company: app ? app.company || "" : "",
       quote: "", share_consent: "first_name",
       application_id: app ? app.id : null, asked_from: opts.askedFrom,
+      story_background: STORY[opts.storyBackground] ? opts.storyBackground : null, previous_role: "",
     };
+    var story = STORY[report.story_background] || null;
     if (opts.prefill) {
       if (opts.prefill.job_title) report.job_title = opts.prefill.job_title;
       if (opts.prefill.company) report.company = opts.prefill.company;
@@ -170,8 +181,10 @@
         '<button type="button" class="vto-pill" data-via="no" role="radio">No, somewhere else</button></div>' +
         '<div class="vto-row"><div><label class="vto-l" for="vto-role">Role</label><input type="text" id="vto-role" maxlength="300" autocomplete="off"/></div>' +
         '<div><label class="vto-l" for="vto-co">Company</label><input type="text" id="vto-co" maxlength="200" autocomplete="organization"/></div></div>' +
-        '<label class="vto-l" for="vto-quote">Anything you’d tell someone job hunting in clean energy? (optional)</label>' +
-        '<textarea id="vto-quote" maxlength="600" placeholder="What helped, what surprised you, any advice…"></textarea>' +
+        (story ? '<label class="vto-l" for="vto-prev">What did you do before? (optional)</label>' +
+          '<input type="text" id="vto-prev" maxlength="200" autocomplete="off" placeholder="' + esc(story.prev) + '"/>' : "") +
+        '<label class="vto-l" for="vto-quote">' + (story ? "How did you make the switch? (optional)" : "Anything you’d tell someone job hunting in clean energy? (optional)") + '</label>' +
+        '<textarea id="vto-quote" maxlength="600" placeholder="' + (story ? "What carried over, what you had to add, how long it took…" : "What helped, what surprised you, any advice…") + '"></textarea>' +
         '<div class="vto-q" style="margin-top:.9rem;">Can we share your words?</div>' +
         '<div class="vto-share">' +
         '<label><input type="radio" name="vto-share" value="first_name" checked/><span><b>Yes, with my first name</b> <span style="white-space:nowrap;">(' + esc(example) + ")</span></span></label>" +
@@ -202,6 +215,8 @@
         report.job_title = role.value.trim().slice(0, 300);
         report.company = co.value.trim().slice(0, 200);
         report.quote = box.querySelector("#vto-quote").value.trim().slice(0, 600);
+        var prev = box.querySelector("#vto-prev");
+        report.previous_role = prev ? prev.value.trim().slice(0, 200) : "";
         var pick = box.querySelector('input[name="vto-share"]:checked');
         report.share_consent = pick ? pick.value : "first_name";
         if (await send(this, err)) stepDone();

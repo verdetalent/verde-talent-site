@@ -142,13 +142,15 @@ function renderList(){
     const when = new Date(r.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
     const v = VIA[r.via_verde];
     const job = [r.job_title, r.company].filter(Boolean).map(esc).join(' at ');
+    // From "Share your story" on a /switch/ page: approving shows it on that page (rebuilt nightly).
+    const storyPage = { military: 'Military page', oil_gas: 'Oil & gas page' }[r.story_background];
     const byline = r.share_consent === 'first_name' ? (c.first_name || 'first name') : 'a Verde Talent candidate';
     const status = r.review_status === 'approved' ? '<span class="tag g">Approved</span>' : r.review_status === 'declined' ? '<span class="tag r">Declined</span>' : '<span class="tag">Not reviewed</span>';
     return `<div class="rep">
       <div class="rep-top"><div><span class="rep-who">${esc(name)}</span> <span class="rep-meta">${esc(c.email || '')}</span></div><div class="rep-meta">${when} · ${esc(FROM[r.asked_from] || r.asked_from)}</div></div>
-      <div>${r.found_job ? '<span class="tag g">Found a job</span>' : '<span class="tag">Not yet</span>'}${v ? `<span class="tag ${v[1]}">${v[0]}</span>` : ''}${r.found_job ? `<span class="tag ${r.share_consent === 'none' ? 'r' : ''}">${esc(SHARE[r.share_consent])}</span>` : ''}${r.found_job ? status : ''}</div>
-      ${job ? `<div style="font-size:13px;color:var(--t2);margin-top:8px;">${job}</div>` : ''}
-      ${r.quote ? `<div class="quote">${esc(r.quote)}</div>${r.share_consent !== 'none' ? `<div class="preview">Would appear as: “…” - ${esc(byline)}</div>` : ''}` : ''}
+      <div>${r.found_job ? '<span class="tag g">Found a job</span>' : '<span class="tag">Not yet</span>'}${v ? `<span class="tag ${v[1]}">${v[0]}</span>` : ''}${r.found_job ? `<span class="tag ${r.share_consent === 'none' ? 'r' : ''}">${esc(SHARE[r.share_consent])}</span>` : ''}${r.found_job ? status : ''}${storyPage ? `<span class="tag g">Story for the ${esc(storyPage)}</span>` : ''}</div>
+      ${job ? `<div style="font-size:13px;color:var(--t2);margin-top:8px;">${r.previous_role ? `Before: ${esc(r.previous_role)} &rarr; now ` : ''}${job}</div>` : (r.previous_role ? `<div style="font-size:13px;color:var(--t2);margin-top:8px;">Before: ${esc(r.previous_role)}</div>` : '')}
+      ${r.quote ? `<div class="quote">${esc(r.quote)}</div>${r.share_consent !== 'none' ? `<div class="preview">Would appear${storyPage ? ` on the ${esc(storyPage.toLowerCase())}` : ''} as: “…” - ${esc(storyPage && r.share_consent !== 'first_name' ? 'Shared without a name' : byline)}</div>` : ''}` : ''}
       ${r.found_job ? `<div class="acts">
         <button type="button" class="ok" data-review="approved" data-id="${esc(r.id)}" ${r.review_status === 'approved' ? 'disabled' : ''}>Approve</button>
         <button type="button" class="no" data-review="declined" data-id="${esc(r.id)}" ${r.review_status === 'declined' ? 'disabled' : ''}>Decline</button>

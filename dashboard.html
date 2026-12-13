@@ -970,11 +970,22 @@ async function submitJobReport(report){
     share_consent: report.share_consent || 'first_name',
     asked_from: report.asked_from,
   };
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/candidate_job_reports`, {
+  // From "Share your story" on a /switch/ page (columns added in migration 022).
+  if (report.story_background) {
+    row.story_background = report.story_background;
+    row.previous_role = report.found_job ? (report.previous_role || null) : null;
+  }
+  const post = r => fetch(`${SUPABASE_URL}/rest/v1/candidate_job_reports`, {
     method: 'POST',
     headers: restHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
-    body: JSON.stringify(row),
+    body: JSON.stringify(r),
   });
+  let res = await post(row);
+  // If the story columns aren't there (migration 022 not run yet), still save the answer.
+  if (!res.ok && row.story_background && res.status === 400) {
+    delete row.story_background; delete row.previous_role;
+    res = await post(row);
+  }
   if (!res.ok) {
     const d = await res.json().catch(() => ({}));
     throw new Error(/Too many/.test(d.message || '') ? d.message : 'Something went wrong - please try again.');
@@ -1079,13 +1090,14 @@ async function loadNews(){
     LAST_REPORT_AT = r.length ? r[0].created_at : null;
   } catch (e) { APPLICATIONS = []; }
   renderNews();
-  // Arrived from "Share your story" (/switch/military.html links here with ?story=1): open the
+  // Arrived from "Share your story" (/switch/military.html links here with ?story=military,
+  // /switch/oil-and-gas.html with ?story=oil_gas): open the
   // found-a-job questions straight away, once. Survives the trip through login.html.
   let story = null;
   try { story = sessionStorage.getItem('vt_open_story'); sessionStorage.removeItem('vt_open_story'); } catch (e) {}
   if (story) {
     try { if (typeof gtag === 'function') gtag('event', 'story_form_open', { source: story }); } catch (e) {}
-    openJobReport({ askedFrom: 'dashboard_link', found: true });
+    openJobReport({ askedFrom: 'dashboard_link', found: true, storyBackground: story === 'oil_gas' ? 'oil_gas' : 'military' });
   }
 }
 // --- Applications tab: the candidate's own tracker -----------------------------------------
@@ -2349,7 +2361,7 @@ async function init(){
   SESSION = await getValidSession();
   if(!SESSION){
     document.getElementById('gate').innerHTML = storyFrom
-      ? 'Please <a href="login.html">sign in</a> to share your story. No account? <a href="mailto:adam@verdetalent.com?subject=My%20path%20from%20the%20military%20to%20clean%20energy">Email it to us</a>.'
+      ? 'Please <a href="login.html">sign in</a> to share your story. No account? <a href="mailto:adam@verdetalent.com?subject=' + (storyFrom === 'oil_gas' ? 'My%20path%20from%20oil%20and%20gas%20to%20clean%20energy' : 'My%20path%20from%20the%20military%20to%20clean%20energy') + '">Email it to us</a>.'
       : 'Please <a href="login.html">sign in</a> to view your profile.';
     return;
   }
