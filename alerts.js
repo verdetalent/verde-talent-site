@@ -236,7 +236,7 @@
     scrim.innerHTML =
       '<div class="vta-modal">' +
       '<button type="button" class="vta-x" aria-label="Close">&#10005;</button>' +
-      "<h2>" + title + "</h2><p>" + body + "</p>" + '<div class="vta-freq">One email a week on Mondays, or daily if you prefer. Only new jobs that match you, and no email when there&rsquo;s nothing new. Pause or stop any time.</div>' +
+      "<h2>" + title + "</h2><p>" + body + "</p>" + '<div class="vta-freq">Weekly on Mondays or daily. Only new matches. Pause any time.</div>' +
       (kind === "search" ? '<span class="vta-what">' + esc(what) + "</span>" : "") +
       '<a class="vta-btn" href="/create-profile.html?utm_source=site&utm_medium=alerts&utm_campaign=' + kind + '">Create free profile &rarr;</a>' +
       '<span class="vta-alt">Already have one? <a href="/login.html">Sign in</a>. We\'ll save this when you\'re back.</span>' +
