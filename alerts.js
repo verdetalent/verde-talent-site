@@ -199,7 +199,7 @@
       ".vta-scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px;}",
       ".vta-modal{background:var(--card,#131313);border:0.5px solid var(--bdr2,rgba(255,255,255,.14));border-radius:16px;max-width:420px;width:100%;padding:28px 24px 22px;position:relative;color:var(--t1,#fff);font-family:var(--font-sans,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif);}",
       ".vta-modal h2{font-size:19px;font-weight:600;margin:0 0 8px;line-height:1.3;}",
-      ".vta-modal p{font-size:14px;color:var(--t2,rgba(255,255,255,.6));line-height:1.55;margin:0 0 18px;}",
+      ".vta-freq{font-size:12.5px;color:var(--t3,rgba(255,255,255,.45));line-height:1.5;margin:-8px 0 16px;padding-left:10px;border-left:2px solid rgba(34,224,154,.5);}" + ".vta-modal p{font-size:14px;color:var(--t2,rgba(255,255,255,.6));line-height:1.55;margin:0 0 18px;}",
       ".vta-modal .vta-what{display:block;font-size:13px;color:var(--t1,#fff);background:rgba(34,224,154,.08);border:0.5px solid rgba(34,224,154,.3);border-radius:9px;padding:9px 12px;margin:0 0 18px;}",
       ".vta-btn{display:block;width:100%;text-align:center;background:var(--grn,#22E09A);color:#052e1e;font-weight:600;font-size:14px;border:0;border-radius:10px;padding:12px 16px;text-decoration:none;cursor:pointer;}",
       ".vta-alt{display:block;text-align:center;font-size:13px;color:var(--t2,rgba(255,255,255,.6));margin-top:12px;}",
@@ -230,13 +230,13 @@
     track("alert_signup_prompt", { kind: kind });
     var title = kind === "follow" ? "Follow " + esc(what) : "Get alerts for this search";
     var body = kind === "follow"
-      ? "Create a free profile and we'll email you when " + esc(what) + " posts a new role. Employers can find you too."
+      ? "Create a free profile and we'll add new roles from " + esc(what) + " to your job alert email. Employers can find you too."
       : "Create a free profile and we'll email you new jobs that match this search. Employers can find you too.";
     var scrim = el("div", { class: "vta-scrim", role: "dialog", "aria-modal": "true" });
     scrim.innerHTML =
       '<div class="vta-modal">' +
       '<button type="button" class="vta-x" aria-label="Close">&#10005;</button>' +
-      "<h2>" + title + "</h2><p>" + body + "</p>" +
+      "<h2>" + title + "</h2><p>" + body + "</p>" + '<div class="vta-freq">One email a week on Mondays, or daily if you prefer. Only new jobs that match you, and no email when there&rsquo;s nothing new. Pause or stop any time.</div>' +
       (kind === "search" ? '<span class="vta-what">' + esc(what) + "</span>" : "") +
       '<a class="vta-btn" href="/create-profile.html?utm_source=site&utm_medium=alerts&utm_campaign=' + kind + '">Create free profile &rarr;</a>' +
       '<span class="vta-alt">Already have one? <a href="/login.html">Sign in</a>. We\'ll save this when you\'re back.</span>' +
