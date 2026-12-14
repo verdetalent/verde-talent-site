@@ -221,7 +221,8 @@ ${confirmBlock(confirmUrl)}
 ${button(`${SITE_ORIGIN}/jobs.html`, "Browse open clean energy jobs")}
 <p style="margin:14px 0 14px;">You can sign in any time to update your profile, resume or preferences:
 <a href="${SITE_ORIGIN}/login.html" style="color:#0E9F6E;">verdetalent.com/login</a></p>
-<p style="margin:0;color:${MUTED};">Questions? Just reply to this email - it comes straight to us.</p>`,
+<p style="margin:0 0 14px;color:${MUTED};">Questions? Just reply to this email - it comes straight to us.</p>
+<p style="margin:0;padding-top:14px;border-top:1px solid ${BORDER};"><strong>P.S.</strong> One quick question: was there anything that almost stopped you from signing up? Just hit reply. I read every one.<br/><span style="color:${MUTED};">Adam, Verde Talent</span></p>`,
     "You're receiving this because you created a profile on Verde Talent.",
   );
 }
