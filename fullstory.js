@@ -191,3 +191,58 @@ return g._w[u].apply(this,arguments)}),g("init",{env:{orgId:o,host:e,script:t}})
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();
+
+/* --- 6. Phone top bar fit (added 2026-12-15) ------------------------------
+   Three sizes: 386-480px (most iPhones), 351-385px (360 Androids, 375 iPhones),
+   320-350px (smallest: Post a job moves into the menu). If a phone's own font
+   still runs wide, Post a job moves into the menu there too (html.vtn-tight).
+   Also stops pages sliding sideways, and wraps the Companies search row. */
+(function(){
+  var css=''
+  +'.vtn-post{display:none;}'
+  +'@media (max-width:480px){'
+  +'html,body{overflow-x:clip;}'
+  +'.nav{padding:10px 12px!important;}'
+  +'.logo-img{height:48px!important;}'
+  +'.nav-right{gap:5px!important;margin-left:8px!important;}'
+  +'.nav-right .btn{padding:6px 8px!important;font-size:11px!important;}'
+  +'#signinToggle{padding:6px 8px!important;}'
+  +'#signinToggle .ti{display:none;}'
+  +'.nav-toggle{width:38px!important;height:38px!important;}'
+  +'.nav-right a[href$="saved-jobs.html"]{font-size:0!important;gap:0!important;padding:6px 8px!important;}'
+  +'#savedJobsCount{font-size:11px;margin-left:3px;}'
+  +'.search-bar:has(> .scope-switch):not(:has(> .btn-search)){flex-wrap:wrap;}'
+  +'.search-bar:has(> .scope-switch):not(:has(> .btn-search)) > .sb-field{flex:1 1 100%;}'
+  +'.search-bar:has(> .scope-switch):not(:has(> .btn-search)) > .sb-select{flex:1 1 0;min-width:0;}'
+  +'}'
+  +'@media (max-width:385px){'
+  +'.nav{padding:10px 10px!important;}'
+  +'.logo-img{height:40px!important;}'
+  +'.nav-right{gap:4px!important;}'
+  +'.nav-right .btn,#signinToggle{padding:6px 7px!important;}'
+  +'.nav-toggle{width:34px!important;height:34px!important;}'
+  +'.search-bar:has(> .scope-switch):not(:has(> .btn-search)) > .sb-select{flex:1 1 100%;}'
+  +'}'
+  +'@media (max-width:350px){'
+  +'.nav-right a[href$="post-job.html"]{display:none!important;}'
+  +'.nav-groups.open .vtn-post{display:block;color:var(--amb,#f5b942);font-weight:600;}'
+  +'}'
+  +'@media (max-width:480px){'
+  +'html.vtn-tight .nav-right a[href$="post-job.html"]{display:none!important;}'
+  +'html.vtn-tight .nav-groups.open .vtn-post{display:block;color:var(--amb,#f5b942);font-weight:600;}'
+  +'}';
+  var s=document.createElement('style'); s.id='vt-navfit'; s.textContent=css; (document.head||document.documentElement).appendChild(s);
+  function addPost(){
+    var g=document.querySelector('.nav-group.amb .nav-links'); if(!g||g.querySelector('.vtn-post')) return;
+    var a=document.createElement('a'); a.href='/post-job.html'; a.className='vtn-post'; a.textContent='Post a job'; g.insertBefore(a,g.firstChild);
+  }
+  /* safety net: phones whose built-in font runs wider still fit; Post a job moves into the menu */
+  function fit(){
+    var h=document.documentElement, r=document.querySelector('.nav-right'), l=document.querySelector('.logo'); if(!r||!l) return;
+    h.classList.remove('vtn-tight');
+    if(window.innerWidth>480) return;
+    if(r.getBoundingClientRect().right>h.clientWidth+1 || r.getBoundingClientRect().left<l.getBoundingClientRect().right) h.classList.add('vtn-tight');
+  }
+  function init(){ addPost(); fit(); window.addEventListener('resize',fit); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
