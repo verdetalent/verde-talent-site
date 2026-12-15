@@ -196,6 +196,7 @@ return g._w[u].apply(this,arguments)}),g("init",{env:{orgId:o,host:e,script:t}})
    Three sizes: 386-480px (most iPhones), 351-385px (360 Androids, 375 iPhones),
    320-350px (smallest: Post a job moves into the menu). If a phone's own font
    still runs wide, Post a job moves into the menu there too (html.vtn-tight).
+   On phones Create profile is the green button and Post a job is plain (12-15).
    Also stops pages sliding sideways, and wraps the Companies search row. */
 (function(){
   var css=''
@@ -211,6 +212,8 @@ return g._w[u].apply(this,arguments)}),g("init",{env:{orgId:o,host:e,script:t}})
   +'.nav-toggle{width:38px!important;height:38px!important;}'
   +'.nav-right a[href$="saved-jobs.html"]{font-size:0!important;gap:0!important;padding:6px 8px!important;}'
   +'#savedJobsCount{font-size:11px;margin-left:3px;}'
+  +'.nav-right a[href$="create-profile.html"] .btn{background:var(--grn,#22e09a)!important;color:#052e1e!important;border:1px solid var(--grn,#22e09a)!important;font-weight:500!important;}'
+  +'.nav-right a[href$="post-job.html"] .btn{background:transparent!important;color:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.14)!important;font-weight:400!important;}'
   +'.search-bar:has(> .scope-switch):not(:has(> .btn-search)){flex-wrap:wrap;}'
   +'.search-bar:has(> .scope-switch):not(:has(> .btn-search)) > .sb-field{flex:1 1 100%;}'
   +'.search-bar:has(> .scope-switch):not(:has(> .btn-search)) > .sb-select{flex:1 1 0;min-width:0;}'
