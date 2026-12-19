@@ -78,6 +78,7 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);}
 .sc-closed{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t2);background:rgba(255,255,255,0.06);border:0.5px solid var(--bdr2);border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:2px;}
 .sc-sim{margin-top:10px;padding-top:10px;border-top:0.5px solid var(--bdr);}
 .sc-sim-h{font-size:12px;color:var(--t3);margin-bottom:6px;}
+.sc-sim-g{font-size:12.5px;font-weight:600;color:var(--grn);margin-bottom:4px;}
 .sc-sim a{display:block;font-size:13px;color:var(--grn);text-decoration:none;padding:3px 0;}
 .sc-sim a span{color:var(--t3);}
 .sc-remove{background:none;border:0.5px solid var(--bdr2);color:var(--t3);width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
@@ -290,7 +291,7 @@ async function markClosed(jobs) {
     card.querySelector('.sc-title').insertAdjacentHTML('beforebegin', `<span class="sc-closed">${escapeHtml(window.VTClosed.label(r))}</span>`);
     const sim = (r.similar || []).map(([slug, title, company, loc]) =>
       `<a href="/jobs/${encodeURIComponent(slug)}.html">${escapeHtml(title)} <span>&middot; ${escapeHtml(company)}${loc ? ' &middot; ' + escapeHtml(loc) : ''}</span></a>`).join('');
-    card.querySelector('.sc-saved-at').insertAdjacentHTML('afterend', `<div class="sc-sim"><div class="sc-sim-h">This job is no longer taking applications.${sim ? ' Similar roles that are still open:' : ''}</div>${sim || '<a href="/jobs.html">Browse open jobs &rarr;</a>'}</div>`);
+    card.querySelector('.sc-saved-at').insertAdjacentHTML('afterend', `<div class="sc-sim"><div class="sc-sim-h">This job is no longer taking applications.</div>${sim ? '<div class="sc-sim-g">Similar roles - still open</div>' : ''}${sim || '<a href="/jobs.html">Browse open jobs &rarr;</a>'}</div>`);
     if (!r.date) card.querySelector('.sc-title').removeAttribute('href');
     try { gtag('event', 'saved_job_closed_shown'); } catch (e) {}
   });
