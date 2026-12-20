@@ -750,14 +750,111 @@ const US_STATE_ABBRS = new Set(Object.values(US_STATES));
 // country missing here just means that resume's location is left for the
 // person to type, same as before - it never produces a wrong one.
 const LOC_COUNTRIES = [
-  'United States','USA','United Kingdom','UK','England','Scotland','Wales','Ireland','Canada',
-  'South Africa','Nigeria','Kenya','Ghana','Zimbabwe','Botswana','Namibia','Zambia','Tanzania',
-  'Uganda','Ethiopia','Rwanda','Mozambique','Egypt','Morocco','India','Pakistan','Bangladesh',
-  'Philippines','Singapore','Malaysia','Indonesia','Thailand','Vietnam','Japan','China',
-  'South Korea','Australia','New Zealand','Germany','France','Spain','Italy','Netherlands',
-  'Portugal','Sweden','Norway','Denmark','Poland','Turkey','Israel','Jordan','Saudi Arabia',
-  'United Arab Emirates','UAE','Mexico','Brazil','Chile','Colombia','Argentina','Peru',
+  'Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia',
+  'Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium',
+  'Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria',
+  'Burkina Faso','Burundi','Cambodia','Cameroon','Canada','Cape Verde','Central African Republic','Chad',
+  'Chile','China','Colombia','Comoros','Congo','Democratic Republic of the Congo','Costa Rica',
+  'Ivory Coast','Croatia','Cuba','Cyprus','Czech Republic','Denmark','Djibouti','Dominica',
+  'Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia',
+  'Eswatini','Ethiopia','Fiji','Finland','France','Gabon','Gambia','Germany','Ghana','Greece',
+  'Grenada','Guatemala','Guinea','Guyana','Haiti','Honduras','Hungary','Iceland','India','Indonesia',
+  'Iran','Iraq','Ireland','Israel','Italy','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kosovo',
+  'Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein',
+  'Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Mauritania',
+  'Mauritius','Mexico','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar',
+  'Namibia','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria','North Macedonia',
+  'Norway','Oman','Pakistan','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines',
+  'Poland','Portugal','Qatar','Romania','Russia','Rwanda','Saudi Arabia','Senegal','Serbia',
+  'Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Somalia','South Africa','South Korea',
+  'South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan',
+  'Tajikistan','Tanzania','Thailand','Togo','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan',
+  'Uganda','Ukraine','United Arab Emirates','United Kingdom','United States','Uruguay','Uzbekistan',
+  'Venezuela','Vietnam','Yemen','Zambia','Zimbabwe',
+  'England','Scotland','Wales','Northern Ireland','Puerto Rico','Hong Kong','Macau',
+  // Short forms and local spellings, kept so they also count as "country words" below.
+  'USA','UK','UAE','KSA',
 ];
+// Other ways a country is written -> the name we save. Keys are lower case
+// with dots and accents removed ("U.A.E." -> "uae", "España" -> "espana").
+const LOC_COUNTRY_ALIASES = {
+  'usa': 'United States', 'us': 'United States', 'united states of america': 'United States',
+  'uk': 'United Kingdom', 'great britain': 'United Kingdom', 'britain': 'United Kingdom', 'gb': 'United Kingdom',
+  'uae': 'United Arab Emirates', 'emirates': 'United Arab Emirates',
+  'ksa': 'Saudi Arabia', 'kingdom of saudi arabia': 'Saudi Arabia',
+  'the netherlands': 'Netherlands', 'holland': 'Netherlands', 'nederland': 'Netherlands',
+  'republic of ireland': 'Ireland', 'eire': 'Ireland',
+  'espana': 'Spain', 'deutschland': 'Germany', 'brasil': 'Brazil', 'italia': 'Italy',
+  'turkiye': 'Turkey', "cote d'ivoire": 'Ivory Coast', 'cote divoire': 'Ivory Coast',
+  'drc': 'Democratic Republic of the Congo', 'dr congo': 'Democratic Republic of the Congo',
+  'republic of korea': 'South Korea', 'korea': 'South Korea', 'viet nam': 'Vietnam',
+  'czechia': 'Czech Republic', 'russian federation': 'Russia', 'prc': 'China',
+  'schweiz': 'Switzerland', 'suisse': 'Switzerland', 'osterreich': 'Austria', 'polska': 'Poland',
+  'sverige': 'Sweden', 'norge': 'Norway', 'danmark': 'Denmark', 'belgique': 'Belgium', 'belgie': 'Belgium',
+  'nz': 'New Zealand', 'rsa': 'South Africa', 'trinidad': 'Trinidad and Tobago', 'swaziland': 'Eswatini',
+  'burma': 'Myanmar', 'macedonia': 'North Macedonia', 'cabo verde': 'Cape Verde', 'hong kong sar': 'Hong Kong',
+  'the gambia': 'Gambia', 'the bahamas': 'Bahamas', 'philippine': 'Philippines',
+};
+// Provinces and states outside the US that resumes often write without the
+// country ("Toronto, ON", "Bengaluru, Karnataka 560001"). Only names that
+// can't be mistaken for a US state or another country's region.
+const LOC_REGION_COUNTRY = (() => {
+  const m = {};
+  const add = (country, names) => names.forEach(n => { m[n.toLowerCase()] = country; });
+  add('Canada', ['AB','BC','MB','NB','NL','NS','NU','ON','PE','QC','SK','YT','Alberta','British Columbia',
+    'Manitoba','New Brunswick','Newfoundland and Labrador','Newfoundland','Nova Scotia','Ontario',
+    'Prince Edward Island','Quebec','Saskatchewan','Yukon','Nunavut','Northwest Territories']);
+  add('Australia', ['NSW','VIC','QLD','TAS','ACT','New South Wales','Victoria','Queensland','Tasmania',
+    'Western Australia','South Australia','Northern Territory','Australian Capital Territory']);
+  add('India', ['Andhra Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh',
+    'Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Odisha','Orissa','Rajasthan',
+    'Tamil Nadu','Telangana','Uttar Pradesh','Uttarakhand','West Bengal','NCR','Jammu and Kashmir']);
+  add('Nigeria', ['Lagos','Lagos State','FCT','Abuja','Rivers','Rivers State','Ogun','Oyo','Kano','Kaduna',
+    'Enugu','Anambra','Edo','Akwa Ibom','Imo','Abia','Kwara','Ondo','Osun','Ekiti','Plateau','Bauchi',
+    'Borno','Cross River','Bayelsa']);
+  add('South Africa', ['Gauteng','Western Cape','Eastern Cape','KwaZulu-Natal','KZN','Limpopo','Mpumalanga',
+    'Free State','Northern Cape']);
+  return m;
+})();
+// Big cities that exist in only one country, for a header that names the city
+// alone ("Dubai"). Names shared with a US town or another country (London,
+// Perth, Dublin, Paris, Kingston...) are left out on purpose.
+const LOC_CITY_COUNTRY = (() => {
+  const m = {};
+  const add = (country, names) => names.forEach(n => { m[locKey(n)] = [n, country]; });
+  add('United Arab Emirates', ['Dubai','Abu Dhabi','Sharjah']);
+  add('Qatar', ['Doha']); add('Saudi Arabia', ['Riyadh','Jeddah','Dammam']); add('Oman', ['Muscat']);
+  add('Kuwait', ['Kuwait City']); add('Bahrain', ['Manama']); add('Egypt', ['Cairo']);
+  add('Nigeria', ['Lagos','Abuja','Port Harcourt','Ibadan','Kano']); add('Ghana', ['Accra','Kumasi']);
+  add('Kenya', ['Nairobi','Mombasa']); add('Uganda', ['Kampala']); add('Tanzania', ['Dar es Salaam']);
+  add('Ethiopia', ['Addis Ababa']); add('Rwanda', ['Kigali']); add('Zimbabwe', ['Harare']);
+  add('Zambia', ['Lusaka']); add('Botswana', ['Gaborone']); add('Namibia', ['Windhoek']);
+  add('Mozambique', ['Maputo']); add('Morocco', ['Casablanca','Rabat']); add('Tunisia', ['Tunis']);
+  add('Algeria', ['Algiers']); add('Senegal', ['Dakar']); add('Cameroon', ['Douala','Yaoundé']);
+  add('South Africa', ['Johannesburg','Cape Town','Durban','Pretoria']);
+  add('India', ['Mumbai','New Delhi','Bengaluru','Bangalore','Chennai','Kolkata','Pune','Ahmedabad',
+    'Gurgaon','Gurugram','Noida']);
+  add('Pakistan', ['Karachi','Lahore','Islamabad']); add('Bangladesh', ['Dhaka']); add('Sri Lanka', ['Colombo']);
+  add('Nepal', ['Kathmandu']); add('Philippines', ['Manila','Cebu','Quezon City','Makati']);
+  add('Malaysia', ['Kuala Lumpur']); add('Indonesia', ['Jakarta']); add('Thailand', ['Bangkok']);
+  add('Vietnam', ['Ho Chi Minh City','Hanoi']); add('China', ['Shanghai','Beijing','Shenzhen','Guangzhou']);
+  add('Japan', ['Tokyo','Osaka']); add('South Korea', ['Seoul','Busan']); add('Taiwan', ['Taipei']);
+  add('Australia', ['Brisbane','Adelaide','Canberra']); add('New Zealand', ['Auckland','Christchurch']);
+  add('Canada', ['Toronto','Montreal','Montréal','Calgary','Edmonton','Winnipeg','Mississauga']);
+  add('Mexico', ['Mexico City','Monterrey','Guadalajara']); add('Brazil', ['São Paulo','Rio de Janeiro']);
+  add('Colombia', ['Bogotá','Medellín']); add('Argentina', ['Buenos Aires']);
+  add('Spain', ['Madrid','Barcelona']); add('Portugal', ['Lisbon']); add('Germany', ['Munich','Hamburg','Frankfurt']);
+  add('Netherlands', ['Rotterdam']); add('Denmark', ['Copenhagen']); add('Sweden', ['Stockholm']);
+  add('Norway', ['Oslo']); add('Finland', ['Helsinki']); add('Poland', ['Kraków','Krakow']);
+  add('Switzerland', ['Zurich','Zürich']); add('Turkey', ['Istanbul','Ankara']); add('Ukraine', ['Kyiv','Kiev']);
+  add('Romania', ['Bucharest']); add('Israel', ['Tel Aviv']); add('Jordan', ['Amman']); add('Lebanon', ['Beirut']);
+  add('United Kingdom', ['Edinburgh']);
+  ['Singapore','Hong Kong'].forEach(n => { m[locKey(n)] = [n, null]; });
+  return m;
+})();
+function locKey(text) {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ').trim();
+}
 // Words that look like a capitalized place name but aren't one - what precedes
 // "ST" in "Systems Engineer, MS" or "Master of Science, MS".
 const LOC_NOT_CITY_WORDS = new Set([
@@ -768,8 +865,11 @@ const LOC_NOT_CITY_WORDS = new Set([
   'summary','experience','education','skills','email','phone','address','linkedin','mobile','tel',
   'contact','resume','curriculum','vitae','objective','profile',
   'dr','mr','mrs','ms','miss','prof','professor','sir','mx',
+  // Industry words a headline puts before a separator ("Renewable Energy | Kenya").
+  'energy','renewable','renewables','solar','wind','power','electrical','mechanical','civil','project','projects',
+  'operations','sales','finance','storage','battery','grid','utility','utilities','construction','maintenance',
 ]);
-const LOC_WORD_RE = /^[A-Z][A-Za-z.'’-]*$/;
+const LOC_WORD_RE = /^\p{Lu}[\p{L}.'’-]*$/u;
 
 function resolveUsState(part) {
   const cleaned = part.replace(/\s*\d.*$/, '').trim();
@@ -788,9 +888,25 @@ function resolveUsState(part) {
 }
 
 function resolveCountry(part) {
-  const lower = part.trim().toLowerCase().replace(/\.$/, '');
-  if (!lower) return null;
-  return LOC_COUNTRIES.find(c => c.toLowerCase() === lower) || null;
+  const key = locKey(part);
+  if (!key) return null;
+  if (LOC_COUNTRY_ALIASES[key]) return LOC_COUNTRY_ALIASES[key];
+  const bare = key.replace(/^the /, '');
+  if (LOC_COUNTRY_ALIASES[bare]) return LOC_COUNTRY_ALIASES[bare];
+  const hit = LOC_COUNTRIES.find(c => locKey(c) === bare);
+  return hit ? (LOC_COUNTRY_ALIASES[locKey(hit)] || hit) : null;
+}
+
+// "ON", "Karnataka 560001", "NSW 2000", "Rivers State" -> [region as written, country].
+function resolveRegion(part) {
+  const words = part.replace(/\s*\d.*$/, '').trim().split(/\s+/).filter(Boolean);
+  for (let n = Math.min(4, words.length); n >= 1; n--) {
+    const written = words.slice(0, n).join(' ');
+    if (n === 1 && /^[A-Z]{2,3}$/i.test(written) && written !== written.toUpperCase()) continue;
+    const country = LOC_REGION_COUNTRY[written.toLowerCase()];
+    if (country) return [written, country];
+  }
+  return null;
 }
 
 // City = the run of capitalized words (max 3: "Salt Lake City", "San Luis
@@ -828,6 +944,9 @@ function matchLocationInSegment(segment, usOnly) {
       const country1 = resolveCountry(parts[1].replace(/\s*\d.*$/, ''));
       if (country1) return `${city}, ${parts[0]}, ${country1}`;
     }
+    // "Toronto, ON" / "Bengaluru, Karnataka 560001" / "Ikeja, Lagos State"
+    const region = resolveRegion(parts[0].split('|')[0]);
+    if (region) return `${city}, ${region[0]}, ${region[1]}`;
   }
 
   // No comma at all: "Brooklyn NY 11201" - only accepted with a ZIP, so a
@@ -836,6 +955,21 @@ function matchLocationInSegment(segment, usOnly) {
   if (noComma && US_STATE_ABBRS.has(noComma[2])) {
     const city = cityBeforeComma(noComma[1].trim());
     if (city) return `${city}, ${noComma[2]}`;
+  }
+  if (usOnly) return null;
+  // "Sydney NSW 2000"
+  const au = segment.match(/^((?:\p{Lu}[\p{L}.'’-]*[ \t]+){1,3})(NSW|VIC|QLD|TAS|ACT|WA|SA|NT)[ \t]+\d{4}$/u);
+  if (au) { const city = cityBeforeComma(au[1].trim()); if (city) return `${city}, ${au[2]}, Australia`; }
+  // A known city on its own ("Dubai"), or followed by its country with no comma ("Kampala Uganda").
+  const alone = LOC_CITY_COUNTRY[locKey(segment)];
+  if (alone) return alone[1] ? `${alone[0]}, ${alone[1]}` : alone[0];
+  const words = segment.split(/[ \t]+/);
+  for (let n = 1; n <= 3 && n < words.length; n++) {
+    const country = resolveCountry(words.slice(-n).join(' '));
+    if (!country) continue;
+    const cityPart = words.slice(0, -n).join(' ');
+    const known = LOC_CITY_COUNTRY[locKey(cityPart)];
+    if (known && (!known[1] || known[1] === country)) return `${known[0]}, ${country}`;
   }
   return null;
 }
@@ -850,8 +984,15 @@ const CREDENTIAL_LOOKALIKE_ABBRS = new Set(['MD', 'MA', 'MS', 'PA']);
 
 function findLocationIn(lines, usOnly) {
   for (const line of lines) {
-    for (const segment of line.split(CONTACT_SEPARATOR_RE)) {
-      const hit = matchLocationInSegment(segment.trim(), usOnly);
+    const segments = line.split(CONTACT_SEPARATOR_RE).map(x => x.trim());
+    for (let i = 0; i < segments.length; i++) {
+      // "Lagos - Nigeria" / "Lagos | Nigeria": a city segment followed by a country segment.
+      if (!usOnly && segments[i + 1]) {
+        const country = resolveCountry(segments[i + 1]);
+        const city = country && cityBeforeComma(segments[i]);
+        if (city && city === segments[i] && !resolveCountry(city)) return `${city}, ${country}`;
+      }
+      const hit = matchLocationInSegment(segments[i], usOnly);
       if (hit) return hit;
     }
   }
@@ -905,11 +1046,11 @@ const STREET_ADDRESS_RE = /^\d+[\w\s.#-]*\b(st|street|ave|avenue|rd|road|blvd|bo
 function isLocationOnlyLine(line) {
   const hit = findLocationIn([line], false);
   if (!hit) return false;
-  const hitLower = hit.toLowerCase();
+  const hitLower = locKey(hit);
   const stateWords = new Set(Object.keys(US_STATES).join(' ').split(' '));
-  const countryWords = new Set(LOC_COUNTRIES.join(' ').toLowerCase().split(' '));
-  const leftover = line.replace(/\d{5}(-\d{4})?/g, '').split(/[\s,.]+/).filter(Boolean)
-    .filter(w => { const lw = w.toLowerCase(); return !hitLower.includes(lw) && !stateWords.has(lw) && !countryWords.has(lw); });
+  const countryWords = new Set(LOC_COUNTRIES.concat(Object.keys(LOC_COUNTRY_ALIASES)).map(locKey).join(' ').split(' '));
+  const leftover = line.replace(/\d{4,6}(-\d{4})?/g, '').split(/[\s,.|•·–—-]+/).filter(Boolean)
+    .filter(w => { const lw = locKey(w); return lw && !hitLower.includes(lw) && !stateWords.has(lw) && !countryWords.has(lw); });
   return leftover.length === 0;
 }
 
