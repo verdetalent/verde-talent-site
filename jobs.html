@@ -149,6 +149,7 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 .jc-tag.intl{border-color:rgba(255,181,71,0.35);color:var(--amb);background:rgba(255,181,71,0.08);}
 .jc-tag.remote{border-color:rgba(34,224,154,0.3);color:var(--grn);background:rgba(34,224,154,0.07);}
 .jc-tag.hybrid{border-color:rgba(34,224,154,0.3);color:var(--grn);background:rgba(34,224,154,0.07);}
+.jc-tag.reloc{border-color:rgba(255,181,71,0.35);color:var(--amb,#FFB547);background:rgba(255,181,71,0.08);}
 .jc-tag.visa{border-color:rgba(79,179,255,0.35);color:var(--blu);background:rgba(79,179,255,0.08);}
 .sf-note{font-size:11px;color:var(--t3);line-height:1.45;margin-top:6px;}
 .sf-note a{color:var(--t2);}
@@ -388,6 +389,11 @@ document.addEventListener('click', function(){
       <div class="sf-title">Visa sponsorship <button id="clear-visa-btn">Clear</button></div>
       <div id="visa-checklist"></div>
       <div class="sf-note">From each posting's own wording, plus employers' H-1B approvals on record with USCIS. <a href="/browse/visa-sponsorship-jobs.html">How this works</a></div>
+    </div>
+    <div class="sf-group">
+      <div class="sf-title">Relocation <button id="clear-reloc-btn">Clear</button></div>
+      <div id="reloc-checklist"></div>
+      <div class="sf-note">From each posting's own wording.</div>
     </div>
     <div class="sf-group">
       <div class="sf-title">Seniority level <button id="clear-seniority-btn">Clear</button></div>
@@ -810,6 +816,7 @@ function workplaceVisaTags(job) {
   } else if (job.employer_h1b && job.visa_sponsorship !== "not_offered") {
     tags.push(`<span class="jc-tag visa" title="This employer has had H-1B visa petitions approved by USCIS">Sponsors H-1B</span>`);
   }
+  if (job.reloc) tags.push(`<span class="jc-tag reloc" title="The posting says relocation help is offered">Relocation help</span>`);
   return tags;
 }
 
@@ -820,6 +827,22 @@ const VISA_FILTERS = [
   { key: "open", label: "Open to sponsorship", test: j => j.visa_sponsorship === "offered" || j.visa_sponsorship === "case_by_case" || (!!j.employer_h1b && j.visa_sponsorship !== "not_offered") },
   { key: "hide_no", label: "Hide \"no sponsorship\" jobs", test: j => j.visa_sponsorship !== "not_offered" },
 ];
+// Relocation help: only postings that say they offer it (job.reloc, from taxonomy/perks.py).
+let currentReloc = new Set();
+function buildRelocControls() {
+  const n = ALL_JOBS.filter(j => j.reloc).length;
+  document.getElementById("reloc-checklist").closest(".sf-group").hidden = !n;  // no data yet: no empty filter
+  document.getElementById("reloc-checklist").innerHTML = `
+    <div class="sf-check" data-value="offered" onclick="toggleReloc(this.dataset.value)">
+      <div class="sf-check-left"><input type="checkbox" data-vt-unmask class="fs-unmask" ${currentReloc.has("offered") ? "checked" : ""}/>Relocation help offered</div>
+      <span class="sf-count">${n}</span>
+    </div>`;
+}
+function toggleReloc(value) {
+  if (currentReloc.has(value)) currentReloc.delete(value); else currentReloc.add(value);
+  syncKeywordFilterControls("reloc-checklist", currentReloc);
+  render();
+}
 function matchesVisa(j) {
   return VISA_FILTERS.every(f => !currentVisa.has(f.key) || f.test(j));
 }
@@ -1113,6 +1136,7 @@ function render() {
     if (currentSeniority.size && !currentSeniority.has(j.seniority_level)) return false;
     if (currentWorkStyles.size && !currentWorkStyles.has(j.work_style)) return false;
     if (currentVisa.size && !matchesVisa(j)) return false;
+    if (currentReloc.size && !j.reloc) return false;
     if (currentEmploymentTypes.size && !currentEmploymentTypes.has(j.employment_type)) return false;
     if (query && !(j.job_title || "").toLowerCase().includes(query) && !(j.company || "").toLowerCase().includes(query)) return false;
     if (radiusMiles) {
@@ -1420,6 +1444,7 @@ document.getElementById("clear-salary-btn").addEventListener("click", () => { cu
 document.getElementById("clear-skills-btn").addEventListener("click", () => { currentSkills.clear(); syncSkillControls(); render(); });
 document.getElementById("clear-seniority-btn").addEventListener("click", () => { currentSeniority.clear(); syncKeywordFilterControls("seniority-checklist", currentSeniority); render(); });
 document.getElementById("clear-workstyle-btn").addEventListener("click", () => { currentWorkStyles.clear(); syncKeywordFilterControls("workstyle-checklist", currentWorkStyles); render(); });
+document.getElementById("clear-reloc-btn").addEventListener("click", () => { currentReloc.clear(); syncKeywordFilterControls("reloc-checklist", currentReloc); render(); });
 document.getElementById("clear-visa-btn").addEventListener("click", () => { currentVisa.clear(); syncKeywordFilterControls("visa-checklist", currentVisa); render(); });
 document.getElementById("clear-employmenttype-btn").addEventListener("click", () => { currentEmploymentTypes.clear(); syncKeywordFilterControls("employmenttype-checklist", currentEmploymentTypes); render(); });
 document.getElementById("search-btn").addEventListener("click", render);
@@ -1733,6 +1758,7 @@ function logSearch(source) {
   buildSeniorityControls();
   buildWorkStyleControls();
   buildVisaControls();
+  buildRelocControls();
   buildEmploymentTypeControls();
   buildSkillsControls();
   syncScopeSwitch();
