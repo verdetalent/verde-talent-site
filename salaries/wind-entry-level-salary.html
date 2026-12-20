@@ -164,6 +164,19 @@ border-top:0.5px solid var(--bdr);padding-top:1rem;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.tr-box{background:var(--card);border:0.5px solid rgba(255,181,71,0.4);border-radius:14px;padding:.4rem 1.1rem;margin:1rem 0 1.4rem;}
+.tr-box-h{font-size:14px;font-weight:700;color:var(--t1);padding:.7rem 0 .2rem;}
+a.tr-row{display:flex;align-items:baseline;gap:10px;padding:.7rem 0;border-top:0.5px solid var(--bdr2,rgba(255,255,255,.08));text-decoration:none;}
+.tr-box-h+a.tr-row,.tr-box>a.tr-row:first-child{border-top:0;}
+.tr-row b{color:var(--t1);font-size:14px;font-weight:600;white-space:nowrap;}
+.tr-row span{color:var(--t2);font-size:13px;line-height:1.45;}
+.tr-row i{margin-left:auto;font-style:normal;color:var(--amb,#FFB547);font-weight:600;font-size:13px;white-space:nowrap;}
+a.tr-row:hover i{text-decoration:underline;}
+.tr-note{font-size:12px;color:var(--t3);padding:.5rem 0 .7rem;border-top:0.5px solid var(--bdr2,rgba(255,255,255,.08));}
+.tr-note a{color:var(--t2);}
+a.bar-cert{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor;}
+a.bar-cert:hover{color:var(--amb,#FFB547);}
 </style>
 </head>
 <body>
@@ -211,8 +224,8 @@ border-top:0.5px solid var(--bdr);padding-top:1rem;}
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">&rsaquo;</span><a href="/salaries.html">Salaries</a><span class="sep">&rsaquo;</span><span aria-current="page">Wind Entry-Level</span></nav>
   <h1>Wind Entry-Level Salary</h1>
-  <div class="updated">Updated December 17, 2026</div>
-  <p class="lede">There are 13 open wind entry-level roles on Verde Talent right now, concentrated in Texas, Florida and North Dakota. Pay data for this role is still building - the benchmark fills in as employers advertise salaries.</p>
+  <div class="updated">Updated December 20, 2026</div>
+  <p class="lede">There are 14 open wind entry-level roles on Verde Talent right now, concentrated in Texas, Florida and North Dakota. Pay data for this role is still building - the benchmark fills in as employers advertise salaries.</p>
 <a class="worth" href="/salary-check.html?role=Wind%20Entry-Level"><span class="worth-k">What am I worth?</span><span class="worth-t">Compare your pay with live postings for your role, state and experience.</span><span class="worth-go">Check your pay &rarr;</span></a>
 
   <div class="caveat"><strong>Pay data still building.</strong> Too few employers have advertised pay for this role for a benchmark to be meaningful yet. This page updates daily and the range will appear as postings accumulate.</div>
@@ -220,7 +233,7 @@ border-top:0.5px solid var(--bdr);padding-top:1rem;}
 
   
 
-  
+  <h2>Certifications these employers ask for</h2><p>How often open wind entry-level postings name a certification, and where to get each one.</p><div class="tr-box"><a class="tr-row" href="/professional-development.html#jobsite-safety" data-train="salary" data-cert="osha"><b>OSHA 10 / 30</b><span>named in 14 of 14 open postings &middot; jobsite safety</span><i>Courses &rarr;</i></a><div class="tr-note">Courses from our training partners. <a href="/professional-development.html" data-train="salary_all" data-cert="">All training paths</a></div></div>
 
   
 
@@ -231,7 +244,7 @@ border-top:0.5px solid var(--bdr);padding-top:1rem;}
 
   
 </div>
-<p class="data-updated" style="max-width:1180px;margin:0 auto;padding:0 1.5rem 2rem;font-size:12px;color:var(--t3);">Data updated December 17, 2026</p>
+<p class="data-updated" style="max-width:1180px;margin:0 auto;padding:0 1.5rem 2rem;font-size:12px;color:var(--t3);">Data updated December 20, 2026</p>
 <footer class="site-footer">
   <div class="footer-links">
     <a href="/jobs.html">Jobs</a>
@@ -274,7 +287,11 @@ document.addEventListener('click', function(){
   document.getElementById('signinMenu').classList.remove('open');
 });
 </script>
+<script>
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-train]');
+if(a&&typeof gtag==='function')gtag('event','training_link_click',{placement:a.getAttribute('data-train'),cert:a.getAttribute('data-cert')||''});});
+</script>
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://verdetalent.com/salaries/wind-entry-level-salary.html", "name": "Wind Entry-Level", "dateModified": "2026-12-17", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://verdetalent.com/"}, {"@type": "ListItem", "position": 2, "name": "Salaries", "item": "https://verdetalent.com/salaries.html"}, {"@type": "ListItem", "position": 3, "name": "Wind Entry-Level", "item": "https://verdetalent.com/salaries/wind-entry-level-salary.html"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://verdetalent.com/salaries/wind-entry-level-salary.html", "name": "Wind Entry-Level", "dateModified": "2026-12-20", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://verdetalent.com/"}, {"@type": "ListItem", "position": 2, "name": "Salaries", "item": "https://verdetalent.com/salaries.html"}, {"@type": "ListItem", "position": 3, "name": "Wind Entry-Level", "item": "https://verdetalent.com/salaries/wind-entry-level-salary.html"}]}}</script>
 </body>
 </html>

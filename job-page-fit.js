@@ -82,6 +82,63 @@
     return out;
   }
 
+  // Training links (training_links.py): the strip's certification links and the "Get certified for
+  // this job" card are on every page; for a signed-in candidate whose profile already shows a
+  // certification, its link becomes a check and its course drops out of the card. Returns the
+  // certifications still missing, [{id, label, href}], for the match box.
+  function certLinks() {
+    var links = document.querySelectorAll("a.cert-link[data-cert]");
+    if (!links.length || !window.VTResumeCheck || !window.VTResumeCheck.has) return [];
+    var missing = [];
+    Array.prototype.forEach.call(links, function (a) {
+      var id = a.getAttribute("data-cert");
+      var have = window.VTResumeCheck.has(id);
+      if (have === true) {
+        var sp = document.createElement("span");
+        sp.className = "cert-have";
+        sp.title = "On your profile";
+        sp.textContent = a.textContent;
+        a.parentNode.replaceChild(sp, a);
+        var item = document.querySelector('#trCard a.tr-item[data-cert="' + id + '"]');
+        if (item) item.parentNode.removeChild(item);
+      } else if (have === false) {
+        missing.push({ id: id, label: a.textContent, href: a.getAttribute("href") });
+      }
+    });
+    var card = document.getElementById("trCard");
+    if (!missing.length) {
+      if (card) card.parentNode.removeChild(card);
+      var get = document.querySelector("a.cert-get");
+      if (get) get.parentNode.removeChild(get);
+    } else if (card) {
+      var t = card.querySelector(".rc-t");
+      if (t) t.textContent = "Not on your profile yet: " + andList(missing.map(function (m) { return m.label; })) + ".";
+    }
+    return missing;
+  }
+  function andList(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0]; }
+  // The match box row for those: add them if they have them, or the course.
+  function certGap(missing) {
+    if (!missing.length) return null;
+    var n = missing.length;
+    return { kind: "cert",
+      text: "This posting names " + andList(missing.map(function (m) { return m.label; })) + ". " +
+        (n === 1 ? "It isn’t" : n === 2 ? "Neither is" : "None of them are") + " on your profile yet.",
+      fixes: [{ label: "Have " + (n > 1 ? "them" : "it") + "? Add to your profile", href: "/dashboard.html#profile" }]
+        .concat(missing.map(function (m) { return { label: m.label + " courses", href: m.href, cert: m.id }; })) };
+  }
+  // With the certification row showing, the skills row doesn't repeat the same course links.
+  function withCertGap(gaps, cg) {
+    if (!cg) return gaps;
+    var dup = /^(OSHA 10 \/ 30|NABCEP prep)$/;
+    gaps.forEach(function (g) {
+      if (g.kind === "skills") g.fixes = g.fixes.filter(function (f) { return !dup.test(f.label); });
+    });
+    var i = gaps.findIndex(function (g) { return g.kind === "skills"; });
+    gaps.splice(i < 0 ? gaps.length : i, 0, cg);
+    return gaps;
+  }
+
   // The gaps box under the match strip: each thing that's missing, with what to do about it.
   function gapsHtml(title, rows) {
     if (!rows.length) return "";
@@ -90,7 +147,8 @@
         return '<div class="jp-gap" data-kind="' + esc(g.kind) + '"><span class="jp-gap-dot"></span><div>' + esc(g.text) +
           (g.fixes.length ? '<div class="jp-gap-fixes">' + g.fixes.map(function (f) {
             var train = f.href.indexOf("/professional-development") === 0;
-            return '<a href="' + esc(f.href) + '"' + (train ? ' class="train"' : "") + " data-jp-fix=\"" + esc(g.kind) + "\">" + esc(f.label) + " &rarr;</a>";
+            return '<a href="' + esc(f.href) + '"' + (train ? ' class="train"' : "") + " data-jp-fix=\"" + esc(g.kind) + "\"" +
+              (f.cert ? ' data-train="match_box" data-cert="' + esc(f.cert) + '"' : "") + ">" + esc(f.label) + " &rarr;</a>";
           }).join("") + "</div>" : "") +
           "</div></div>";
       }).join("") + "</div>";
@@ -181,6 +239,7 @@
     }
 
     var profile = await window.VTJobFit.loadProfile();
+    var certMissing = profile ? certLinks() : [];
     if (!profile || !profile.hasRole) return;
     var fit = window.VTJobFit.score(tagsFromAd(job), profile);
     var rc = resumeCheck();
@@ -196,7 +255,7 @@
       .split(/\s+(?:at|in|@)\s+|\s+[-–—|]\s+|,\s*/)[0].replace(/\s+/g, " ").trim() || job.job_title || "";
     var payUrl = "/salary-check.html?role=" + encodeURIComponent(role) + (state ? "&state=" + state : "");
     var payLink = '<a class="jp-pay" href="' + esc(payUrl) + '" data-jp-pay>Typical pay for roles like this' + (state ? " in " + esc(state) : "") + " &rarr;</a>";
-    var gaps = window.VTJobFit.gaps ? adGaps(window.VTJobFit.gaps(tagsFromAd(job), profile)) : [];
+    var gaps = withCertGap(window.VTJobFit.gaps ? adGaps(window.VTJobFit.gaps(tagsFromAd(job), profile)) : [], certGap(certMissing));
     if (!fit) {
       // Not a match: say why, and what would change that - the kind of work first (nothing else
       // matters if the role is different), else the gaps that kept it from a label.

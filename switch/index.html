@@ -175,6 +175,19 @@ border-top:0.5px solid var(--bdr);padding-top:1rem;}
 .footer-social a:hover,.footer-social a:focus-visible{color:var(--grn);}
 .footer-social svg{width:17px;height:17px;display:block;}
 /*/social-css*/
+
+.tr-box{background:var(--card);border:0.5px solid rgba(255,181,71,0.4);border-radius:14px;padding:.4rem 1.1rem;margin:1rem 0 1.4rem;}
+.tr-box-h{font-size:14px;font-weight:700;color:var(--t1);padding:.7rem 0 .2rem;}
+a.tr-row{display:flex;align-items:baseline;gap:10px;padding:.7rem 0;border-top:0.5px solid var(--bdr2,rgba(255,255,255,.08));text-decoration:none;}
+.tr-box-h+a.tr-row,.tr-box>a.tr-row:first-child{border-top:0;}
+.tr-row b{color:var(--t1);font-size:14px;font-weight:600;white-space:nowrap;}
+.tr-row span{color:var(--t2);font-size:13px;line-height:1.45;}
+.tr-row i{margin-left:auto;font-style:normal;color:var(--amb,#FFB547);font-weight:600;font-size:13px;white-space:nowrap;}
+a.tr-row:hover i{text-decoration:underline;}
+.tr-note{font-size:12px;color:var(--t3);padding:.5rem 0 .7rem;border-top:0.5px solid var(--bdr2,rgba(255,255,255,.08));}
+.tr-note a{color:var(--t2);}
+a.bar-cert{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor;}
+a.bar-cert:hover{color:var(--amb,#FFB547);}
 </style>
 <style>
 .hb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1.4rem 0 2rem;}
@@ -241,13 +254,13 @@ border-top:0.5px solid var(--bdr);padding-top:1rem;}
     <a class="hb" href="/switch/oil-and-gas.html">
       <h2>From oil &amp; gas</h2>
       <p>Field, rig, pipeline, refinery and engineering experience carries straight over. See which clean energy jobs fit what you already do, and what they pay.</p>
-      <div class="hb-nums"><span><b>1,378</b> open roles that fit</span><span><b>57</b> employers hiring</span></div>
+      <div class="hb-nums"><span><b>1,383</b> open roles that fit</span><span><b>57</b> employers hiring</span></div>
       <span class="hb-go">See where you fit &rarr;</span>
     </a>
     <a class="hb" href="/switch/military.html">
       <h2>From the military</h2>
       <p>Electricians, mechanics, operators, logistics and leaders. See where your service fits, which employers ask for military experience, and SkillBridge and GI Bill tips.</p>
-      <div class="hb-nums"><span><b>1,180</b> open roles that fit</span><span><b>52</b> employers hiring</span></div>
+      <div class="hb-nums"><span><b>1,185</b> open roles that fit</span><span><b>52</b> employers hiring</span></div>
       <span class="hb-go">See where you fit &rarr;</span>
     </a>
   </div>
@@ -294,6 +307,10 @@ document.getElementById('signinToggle').addEventListener('click', function(e){
 document.addEventListener('click', function(){
   document.getElementById('signinMenu').classList.remove('open');
 });
+</script>
+<script>
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-train]');
+if(a&&typeof gtag==='function')gtag('event','training_link_click',{placement:a.getAttribute('data-train'),cert:a.getAttribute('data-cert')||''});});
 </script>
 </body>
 </html>

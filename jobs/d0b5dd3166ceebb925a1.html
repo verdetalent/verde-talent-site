@@ -199,6 +199,18 @@ footer a{color:var(--t3);text-decoration:none;}
 .job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
 .js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
 .js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.job-strip.pk{display:block;padding:0;border:0;background:none;margin:0 0 2rem;}
+.pk-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin:0 0 10px;}
+.pk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.pk-reloc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,rgba(255,181,71,0.18),rgba(255,181,71,0.04));border:1px solid rgba(255,181,71,0.55);}
+.pk-ic{width:40px;height:40px;border-radius:10px;background:rgba(255,181,71,0.2);display:grid;place-items:center;color:#FFB547;flex:none;}
+.pk-reloc b{display:block;color:#fff;font-size:15px;}.pk-reloc span{font-size:12.5px;color:var(--t2);}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px;}
+.pk-t{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:rgba(34,224,154,0.07);border:0.5px solid rgba(34,224,154,0.35);color:#fff;font-size:13.5px;font-weight:500;line-height:1.3;}
+.pk-t svg{color:var(--grn);}
+.pk-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;color:var(--t2);line-height:1.5;}.pk-more b{color:var(--t1);font-weight:600;}
+.pk-v{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;font-weight:600;color:#fff;background:rgba(79,179,255,0.12);border:0.5px solid rgba(79,179,255,0.5);}
+.pk-v svg{width:15px;height:15px;color:var(--blu,#4FB3FF);}
 .js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
 .rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
 .rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
@@ -223,6 +235,19 @@ footer a{color:var(--t3);text-decoration:none;}
   .rail{margin-top:-12px;}
 }
 @media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
+
+a.cert-link{color:var(--grn);text-decoration:none;border-bottom:1px dotted rgba(34,224,154,.6);}
+a.cert-link:hover{border-bottom-style:solid;}
+.cert-have{color:var(--t1);}.cert-have::after{content:' \2713';color:var(--grn);font-weight:700;}
+a.cert-get{color:var(--amb,#FFB547);font-weight:600;text-decoration:none;margin-left:6px;white-space:nowrap;}
+a.cert-get:hover{text-decoration:underline;}
+.tr-list{display:flex;flex-direction:column;gap:8px;}
+a.tr-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;
+  background:rgba(255,181,71,0.07);border:0.5px solid rgba(255,181,71,0.4);}
+a.tr-item:hover{background:rgba(255,181,71,0.13);}
+.tr-item b{display:block;color:var(--t1);font-size:13.5px;font-weight:600;line-height:1.3;}
+.tr-item span{display:block;color:var(--t2);font-size:12px;line-height:1.35;margin-top:2px;}
+.tr-item .tr-go{margin-left:auto;color:var(--amb,#FFB547);font-weight:700;}
 </style>
 </head>
 <body>
@@ -286,7 +311,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <span><i class='ti ti-stairs'></i>Individual Contributor</span>
     
     <span><i class='ti ti-calendar'></i>Posted Oct 6, 2026</span>
-    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Zanskar&#39;s own careers site on Dec 17." aria-label="Confirmed open Dec 17. We found this posting on Zanskar&#39;s own careers site on Dec 17."><i class="ti ti-circle-check"></i>Confirmed open Dec 17</span><a class="mh-how" href="/our-standards.html#jobs-fresh">How we check jobs</a><!--/vt-history-->
+    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Zanskar&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Zanskar&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><a class="mh-how" href="/our-standards.html#jobs-fresh">How we check jobs</a><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#FF705566;color:#FF7055;background:#FF70551a;">Geothermal</span><span class="tag">Excel</span></div>
   
@@ -305,10 +330,10 @@ footer a{color:var(--t3);text-decoration:none;}
     <div class="apply-note">Applying takes you to Zanskar&#39;s own careers site to complete your application.</div>
   </div>
   <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
-  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Benefits listed</b><span>Health insurance, Paid time off, Retirement plan</span></div></div>
+  <!--vt-strip--><div class="job-strip pk" aria-label="Key facts from this posting"><div class="pk-h">What this job offers</div><div class="pk-grid"><div class="pk-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Health insurance</div><div class="pk-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Paid time off</div><div class="pk-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 16V11M10 16V8M14 16v-6M18 16V5"/></svg>Retirement plan</div></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>O&amp;M Technician</p><p>Role Overview</p><p>Title: O&amp;M Tech</p><p>Hours: Full Time; 12 Hour Shift Work</p><p>Location: Lightning Dock Geothermal</p><p>Pay: $21+ per hour</p><p>BenefitsEligible: Yes</p><p>Manager: O&amp;M Manager/Plant Manager</p><p>Mission – Why we exist and why we need you</p><p>Geothermal energy is the most abundant renewable energy source in the world. There is 2,300 times more energy in geothermal heat in the ground than in oil, gas, coal, and methane combined. However, historically it’s been hard to find and expensive to develop. At Zanskar, we’re using better technology to find and develop new geothermal resources in order to make geothermal a cheap and vital contributor to a carbon-free electrical grid. We are revolutionizing the exploration process, setting new industry standards for discovery rates and finding new prospects at an unprecedented scale.</p><p>The Operations and Maintenance Technician position is responsible for day-to-day operations, repair and maintenance of the plant and wellfield equipment and auxiliaries of the Lightning Dock Facility. The O&amp;M Technician will follow all safety, environmental, compliance and regulatory standards and ensure full plant optimization. To succeed in this role an individual must be able to perform each essential duty satisfactory, accurately and safely. The requirements listed below are representative of the knowledge, skills and/or abilities required.</p><p>Outcomes - Problems you’ll solve</p><p>Follow all plant safety procedures, environmental regulations, and company policies at all times.</p><p>Detect safety, environmental, and operational upsets quickly and take appropriate corrective action to minimize risk.</p><p>Proactively identify, troubleshoot, and resolve plant and wellfield issues in a timely manner, recommending site-specific solutions.</p><p>Complete required safety documentation including pre-job safety briefings, Safe Work Permits, Job Safety Analyses (JSAs), and all site safety permits.</p><p>Monitor daily power plant and geothermal wellfield operations, including startup, balancing, performance evaluation, and daily reporting.</p><p>Operate site mobile equipment (excluding NCCCO-rated cranes) and utilize hand, electric, and pneumatic tools safely and proficiently.</p><p>Perform basic service, predictive, and preventive maintenance on plant and wellfield equipment using CMMS software.</p><p>Operate, maintain, and identify plant systems and components, including valves, rotating equipment, instrumentation, and P&amp;IDs.</p><p>Execute lockout/tagout/tryout procedures and comply with all plant safety, fire protection, life safety, and process safety management systems.</p><p>Follow direction from plant leadership, coordinate contractors as needed, contribute to operational improvements, and remain flexible to meet changing plant needs.</p><p>Other duties as assigned</p><p>Competencies – What we’re looking for</p><p>Demonstrates high integrity, strong work ethic, sound judgment, and effective problem-solving abilities.</p><p>Possesses strong planning and organizational skills, with the ability to prioritize tasks, manage time efficiently, and develop realistic action plans.</p><p>Self-motivated, able to inspire and motivate others, and receptive to constructive feedback.</p><p>Exhibits effective leadership and people management skills.</p><p>Proficient in computer applications (MS Outlook, Excel, Word, and CMMS) with strong writing, grammar, and mathematical skills.</p><p>Start, stop, and operate plant, wellfield, and auxiliary equipment at a basic operational level.</p><p>Operate plant and wellfield systems from both the control room and in the field.</p><p>Identify, respond to, and assist in resolving upset or abnormal operating conditions accurately and efficiently.</p><p>Support optimization efforts to achieve the best operating point and maintain maximum plant output.</p><p>Evaluate equipment performance, troubleshoot issues, and proactively recommend improvements.</p><p>Assist with hourly, daily, and weekly site generation forecasting.</p><p>Demonstrate the ability to work independently in plant and wellfield environments.</p><p>Maintain knowledge of all regulatory compliance requirements and operating limits for plant and wellfield systems.</p><p>Maintain regular attendance and punctuality, and perform other assigned duties as required.</p><p>This job description in no way states or implies that these are the only duties to be performed by the employee occupying this position. Employees may be required to follow other job-related instructions and to perform other job-related duties as requested, subject to all applicable state and federal laws. Certain job functions described herein may be subject to possible modification in accordance with applicable state and federal laws.</p><p>Location and Benefits</p><p>The position is based out of our Lightning Dock power plant located in Animas, NM</p><p>Paid holidays</p><p>18 days PTO + PTO accrual increase based on tenure</p><p>Medical and dental coverage</p><p>401k + Match</p><p>Stock options</p><p>Growth opportunities at a company with a direct impact in displacing carbon</p><p>emissions</p><p>Equal Opportunity Employer</p><p>Zanskar is an equal-opportunity employer and complies with all applicable federal, state, and local fair employment practice laws.</p></div>
-  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Zanskar&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Zanskar hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">A few new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/zanskar.html">All Zanskar jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Zanskar&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Zanskar hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">A few new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/zanskar.html">All Zanskar jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent job data, updated daily.</div></aside></div><!--/vt-grid-->
   <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/80ddaefd2ace5b750512.html"><span class="more-job-t">Robotics Engineer</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a><a class="more-job" href="/jobs/f9b014ba2ea846dd4467.html"><span class="more-job-t">Construction Manager</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a><a class="more-job" href="/jobs/133b86a09dc5e4665b13.html"><span class="more-job-t">High Voltage Engineer</span><span class="more-job-m">Zanskar &middot; Salt Lake City, UT</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/geothermal-salary.html">What geothermal roles pay</a><a class="more-chip" href="/jobs.html?sector=Geothermal&amp;location=New%20Mexico">All geothermal jobs in New Mexico</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
@@ -535,6 +560,10 @@ document.addEventListener('click', function(){
 (function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
 function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
 s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
+</script>
+<script>
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-train]');
+if(a&&typeof gtag==='function')gtag('event','training_link_click',{placement:a.getAttribute('data-train'),cert:a.getAttribute('data-cert')||''});});
 </script>
 </body>
 </html>

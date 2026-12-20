@@ -199,6 +199,18 @@ footer a{color:var(--t3);text-decoration:none;}
 .job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
 .js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
 .js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.job-strip.pk{display:block;padding:0;border:0;background:none;margin:0 0 2rem;}
+.pk-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin:0 0 10px;}
+.pk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.pk-reloc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,rgba(255,181,71,0.18),rgba(255,181,71,0.04));border:1px solid rgba(255,181,71,0.55);}
+.pk-ic{width:40px;height:40px;border-radius:10px;background:rgba(255,181,71,0.2);display:grid;place-items:center;color:#FFB547;flex:none;}
+.pk-reloc b{display:block;color:#fff;font-size:15px;}.pk-reloc span{font-size:12.5px;color:var(--t2);}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px;}
+.pk-t{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:rgba(34,224,154,0.07);border:0.5px solid rgba(34,224,154,0.35);color:#fff;font-size:13.5px;font-weight:500;line-height:1.3;}
+.pk-t svg{color:var(--grn);}
+.pk-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;color:var(--t2);line-height:1.5;}.pk-more b{color:var(--t1);font-weight:600;}
+.pk-v{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;font-weight:600;color:#fff;background:rgba(79,179,255,0.12);border:0.5px solid rgba(79,179,255,0.5);}
+.pk-v svg{width:15px;height:15px;color:var(--blu,#4FB3FF);}
 .js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
 .rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
 .rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
@@ -223,6 +235,19 @@ footer a{color:var(--t3);text-decoration:none;}
   .rail{margin-top:-12px;}
 }
 @media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
+
+a.cert-link{color:var(--grn);text-decoration:none;border-bottom:1px dotted rgba(34,224,154,.6);}
+a.cert-link:hover{border-bottom-style:solid;}
+.cert-have{color:var(--t1);}.cert-have::after{content:' \2713';color:var(--grn);font-weight:700;}
+a.cert-get{color:var(--amb,#FFB547);font-weight:600;text-decoration:none;margin-left:6px;white-space:nowrap;}
+a.cert-get:hover{text-decoration:underline;}
+.tr-list{display:flex;flex-direction:column;gap:8px;}
+a.tr-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;
+  background:rgba(255,181,71,0.07);border:0.5px solid rgba(255,181,71,0.4);}
+a.tr-item:hover{background:rgba(255,181,71,0.13);}
+.tr-item b{display:block;color:var(--t1);font-size:13.5px;font-weight:600;line-height:1.3;}
+.tr-item span{display:block;color:var(--t2);font-size:12px;line-height:1.35;margin-top:2px;}
+.tr-item .tr-go{margin-left:auto;color:var(--amb,#FFB547);font-weight:700;}
 </style>
 </head>
 <body>
@@ -305,7 +330,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <div class="apply-note">Applying takes you to Pattern Energy&#39;s own careers site to complete your application.</div>
   </div>
   <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
-  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Benefits listed</b><span>Health insurance, Paid time off, Retirement plan</span></div><div class="js-item"><b>Visa</b><span>This posting says the role does not offer visa sponsorship</span></div></div>
+  <!--vt-strip--><div class="job-strip pk" aria-label="Key facts from this posting"><div class="pk-h">What this job offers</div><div class="pk-grid"><div class="pk-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Health insurance</div><div class="pk-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Paid time off</div><div class="pk-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 16V11M10 16V8M14 16v-6M18 16V5"/></svg>Retirement plan</div></div><div class="pk-more"><span><b>Visa sponsorship</b> This posting says the role does not offer visa sponsorship</span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>Overview</strong></p><p>Dynamic Energy Solutions is seeking an organized and detail-oriented AP Accountant I to join our Accounting team. This position supports a variety of accounting functions, including accounts payable, cash reconciliations, journal entries, and financial reporting. Working closely with the Accounting Manager and Controller, this role will play an important part in supporting monthly, quarterly, and annual financial close processes while ensuring the accuracy and integrity of financial records.</p><p><strong>Responsibilities</strong></p><p><strong>Key Responsibilities</strong></p><ul><li><strong>Accounts Payable:</strong> Manage the accounts payable inbox, process and accurately code vendor invoices, obtain appropriate approvals, and maintain supporting documentation in Sage. Review vendor statements, research discrepancies, and resolve missing invoices and outstanding balances.</li><li><strong>Cash Reconciliations:</strong> Prepare monthly and quarterly reconciliations for bank accounts and various accounting balances, including accounts payable, unapplied cash, office and vehicle leases, retainage payable, intercompany due to/due from accounts, and corporate credit card activity.</li><li><strong>Journal Entries:</strong> Prepare monthly and quarterly journal entries related to accounts payable, office leases, intercompany transactions, retainage payable, and account reclassifications.</li><li><strong>Expense Report Review:</strong> Review employee expense reports in Concur for accuracy, completeness, and appropriate expense coding. Verify compliance with applicable company benefit limits and resolve discrepancies or questions before processing for payment.</li><li><strong>Annual Reporting and Compliance:</strong> Assist with the preparation, review, and filing of annual 1099-MISC and 1099-NEC forms, including responding to related follow-up requests.</li><li><strong>Additional Accounting Support:</strong> Assist with various accounting projects and analyses, including vendor payment analysis and reconciliation of construction AIA forms.</li></ul><p><strong>Qualifications</strong></p><p><strong>Qualifications &amp; Experience</strong></p><ul><li>Bachelor&#39;s degree in Accounting, Finance, Business Administration, or a related field required.</li><li>0–1 years of relevant professional experience; recent graduates are encouraged to apply.</li><li>Foundational knowledge of accounting principles and financial statement preparation.</li><li>Familiarity with accounts payable, accounts receivable, journal entries, and month-end closing processes.</li><li>Advanced Microsoft Excel skills and proficiency with Microsoft Office applications.</li><li>Experience with accounting software is beneficial; familiarity with Sage and Concur is a plus.</li><li>Strong attention to detail and organizational skills.</li><li>Ability to manage competing priorities, meet deadlines, and maintain accuracy in a deadline-driven environment.</li><li>Strong analytical, problem-solving, and communication skills.</li></ul><p><strong>What Success Looks Like</strong></p><ul><li>Accurate and timely processing of vendor invoices and employee expense reports.</li><li>Effective follow-up and resolution of outstanding invoice approvals and vendor account discrepancies.</li><li>Timely and accurate completion of assigned reconciliations and journal entries.</li><li>Reliable support of monthly, quarterly, and annual financial close deadlines.</li><li>Maintaining organized and accurate financial records and supporting documentation.</li></ul><p><strong>Work Schedule</strong></p><p>This is a full-time position, working 40 hours per week, based in Philadelphia, PA.</p><p>The expected starting pay range for this role is $58,000.00 - $72,000.00 USD. This range is an estimate and base pay may be above or below the ranges based on several factors including but not limited to location, work experience, certifications, and education. In addition to base pay, Pattern’s compensation program includes a bonus structure for full-time employees of all levels. We also provide a comprehensive benefits package which includes medical, dental, vision, short and long-term disability, life insurance, voluntary benefits, family care benefits, employee assistance program, paid time off and bonding leave, paid holidays, 401(k)/RRSP retirement savings plan with employer contribution, and employee referral bonuses.</p><p>Dynamic Energy is an equal opportunity employer.  Dynamic Energy does not discriminate in employment opportunities or practices on the basis of race, color, religion, sex, sexual orientation, gender identity, national origin, age, genetic information, disability, familial status or any other characteristic protected by law.</p><p>Candidates must be legally authorized to work in the country where the position is located. This position is not eligible for employer-sponsored immigration support, and candidates must be able to obtain and maintain the required work authorization without sponsorship from the company.</p><p>#LI-MK1 #LI-Hybrid</p></div>
   </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Pattern Energy&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div></aside></div><!--/vt-grid-->
@@ -535,6 +560,10 @@ document.addEventListener('click', function(){
 (function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
 function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
 s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
+</script>
+<script>
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-train]');
+if(a&&typeof gtag==='function')gtag('event','training_link_click',{placement:a.getAttribute('data-train'),cert:a.getAttribute('data-cert')||''});});
 </script>
 </body>
 </html>

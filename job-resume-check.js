@@ -33,7 +33,7 @@
     { id: "cs", label: "Confined space", v: [/confined[- ]space/], add: "skills" },
     { id: "weld", label: "Welding", v: [/\bweld(ing|er|ers)?\b/], add: "skills" },
     { id: "osha", label: "OSHA training", v: [/\bosha\b/], add: "skills", cert: true, train: ["OSHA 10 / 30", "#jobsite-safety"] },
-    { id: "70e", label: "NFPA 70E", v: [/\bnfpa ?70e\b/, /arc[- ]flash/], add: "skills", cert: true, train: ["NFPA 70E courses", "#jobsite-safety"] },
+    { id: "70e", label: "NFPA 70E", v: [/\bnfpa ?70e\b/, /arc[- ]flash/], add: "skills", cert: true, train: ["NFPA 70E courses", "#sector-storage"] },
     { id: "nec", label: "National Electrical Code (NEC)", v: [/\bnec\b/, /national electrical code/], add: "skills" },
     { id: "nabcep", label: "NABCEP", v: [/\bnabcep\b/], add: "skills", cert: true, train: ["NABCEP prep", "#sector-solar"] },
     { id: "gwo", label: "GWO", v: [/\bgwo\b/, /global wind organi[sz]ation/], add: "skills", cert: true, train: ["GWO courses", "#sector-wind"] },
@@ -349,7 +349,18 @@
     if (a && a.ok) render(document.querySelector(".desc-body"), cachedCandidate(), a);
   }
 
-  window.VTResumeCheck = { analyze: analyze, result: pageResult, TERMS: TERMS };
+  // Whether the signed-in candidate's profile shows a term ("osha", "70e"...): true/false, or null
+  // when there's no profile to check. The job page's training links use it (job-page-fit.js).
+  function has(id) {
+    var c = cachedCandidate();
+    if (!c) return null;
+    var t = TERMS.filter(function (x) { return x.id === id; })[0];
+    if (!t) return null;
+    var me = profileText(c);
+    return t.v.some(function (re) { return re.test(me); });
+  }
+
+  window.VTResumeCheck = { analyze: analyze, result: pageResult, has: has, TERMS: TERMS };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
   else run();
 })();

@@ -199,6 +199,18 @@ footer a{color:var(--t3);text-decoration:none;}
 .job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
 .js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
 .js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.job-strip.pk{display:block;padding:0;border:0;background:none;margin:0 0 2rem;}
+.pk-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin:0 0 10px;}
+.pk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.pk-reloc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,rgba(255,181,71,0.18),rgba(255,181,71,0.04));border:1px solid rgba(255,181,71,0.55);}
+.pk-ic{width:40px;height:40px;border-radius:10px;background:rgba(255,181,71,0.2);display:grid;place-items:center;color:#FFB547;flex:none;}
+.pk-reloc b{display:block;color:#fff;font-size:15px;}.pk-reloc span{font-size:12.5px;color:var(--t2);}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px;}
+.pk-t{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:rgba(34,224,154,0.07);border:0.5px solid rgba(34,224,154,0.35);color:#fff;font-size:13.5px;font-weight:500;line-height:1.3;}
+.pk-t svg{color:var(--grn);}
+.pk-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;color:var(--t2);line-height:1.5;}.pk-more b{color:var(--t1);font-weight:600;}
+.pk-v{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;font-weight:600;color:#fff;background:rgba(79,179,255,0.12);border:0.5px solid rgba(79,179,255,0.5);}
+.pk-v svg{width:15px;height:15px;color:var(--blu,#4FB3FF);}
 .js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
 .rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
 .rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
@@ -223,6 +235,19 @@ footer a{color:var(--t3);text-decoration:none;}
   .rail{margin-top:-12px;}
 }
 @media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
+
+a.cert-link{color:var(--grn);text-decoration:none;border-bottom:1px dotted rgba(34,224,154,.6);}
+a.cert-link:hover{border-bottom-style:solid;}
+.cert-have{color:var(--t1);}.cert-have::after{content:' \2713';color:var(--grn);font-weight:700;}
+a.cert-get{color:var(--amb,#FFB547);font-weight:600;text-decoration:none;margin-left:6px;white-space:nowrap;}
+a.cert-get:hover{text-decoration:underline;}
+.tr-list{display:flex;flex-direction:column;gap:8px;}
+a.tr-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;
+  background:rgba(255,181,71,0.07);border:0.5px solid rgba(255,181,71,0.4);}
+a.tr-item:hover{background:rgba(255,181,71,0.13);}
+.tr-item b{display:block;color:var(--t1);font-size:13.5px;font-weight:600;line-height:1.3;}
+.tr-item span{display:block;color:var(--t2);font-size:12px;line-height:1.35;margin-top:2px;}
+.tr-item .tr-go{margin-left:auto;color:var(--amb,#FFB547);font-weight:700;}
 </style>
 </head>
 <body>
@@ -305,10 +330,10 @@ footer a{color:var(--t3);text-decoration:none;}
     <div class="apply-note">Applying takes you to Invenergy&#39;s own careers site to complete your application.</div>
   </div>
   <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
-  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Benefits listed</b><span>Health insurance, Paid time off, Retirement plan</span></div><div class="js-item"><b>Visa</b><span>This posting says the role does not offer visa sponsorship</span></div></div>
+  <!--vt-strip--><div class="job-strip pk" aria-label="Key facts from this posting"><div class="pk-h">What this job offers</div><div class="pk-grid"><div class="pk-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Health insurance</div><div class="pk-t"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Paid time off</div><div class="pk-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 16V11M10 16V8M14 16v-6M18 16V5"/></svg>Retirement plan</div></div><div class="pk-more"><span><b>Visa sponsorship</b> This posting says the role does not offer visa sponsorship</span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>Invenergy is North America’s largest privately held developer, owner, and operator of power infrastructure. With 25 years of trusted execution, we deliver reliable, affordable energy through a diverse portfolio that includes natural gas, solar, land-based wind, energy storage, transmission, and domestic manufacturing. Headquartered in Chicago, we develop, own, and operate large scale projects that power communities and support the energy future.</p><p>This position will be open for application for at least 3 calendar days from the posting date. This position will remain open for application based on business need, which may be before or after the 3-day posting window.</p><p><strong>Job Description</strong></p><p>Wind Technician</p><p>Gary, South Dakota 57237</p><p>Deuel Harvest Energy Center</p><p><strong>About the Site</strong></p><p>The Deuel County Energy Center is a 301 MW wind power generation facility located in Deuel County, SD utilizing GE 2.8 MW and GE 2.3 MW turbine technology.</p><p><strong>Position Overview</strong></p><p>As a Wind Technician you will be responsible for operating and maintaining the Deuel County Energy Center.</p><p><strong>Responsibilities</strong></p><ul><li>Perform routine mechanical and electrical maintenance on GE wind turbine and associated equipment</li><li>Climb wind turbine towers daily, wearing all required safety equipment, to inspect, maintain, or repair equipment.</li><li>Understand electrical and mechanical functions of all components of a wind turbine generator and associated equipment</li><li>Troubleshoot mechanical and electrical faults; repair and/or replace components</li><li>Maintain company tooling, facilities and equipment and a clean safe work environment</li><li>Work a 40 hour work week and be subject to scheduled and unscheduled overtime. The work schedule will vary during the peak maintenance periods</li></ul><p><strong>Required Skills</strong></p><ul><li>High school diploma or equivalent</li><li>One (1) year technical experience (mechanical, electrical, etc.) and/or technical education.</li><li>Must be able to work outdoors in inclement weather, climb ladders without assistance, and work at heights greater than 80 meters (250 feet).</li><li>Ability to move and manipulate up to 45 kg (100 pounds).</li><li>Weight must not exceed 120 kg (265 lbs.) excluding equipment/gear worn when performing job related tasks.</li><li>Valid driver’s license and acceptable driving record.</li><li>Eligible to work in the United States without the need for employer visa sponsorship now or in the future.</li></ul><p>This is a safety sensitive position. Individuals receiving conditional offers of employment will be subject to drug testing and must receive a negative result to begin working for the company.</p><p><strong>Base Pay</strong></p><p>$29.49 - $49.97 USD Hourly</p><p>Bonus: 0% - 10%</p><p>The base pay range reflects the minimum and maximum target salary for the position. Invenergy considers a number of factors when determining base pay offers such as the scope and responsibilities of the position and the candidate&#39;s experience, education and skills.</p><p>In addition to base pay, the total annual compensation package may also include eligibility to participate in our bonus program(s) which are designed to reward individual and company performance. Your recruiter can share more about bonus eligibility for this position during the hiring process.</p><p>Invenergy offers a variety of other benefits including medical, dental and vision insurance, 401k, profit sharing, paid time off, etc.</p><p>Invenergy LLC is an equal opportunity employer. All qualified applicants will receive consideration for employment without regard to, among other things, race, color, religion, sex, sexual orientation, gender identity, national origin, age, status as a protected veteran, or disability.</p></div>
-  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Invenergy&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Invenergy hiring</div><div class="rc-big rc-mid ">Steady</div><div class="rc-t">54 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/invenergy.html">All Invenergy jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Invenergy&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Invenergy hiring</div><div class="rc-big rc-mid ">Steady</div><div class="rc-t">54 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/invenergy.html">All Invenergy jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent job data, updated daily.</div></aside></div><!--/vt-grid-->
   <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/090cedd53348f9ee6766.html"><span class="more-job-t">Field Service Technician – 100% Travel (Rotational Position 4 weeks traveling, 1 week off)</span><span class="more-job-m">Invenergy &middot; Avon, SD</span></a><a class="more-job" href="/jobs/48017a3740549ad86337.html"><span class="more-job-t">Wind Technician</span><span class="more-job-m">Invenergy &middot; Gary, SD</span></a><a class="more-job" href="/jobs/a5b8a146f3c8eef5ecca.html"><span class="more-job-t">Solar Technician</span><span class="more-job-m">Invenergy &middot; Belle Center, OH</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-technician-salary.html">What wind technician roles pay</a><a class="more-chip" href="/careers/wind-technician.html">What a wind technician does</a><a class="more-chip" href="/jobs.html?sector=Wind&amp;location=South%20Dakota">All wind jobs in South Dakota</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
@@ -535,6 +560,10 @@ document.addEventListener('click', function(){
 (function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
 function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
 s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
+</script>
+<script>
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-train]');
+if(a&&typeof gtag==='function')gtag('event','training_link_click',{placement:a.getAttribute('data-train'),cert:a.getAttribute('data-cert')||''});});
 </script>
 </body>
 </html>

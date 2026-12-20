@@ -198,6 +198,18 @@ footer a{color:var(--t3);text-decoration:none;}
 .job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
 .js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
 .js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.job-strip.pk{display:block;padding:0;border:0;background:none;margin:0 0 2rem;}
+.pk-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin:0 0 10px;}
+.pk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.pk-reloc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,rgba(255,181,71,0.18),rgba(255,181,71,0.04));border:1px solid rgba(255,181,71,0.55);}
+.pk-ic{width:40px;height:40px;border-radius:10px;background:rgba(255,181,71,0.2);display:grid;place-items:center;color:#FFB547;flex:none;}
+.pk-reloc b{display:block;color:#fff;font-size:15px;}.pk-reloc span{font-size:12.5px;color:var(--t2);}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px;}
+.pk-t{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:rgba(34,224,154,0.07);border:0.5px solid rgba(34,224,154,0.35);color:#fff;font-size:13.5px;font-weight:500;line-height:1.3;}
+.pk-t svg{color:var(--grn);}
+.pk-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;color:var(--t2);line-height:1.5;}.pk-more b{color:var(--t1);font-weight:600;}
+.pk-v{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;font-weight:600;color:#fff;background:rgba(79,179,255,0.12);border:0.5px solid rgba(79,179,255,0.5);}
+.pk-v svg{width:15px;height:15px;color:var(--blu,#4FB3FF);}
 .js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
 .rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
 .rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
@@ -222,6 +234,19 @@ footer a{color:var(--t3);text-decoration:none;}
   .rail{margin-top:-12px;}
 }
 @media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
+
+a.cert-link{color:var(--grn);text-decoration:none;border-bottom:1px dotted rgba(34,224,154,.6);}
+a.cert-link:hover{border-bottom-style:solid;}
+.cert-have{color:var(--t1);}.cert-have::after{content:' \2713';color:var(--grn);font-weight:700;}
+a.cert-get{color:var(--amb,#FFB547);font-weight:600;text-decoration:none;margin-left:6px;white-space:nowrap;}
+a.cert-get:hover{text-decoration:underline;}
+.tr-list{display:flex;flex-direction:column;gap:8px;}
+a.tr-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;
+  background:rgba(255,181,71,0.07);border:0.5px solid rgba(255,181,71,0.4);}
+a.tr-item:hover{background:rgba(255,181,71,0.13);}
+.tr-item b{display:block;color:var(--t1);font-size:13.5px;font-weight:600;line-height:1.3;}
+.tr-item span{display:block;color:var(--t2);font-size:12px;line-height:1.35;margin-top:2px;}
+.tr-item .tr-go{margin-left:auto;color:var(--amb,#FFB547);font-weight:700;}
 </style>
 </head>
 <body>
@@ -285,7 +310,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <span><i class='ti ti-stairs'></i>Individual Contributor</span>
     <span class='salary'><i class='ti ti-currency-dollar'></i>$23 to $36</span>
     <span><i class='ti ti-calendar'></i>Posted Dec 2, 2026</span>
-    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Enphase Energy&#39;s own careers site on Dec 17." aria-label="Confirmed open Dec 17. We found this posting on Enphase Energy&#39;s own careers site on Dec 17."><i class="ti ti-circle-check"></i>Confirmed open Dec 17</span><a class="mh-how" href="/our-standards.html#jobs-fresh">How we check jobs</a><!--/vt-history-->
+    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Enphase Energy&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Enphase Energy&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><a class="mh-how" href="/our-standards.html#jobs-fresh">How we check jobs</a><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#22E09A66;color:#22E09A;background:#22E09A1a;">Solar</span><span class="tag sector" style="border-color:#FFB54766;color:#FFB547;background:#FFB5471a;">Storage</span><span class="tag">Excel</span></div>
   
@@ -304,11 +329,11 @@ footer a{color:var(--t3);text-decoration:none;}
     <div class="apply-note">Applying takes you to Enphase Energy&#39;s own careers site to complete your application.</div>
   </div>
   <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
-  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Certifications</b><span>OSHA, NABCEP</span></div></div>
+  <!--vt-strip--><div class="job-strip pk" aria-label="Key facts from this posting"><div class="pk-h">Key facts from this posting</div><div class="pk-more"><span><b>Certifications</b> OSHA, NABCEP</span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p>Enphase Energy is a global energy technology company and a leading provider of solar, battery, and electric vehicle charging products. Founded in 2006, our innovative microinverter technology revolutionized solar power, making it a safer, more reliable, and scalable energy source. Today, the Enphase Energy System enables users to make, use, save, and sell their own power. Enphase is also one of the most successful and innovative clean energy companies in the world, with more than 80 million products shipped across 160 countries.</p><p>Join our dynamic teams designing and developing next-gen energy technologies and help drive a sustainable future!</p><p><strong>About the role</strong></p><p>Enphase Energy is looking for a Field Service Technician for a 6-month temporary assignment to provide on-site support to our Distribution and Installation Partners. This dynamic, fast-paced role requires owning problems through completion to provide best in class customer service at all times.</p><p><strong>What you will do</strong></p><ul><li>This position requires regular travel of up to 50%, depending on the assigned territory. Travel may include out-of-state trips, overnight stays, and extended assignments of up to two consecutive weeks.</li><li>Service Enphase (internal) PV and storage systems within the assigned territory.</li><li>Act as a liaison between the scheduling team and homeowners to coordinate site visits and ensure alignment between Enphase Customer Support and system owners.</li><li>Perform onsite testing and diagnostics to evaluate system performance and identify issues.</li><li>Perform work on rooftops and elevated structures regularly.</li><li>Complete solar maintenance reports and required documentation accurately and in a timely manner.</li><li>Perform microinverter maintenance and update the Enlighten monitoring system to reflect all changes.</li><li>Utilize standard field tools, including drills, levels, squares, tape measures, ladders, and related equipment.</li><li>Install and route conduit, copper piping, and flexible tubing; pull and manage wiring as needed.</li><li>Participate in regular safety training and adhere to all company safety protocols.</li><li>Maintain tool inventory and adhere to tool management standards.</li><li>Respond promptly to customer needs and deliver a high level of customer service.</li><li>Always follow OSHA safety standards, prioritizing safety above all other considerations on job sites.</li><li>Train and mentor team members on proper installation techniques and best practices.</li><li>Demonstrate strong attention to detail, including the ability to review system designs and develop job-specific bills of materials (BOM/BOS).</li><li>Work independently with minimal supervision.</li><li>Drive continuous improvement by identifying opportunities to enhance processes, efficiency, and workmanship standards.</li><li>Perform other duties as assigned.</li><li>Must be able to meet domestic travel requirements, including possessing valid identification acceptable for air travel.</li></ul><p><strong>Who you are and what you bring</strong></p><ul><li>High school diploma or GED.</li><li>2+ years of experience in electrical installation and service.</li><li>Valid state driver’s license with a clean driving record; must be insurable.</li><li>Proficiency with computers and ability to navigate multiple applications; working knowledge of Microsoft Office (Outlook, Word, Excel, PowerPoint).</li><li>Ability to read and interpret plan sets.</li><li>Strong communication and presentation skills.</li><li>Strong time management and organizational skills; ability to manage multiple tasks and priorities effectively.</li><li>Detail-oriented with a focus on accuracy and quality.</li><li>Knowledge of and commitment to safety and security procedures.</li><li>Ability to follow instructions and respond constructively to feedback and direction.</li><li>Demonstrates sound judgment and decision-making skills.</li><li>Flexible and adaptable; able to manage change, delays, and unexpected challenges.</li><li>Willingness to learn and apply a variety of tools and techniques related to home improvement and electrical work.</li><li>Positive team player who contributes to a collaborative work environment.</li><li>Demonstrates integrity, professionalism, and strong work ethic.</li><li>Ability to work outside of regular business hours as needed.</li><li>Commercial or residential electrical license.</li><li>NABCEP (North American Board of Certified Energy Practitioners) certification.</li></ul><p><strong>Physical Requirements</strong></p><p>These physical requirements are necessary to perform the essential functions of this role. Reasonable accommodations may be made to enable individuals with disabilities to perform these essential functions.</p><ul><li>Regularly lift and/or move up to 60 pounds of tools and equipment.</li><li>Frequently use hands to handle, grasp, and reach.</li><li>Operate hand and power tools in a safe and effective manner.</li><li>Frequently stand, walk, climb, balance, and perform movements such as stooping, kneeling, crouching, and crawling.</li><li>Ascend and descend ladders as required.</li><li>Perform work on rooftops and uneven surfaces, including at heights and in confined spaces.</li><li>Work in outdoor environments in various weather conditions and may be exposed to electrical hazards</li></ul><p>Please submit all resumes in English</p><p>The hourly rate range for this position is $23 to $36 and may vary based on experience, skills, and location.</p></div>
   </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Enphase Energy&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div></aside></div><!--/vt-grid-->
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/3074fab833a3123b14d1.html"><span class="more-job-t">Senior Engineer, SIT</span><span class="more-job-m">Enphase Energy &middot; Location not listed</span></a><a class="more-job" href="/jobs/a3408afbbf296b423948.html"><span class="more-job-t">Senior Staff Quality Engineer</span><span class="more-job-m">Enphase Energy &middot; Arlington, TX</span></a><a class="more-job" href="/jobs/dcce1cfd753384d311c8.html"><span class="more-job-t">Senior Compliance Test Engineer</span><span class="more-job-m">Enphase Energy &middot; Location not listed</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/solar-technician-salary.html">What solar technician roles pay</a><a class="more-chip" href="/careers/solar-technician.html">What a solar technician does</a><a class="more-chip" href="/jobs.html?sector=Solar">All solar jobs</a></div></div>
+  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/f02198c5839cdd543ab3.html"><span class="more-job-t">Field Service Technician  - Los Angeles, CA (6 month Temporary Assignment)</span><span class="more-job-m">Enphase Energy &middot; Location not listed</span></a><a class="more-job" href="/jobs/a9e4d995f437fcdfa61d.html"><span class="more-job-t">Field Service Technician  - Ventura, CA (6 month Temporary Assignment)</span><span class="more-job-m">Enphase Energy &middot; Location not listed</span></a><a class="more-job" href="/jobs/3074fab833a3123b14d1.html"><span class="more-job-t">Senior Engineer, SIT</span><span class="more-job-m">Enphase Energy &middot; Location not listed</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/solar-technician-salary.html">What solar technician roles pay</a><a class="more-chip" href="/careers/solar-technician.html">What a solar technician does</a><a class="more-chip" href="/jobs.html?sector=Solar">All solar jobs</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -534,6 +559,10 @@ document.addEventListener('click', function(){
 (function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
 function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
 s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
+</script>
+<script>
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-train]');
+if(a&&typeof gtag==='function')gtag('event','training_link_click',{placement:a.getAttribute('data-train'),cert:a.getAttribute('data-cert')||''});});
 </script>
 </body>
 </html>

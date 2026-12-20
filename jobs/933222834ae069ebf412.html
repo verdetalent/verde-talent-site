@@ -199,6 +199,18 @@ footer a{color:var(--t3);text-decoration:none;}
 .job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
 .js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
 .js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.job-strip.pk{display:block;padding:0;border:0;background:none;margin:0 0 2rem;}
+.pk-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin:0 0 10px;}
+.pk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.pk-reloc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,rgba(255,181,71,0.18),rgba(255,181,71,0.04));border:1px solid rgba(255,181,71,0.55);}
+.pk-ic{width:40px;height:40px;border-radius:10px;background:rgba(255,181,71,0.2);display:grid;place-items:center;color:#FFB547;flex:none;}
+.pk-reloc b{display:block;color:#fff;font-size:15px;}.pk-reloc span{font-size:12.5px;color:var(--t2);}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px;}
+.pk-t{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:rgba(34,224,154,0.07);border:0.5px solid rgba(34,224,154,0.35);color:#fff;font-size:13.5px;font-weight:500;line-height:1.3;}
+.pk-t svg{color:var(--grn);}
+.pk-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;color:var(--t2);line-height:1.5;}.pk-more b{color:var(--t1);font-weight:600;}
+.pk-v{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;font-weight:600;color:#fff;background:rgba(79,179,255,0.12);border:0.5px solid rgba(79,179,255,0.5);}
+.pk-v svg{width:15px;height:15px;color:var(--blu,#4FB3FF);}
 .js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
 .rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
 .rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
@@ -223,6 +235,19 @@ footer a{color:var(--t3);text-decoration:none;}
   .rail{margin-top:-12px;}
 }
 @media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
+
+a.cert-link{color:var(--grn);text-decoration:none;border-bottom:1px dotted rgba(34,224,154,.6);}
+a.cert-link:hover{border-bottom-style:solid;}
+.cert-have{color:var(--t1);}.cert-have::after{content:' \2713';color:var(--grn);font-weight:700;}
+a.cert-get{color:var(--amb,#FFB547);font-weight:600;text-decoration:none;margin-left:6px;white-space:nowrap;}
+a.cert-get:hover{text-decoration:underline;}
+.tr-list{display:flex;flex-direction:column;gap:8px;}
+a.tr-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;
+  background:rgba(255,181,71,0.07);border:0.5px solid rgba(255,181,71,0.4);}
+a.tr-item:hover{background:rgba(255,181,71,0.13);}
+.tr-item b{display:block;color:var(--t1);font-size:13.5px;font-weight:600;line-height:1.3;}
+.tr-item span{display:block;color:var(--t2);font-size:12px;line-height:1.35;margin-top:2px;}
+.tr-item .tr-go{margin-left:auto;color:var(--amb,#FFB547);font-weight:700;}
 </style>
 </head>
 <body>
@@ -286,7 +311,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <span><i class='ti ti-stairs'></i>Individual Contributor</span>
     
     <span><i class='ti ti-calendar'></i>Posted Nov 18, 2026</span>
-    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Arcadia&#39;s own careers site on Dec 17." aria-label="Confirmed open Dec 17. We found this posting on Arcadia&#39;s own careers site on Dec 17."><i class="ti ti-circle-check"></i>Confirmed open Dec 17</span><a class="mh-how" href="/our-standards.html#jobs-fresh">How we check jobs</a><!--/vt-history-->
+    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Arcadia&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Arcadia&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><a class="mh-how" href="/our-standards.html#jobs-fresh">How we check jobs</a><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#B588FF66;color:#B588FF;background:#B588FF1a;">Grid</span><span class="tag">Excel</span><span class="tag">SQL</span></div>
   
@@ -307,7 +332,7 @@ footer a{color:var(--t3);text-decoration:none;}
   <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>**Who We Are</strong>**</p><p>Arcadia is the AI-powered energy intelligence platform for businesses. We replace fragmented tools and manual workflows with one platform to pay utility bills, buy energy, and advance sustainability — across every location, at enterprise scale.</p><p>Trusted by Fortune 2000 companies, Arcadia combines unified data, AI-powered analytics, and expert advisory to help enterprise teams save money, mitigate risk, and <strong>**cut carbon</strong>**.</p><p>We deliver this through three comprehensive solutions:</p><ul><li><strong>**Utility Bill Management:</strong>** Automating the entire utility bill lifecycle — from data capture and validation to payment processing and auditing.</li><li><strong>**Energy Procurement Advisory</strong>**: Bringing together comprehensive data, AI-powered analytics, market expertise, and a strong partner network to make sophisticated procurement options accessible to all. .</li><li><strong>**Sustainability Reporting</strong>** — Verified emissions data with seamless integration into leading sustainability platforms.</li></ul><p>Tackling the world&#39;s most complex energy challenges requires diverse thinking. We&#39;re building teams of people from different backgrounds, industries, and disciplines — united by a belief that energy management should be simple, intelligent, and a genuine driver of business value.</p><p><strong>**Position Summary:</strong>**</p><p>The Team Lead owns day-to-day support operations for their shift and team, making sure SLA/TAT targets are met and tickets are resolved accurately. The Team Lead stays close to the team on the floor, coaching in real time and guiding escalations. The role requires flexibility to work in rotating shifts, including night shifts, to support global customers across time zones.</p><p><strong>**Roles &amp; Responsibilities:</strong>**</p><p>Operational Ownership</p><ul><li>Owns the shift queue from the time a ticket lands through triage, assignment and resolution oversight</li><li>Monitors queue health through the shift and rebalances workload when volume spikes or an unexpected issue comes up</li><li>Makes sure tickets are assigned to the right people based on skill and workload</li><li>Keeps a clear handover record so the next shift has full context on anything still open</li></ul><p>SLA, TAT &amp; Quality</p><ul><li>Drives SLA and TAT adherence for the team and flags risks before they turn into breaches</li><li>Tracks ticket trends and classification patterns, and shares them with the Manager</li><li>Does root-cause analysis on escalated tickets and flags recurring issues that need a bigger fix</li><li>Reviews ticket quality and accuracy, and gives feedback to the team</li></ul><p>Escalation Handling</p><ul><li>First point of contact for the team on escalations, technical issues and customer-sensitive cases</li><li>Guides the team through complex cases and decides what can be resolved at the team level and what needs to go to the Manager or other teams</li><li>Coordinates with Product, Data Operations and other teams to close dependencies</li></ul><p>Team Support &amp; Coaching</p><ul><li>Coaches team members in real time during live ticket handling and builds their independent judgment</li><li>Supports onboarding and training for new joiners</li><li>Keeps the team motivated and builds ownership around SLA/TAT</li><li>Gives input on performance and development to the Manager</li></ul><p>Knowledge Management</p><ul><li>Maintains and contributes to the knowledge base (KEDB/FAQs) so issues get resolved faster</li><li>Identifies gaps in documentation/SOP and works with the team to fill them</li></ul><p><strong>**Knowledge/Skills Required:</strong>**</p><ul><li>Strong written and verbal communication skills</li><li>Good working knowledge of Zendesk (ticket classification, triage, resolution workflows) and JIRA or similar tools</li><li>Good analytical and troubleshooting ability, with strong attention to detail</li><li>Proficiency in MS Excel (pivots, formulae); SQL-based reporting is an added advantage</li><li>Prior experience in support within the finance/billing/payments/energy domain preferred</li><li>Prior experience leading or mentoring a small team</li><li>Ability to work in rotating shifts, including night shifts, to support global coverage</li></ul></div>
-  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Arcadia&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Arcadia hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">7 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/arcadia.html">All Arcadia jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Arcadia&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Arcadia hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">7 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/arcadia.html">All Arcadia jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent job data, updated daily.</div></aside></div><!--/vt-grid-->
   <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/14b6743d9d72055a676b.html"><span class="more-job-t">Senior Data Analyst - Tariff Ops</span><span class="more-job-m">Arcadia &middot; Chennai, India</span></a><a class="more-job" href="/jobs/965e2ee402dc9147ca27.html"><span class="more-job-t">Fed Ramp Program Manager</span><span class="more-job-m">Arcadia &middot; Remote</span></a><a class="more-job" href="/jobs/c64ff0e818b34cf635d8.html"><span class="more-job-t">Enterprise Account Manager</span><span class="more-job-m">Arcadia &middot; Remote</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/grid-salary.html">What grid roles pay</a><a class="more-chip" href="/jobs.html?sector=Grid">All grid jobs</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
@@ -534,6 +559,10 @@ document.addEventListener('click', function(){
 (function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
 function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
 s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
+</script>
+<script>
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-train]');
+if(a&&typeof gtag==='function')gtag('event','training_link_click',{placement:a.getAttribute('data-train'),cert:a.getAttribute('data-cert')||''});});
 </script>
 </body>
 </html>

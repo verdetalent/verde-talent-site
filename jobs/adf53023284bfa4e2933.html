@@ -199,6 +199,18 @@ footer a{color:var(--t3);text-decoration:none;}
 .job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
 .js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
 .js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.job-strip.pk{display:block;padding:0;border:0;background:none;margin:0 0 2rem;}
+.pk-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin:0 0 10px;}
+.pk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.pk-reloc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,rgba(255,181,71,0.18),rgba(255,181,71,0.04));border:1px solid rgba(255,181,71,0.55);}
+.pk-ic{width:40px;height:40px;border-radius:10px;background:rgba(255,181,71,0.2);display:grid;place-items:center;color:#FFB547;flex:none;}
+.pk-reloc b{display:block;color:#fff;font-size:15px;}.pk-reloc span{font-size:12.5px;color:var(--t2);}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px;}
+.pk-t{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:rgba(34,224,154,0.07);border:0.5px solid rgba(34,224,154,0.35);color:#fff;font-size:13.5px;font-weight:500;line-height:1.3;}
+.pk-t svg{color:var(--grn);}
+.pk-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;color:var(--t2);line-height:1.5;}.pk-more b{color:var(--t1);font-weight:600;}
+.pk-v{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;font-weight:600;color:#fff;background:rgba(79,179,255,0.12);border:0.5px solid rgba(79,179,255,0.5);}
+.pk-v svg{width:15px;height:15px;color:var(--blu,#4FB3FF);}
 .js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
 .rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
 .rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
@@ -223,6 +235,19 @@ footer a{color:var(--t3);text-decoration:none;}
   .rail{margin-top:-12px;}
 }
 @media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
+
+a.cert-link{color:var(--grn);text-decoration:none;border-bottom:1px dotted rgba(34,224,154,.6);}
+a.cert-link:hover{border-bottom-style:solid;}
+.cert-have{color:var(--t1);}.cert-have::after{content:' \2713';color:var(--grn);font-weight:700;}
+a.cert-get{color:var(--amb,#FFB547);font-weight:600;text-decoration:none;margin-left:6px;white-space:nowrap;}
+a.cert-get:hover{text-decoration:underline;}
+.tr-list{display:flex;flex-direction:column;gap:8px;}
+a.tr-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;
+  background:rgba(255,181,71,0.07);border:0.5px solid rgba(255,181,71,0.4);}
+a.tr-item:hover{background:rgba(255,181,71,0.13);}
+.tr-item b{display:block;color:var(--t1);font-size:13.5px;font-weight:600;line-height:1.3;}
+.tr-item span{display:block;color:var(--t2);font-size:12px;line-height:1.35;margin-top:2px;}
+.tr-item .tr-go{margin-left:auto;color:var(--amb,#FFB547);font-weight:700;}
 </style>
 </head>
 <body>
@@ -292,7 +317,7 @@ footer a{color:var(--t3);text-decoration:none;}
   
   
   <div class="jp-fit" id="jpFit" hidden></div>
-  <script type="application/json" id="vt-job">{"job_title": "Lead Field Service Engineer - Datacenter BESS", "company": "GE Vernova", "location": "Remote", "region": "US", "sector_buckets": ["Storage"], "job_category": "Engineering", "seniority_level": "Individual Contributor", "work_style": "Remote", "is_remote": true, "skills": ["BMS", "PLC", "energy storage systems"]}</script>
+  <script type="application/json" id="vt-job">{"job_title": "Lead Field Service Engineer - Datacenter BESS", "company": "GE Vernova", "location": "Remote", "region": "US", "sector_buckets": ["Storage"], "job_category": "Engineering", "seniority_level": "Individual Contributor", "work_style": "Remote", "is_remote": true, "skills": ["BMS", "PLC", "energy storage systems"], "reloc": 1}</script>
   <div class="apply-row">
     <button type="button" class="btn-apply" id="applyBtn" data-url="https://gevernova.wd5.myworkdayjobs.com/Vernova_ExternalSite/job/Remote/Lead-Field-Service-Engineer---Datacenter-BESS_R5061698-1">Apply on GE Vernova&#39;s site &rarr;</button>
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
@@ -305,10 +330,10 @@ footer a{color:var(--t3);text-decoration:none;}
     <div class="apply-note">Applying takes you to GE Vernova&#39;s own careers site to complete your application.</div>
   </div>
   <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
-  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Benefits listed</b><span>Relocation help</span></div><div class="js-item"><b>Visa history</b><span>GE Vernova: 92 H-1B approvals in FY2026 <span class="js-co" title="U.S. government (USCIS) data on the company. This posting doesn&#39;t say whether this role sponsors.">company-wide, not this posting</span></span></div></div>
+  <!--vt-strip--><div class="job-strip pk" aria-label="Key facts from this posting"><div class="pk-h">What this job offers</div><div class="pk-reloc"><div class="pk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg></div><div><b>Relocation help offered</b><span>GE Vernova says this role comes with help moving here</span></div></div><div class="pk-more"><span><b>Visa sponsorship</b> GE Vernova: 92 H-1B approvals in FY2026 <span class="js-co" title="U.S. government (USCIS) data on the company. This posting doesn&#39;t say whether this role sponsors.">company-wide, not this posting</span></span></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>*</strong><strong>*Job Description Summary</strong><strong>*</strong>*</p><p>Are you ready to be at the forefront of the energy transition? We are looking for high-energy Field Service Engineers to join our Power Conversion and Storage team for a mission-critical initiative that is reshaping the future of the digital world. In this role, you won’t just be witnessing the next generation of power technology—you’ll be the one deploying it. You’ll be on the ground in high-stakes datacenter environments, leading the installation and commissioning of our latest, cutting-edge systems. If you thrive on fast-paced challenges, enjoy hands-on problem-solving, and want to leave your mark on world-class projects, we want you on our team to help power the infrastructure of tomorrow.</p><p>Our Lead Field Service Engineers will perform field Installation &amp; Commissioning, functional testing, and startup support for large scale datacenter projects. Bringing to market our new MV UPS (Medium Voltage Un-interruptible Power Supply) technology, the first project will be for the Meta Canada Site in Alberta (Edmonton Sturgeon County). Subsequent projects are scheduled in the United States.</p><p><strong>**Job Description</strong>**</p><p><strong>Responsibilities</strong></p><ul><li><strong>System Leadership &amp; Integration</strong>: Lead the end-to-end installation, commissioning, and optimization of BESS (Battery Energy Storage System) and complex power electronics integration (such as battery management systems (BMS), Power Conversion Systems (PCS), and plant-level energy management controllers (EMS)). Work independently or manage small teams to ensure technical integrity and adherence to project schedules.</li><li>undefined</li><li><strong>Advanced Troubleshooting &amp; Resolution</strong>: Provide expert-level diagnostics and rapid corrective actions for energy storage assets, including emergency on-call support and complex, high-pressure site problem-solving.</li><li>undefined</li><li><strong>Technical Authority &amp; Training</strong>: Serve as the primary technical interface for customers, developing and delivering training and instructional materials regarding system operations, safety, and maintenance.</li><li>undefined</li><li><strong>Process &amp; Documentation Management</strong>: Author technical reports, develop commissioning and maintenance procedures, and manage administrative requirements (spare parts, time/expense reporting, handover documentation) with high attention to detail.</li></ul><p><strong>Strategic Collaboration: Partner with engineering and project management to analyze performance data, drive system reliability, and meet all contractual obligations.</strong></p><p><strong>Qualifications</strong></p><ul><li><strong>Education/Experience:</strong> Bachelor’s in Electrical Engineering (Power Electronics/Energy Systems preferred) with 5+ years of field experience in high-voltage power systems or energy storage.</li><li><strong>Technical Expertise:</strong> Deep knowledge of grid-tied Battery Energy Storage Systems, Battery DC Blocks, energy storage architectures, communication protocols (Modbus, DNP3, IEC 61850), and PLC/control system software.</li><li><strong>Leadership &amp; Autonomy:</strong> Proven ability to work unsupervised in high-pressure environments, manage site-level activities, and effectively mentor or lead small project teams.</li><li><strong>Customer &amp; Project Focus:</strong> Strong project management skills combined with a customer-first mindset to resolve complex technical issues on-site.</li><li><strong>Operational Requirements:</strong> Ability and willingness to travel (~80%), work remotely, and maintain a valid driver’s license.</li></ul><p>Total Base Pay Range - 91,400.00 - 121,800.00 - 152,200.00 USD Annual</p><p>GE Vernova offers a great work environment, professional development, challenging careers, and competitive compensation. GE Vernova is an Equal Opportunity Employer. Employment decisions are made without regard to race, color, religion, national or ethnic origin, sex, sexual orientation, gender identity or expression, age, disability, protected veteran status or other characteristics protected by law.</p><p>GE Vernova will only employ those who are legally authorized to work in the United States for this opening. Any offer of employment is conditioned upon the successful completion of a drug screen (as applicable).</p><p><strong>Relocation Assistance Provided:</strong>Yes</p><p>#LI-Remote - This is a remote positionApplication Deadline: January 31, 2027</p></div>
-  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on GE Vernova&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">GE Vernova hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">138 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/ge-vernova.html">All GE Vernova jobs &rarr;</a></div><div class="rc-src">Visa history: USCIS H-1B Employer Data Hub. Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on GE Vernova&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">GE Vernova hiring</div><div class="rc-big rc-mid down">Hiring less</div><div class="rc-t">138 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/ge-vernova.html">All GE Vernova jobs &rarr;</a></div><div class="rc-src">Visa history: USCIS H-1B Employer Data Hub. Everything else: Verde Talent job data, updated daily.</div></aside></div><!--/vt-grid-->
   <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/05097471decef7fe7de1.html"><span class="more-job-t">Wind Hub Manager - Cedar Creek &amp; Mountain Breeze (Grover, CO)</span><span class="more-job-m">GE Vernova &middot; Remote</span></a><a class="more-job" href="/jobs/075434972ff52f1c7282.html"><span class="more-job-t">Wind Hub Manager TX10 (Lubbock, TX)</span><span class="more-job-m">GE Vernova &middot; Remote</span></a><a class="more-job" href="/jobs/fbb76cd972a1a6b6900e.html"><span class="more-job-t">Wind Hub Manager- MDC-  ( Great Falls, MT)</span><span class="more-job-m">GE Vernova &middot; Remote</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/battery-storage-engineering-salary.html">What battery storage engineering roles pay</a><a class="more-chip" href="/careers/battery-storage-engineering.html">What battery storage engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Storage">All battery storage jobs</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
@@ -535,6 +560,10 @@ document.addEventListener('click', function(){
 (function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
 function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
 s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
+</script>
+<script>
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-train]');
+if(a&&typeof gtag==='function')gtag('event','training_link_click',{placement:a.getAttribute('data-train'),cert:a.getAttribute('data-cert')||''});});
 </script>
 </body>
 </html>

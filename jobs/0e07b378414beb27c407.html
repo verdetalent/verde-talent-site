@@ -199,6 +199,18 @@ footer a{color:var(--t3);text-decoration:none;}
 .job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
 .js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
 .js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.job-strip.pk{display:block;padding:0;border:0;background:none;margin:0 0 2rem;}
+.pk-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin:0 0 10px;}
+.pk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.pk-reloc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,rgba(255,181,71,0.18),rgba(255,181,71,0.04));border:1px solid rgba(255,181,71,0.55);}
+.pk-ic{width:40px;height:40px;border-radius:10px;background:rgba(255,181,71,0.2);display:grid;place-items:center;color:#FFB547;flex:none;}
+.pk-reloc b{display:block;color:#fff;font-size:15px;}.pk-reloc span{font-size:12.5px;color:var(--t2);}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px;}
+.pk-t{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:rgba(34,224,154,0.07);border:0.5px solid rgba(34,224,154,0.35);color:#fff;font-size:13.5px;font-weight:500;line-height:1.3;}
+.pk-t svg{color:var(--grn);}
+.pk-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;color:var(--t2);line-height:1.5;}.pk-more b{color:var(--t1);font-weight:600;}
+.pk-v{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;font-weight:600;color:#fff;background:rgba(79,179,255,0.12);border:0.5px solid rgba(79,179,255,0.5);}
+.pk-v svg{width:15px;height:15px;color:var(--blu,#4FB3FF);}
 .js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
 .rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
 .rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
@@ -223,6 +235,19 @@ footer a{color:var(--t3);text-decoration:none;}
   .rail{margin-top:-12px;}
 }
 @media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
+
+a.cert-link{color:var(--grn);text-decoration:none;border-bottom:1px dotted rgba(34,224,154,.6);}
+a.cert-link:hover{border-bottom-style:solid;}
+.cert-have{color:var(--t1);}.cert-have::after{content:' \2713';color:var(--grn);font-weight:700;}
+a.cert-get{color:var(--amb,#FFB547);font-weight:600;text-decoration:none;margin-left:6px;white-space:nowrap;}
+a.cert-get:hover{text-decoration:underline;}
+.tr-list{display:flex;flex-direction:column;gap:8px;}
+a.tr-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;
+  background:rgba(255,181,71,0.07);border:0.5px solid rgba(255,181,71,0.4);}
+a.tr-item:hover{background:rgba(255,181,71,0.13);}
+.tr-item b{display:block;color:var(--t1);font-size:13.5px;font-weight:600;line-height:1.3;}
+.tr-item span{display:block;color:var(--t2);font-size:12px;line-height:1.35;margin-top:2px;}
+.tr-item .tr-go{margin-left:auto;color:var(--amb,#FFB547);font-weight:700;}
 </style>
 </head>
 <body>
@@ -308,7 +333,7 @@ footer a{color:var(--t3);text-decoration:none;}
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>Overview</strong></p><p><strong>Quality Engineer</strong></p><p><strong>Overview</strong></p><p><strong>Job Summary</strong></p><p>Manage quality system for manufacturing facility. This role builds the foundational processes, documentation, audit cadence, and performance metrics required for certification and sustained compliance. Partners with operations and engineering teams to ensure products and purchased components meet requirements and drives corrective actions and risk-based improvements across the business.</p><p><strong>Responsibilities</strong></p><ul><li>Lead nonconformance and corrective action processes (NCR/MRB, containment, 8D/A3, 5-Why/Fishbone) for supplier and internal issues, including effectiveness checks.</li><li>Drive data-based improvement using quality tools (SPC, MSA, capability, trend analysis); build dashboards for internal and supplier performance.</li><li>Develop, implement, and maintain Quality Management System (QMS), including the quality manual/structure, process interactions, and required documented information.</li><li>Lead QMS gap assessments and create an implementation roadmap to achieve certification readiness; track actions, owners, and timelines.</li><li>Establish and manage document control: procedures, work instructions, forms, records retention, revision control, and change management.</li><li>Create and run the internal audit program (audit schedule, auditor training, checklists, reporting); ensure corrective actions are completed and verified for effectiveness.</li><li>Facilitate Management Review: compile KPIs, audit results, customer/supplier issues, risks/opportunities, and improvement actions; document outputs and follow-up.</li><li>Plan and execute supplier audits and process assessments; drive corrective actions and verify implementation.</li><li>Develop and maintain incoming inspection plans, sampling plans, and acceptance criteria; support receiving inspection and disposition of nonconforming material.</li><li>Support NPI and engineering changes by ensuring controls are defined (critical characteristics, inspection/control plans) and supplier readiness is achieved before launch.</li></ul><p><strong>Qualifications</strong></p><ul><li>BS in Engineering-related discipline highly preferred</li><li>Demonstrable experience in Geometric Dimensioning and Tolerancing (GD&amp;T) required</li><li>5+ years engineering experience in a manufacturing environment</li><li>Strong skills in document control, process mapping, procedure/work instruction development, and cross-functional training/rollout.</li><li>Strong understanding of inspection methods, metrology, GD&amp;T, and ability to read and interpret engineering drawings/schematics.</li><li>Experience with statistical tools and quality methods (SPC, MSA, capability studies, sampling plans).</li><li>Welding inspection experience and/or AWS/CWI certification preferred (as applicable).</li></ul><p>Salary is $95,000 - $105,000 annually dependent on experience.</p><p>Apply for this job online</p><p>Email this job to a friend</p><p>Share on your newsfeed</p></div>
   </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Sky Climber Renewables&#39; site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div></aside></div><!--/vt-grid-->
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/ba0f5ce7ea05c84ef20d.html"><span class="more-job-t">Wind Turbine Technician - Tech One Program</span><span class="more-job-m">Sky Climber Renewables &middot; Dundee, MS</span></a><a class="more-job" href="/jobs/318bbcabc0b68b53be52.html"><span class="more-job-t">GE Wind Turbine Service Technician</span><span class="more-job-m">Sky Climber Renewables &middot; Laverne, OK</span></a><a class="more-job" href="/jobs/f8ff506792a9c9ea2929.html"><span class="more-job-t">Siemens Wind Turbine Service Technician</span><span class="more-job-m">Sky Climber Renewables &middot; Woodward, OK</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-engineering-salary.html">What wind engineering roles pay</a><a class="more-chip" href="/careers/wind-engineering.html">What wind engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Wind&amp;location=Ohio">All wind jobs in Ohio</a></div></div>
+  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/655356bc7c45a420e58b.html"><span class="more-job-t">Area Planning Partner</span><span class="more-job-m">Vestas &middot; Cleveland, OH</span></a><a class="more-job" href="/jobs/ba0f5ce7ea05c84ef20d.html"><span class="more-job-t">Wind Turbine Technician - Tech One Program</span><span class="more-job-m">Sky Climber Renewables &middot; Dundee, MS</span></a><a class="more-job" href="/jobs/318bbcabc0b68b53be52.html"><span class="more-job-t">GE Wind Turbine Service Technician</span><span class="more-job-m">Sky Climber Renewables &middot; Laverne, OK</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-engineering-salary.html">What wind engineering roles pay</a><a class="more-chip" href="/careers/wind-engineering.html">What wind engineering work involves</a><a class="more-chip" href="/jobs.html?sector=Wind&amp;location=Ohio">All wind jobs in Ohio</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -534,6 +559,10 @@ document.addEventListener('click', function(){
 (function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
 function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
 s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
+</script>
+<script>
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-train]');
+if(a&&typeof gtag==='function')gtag('event','training_link_click',{placement:a.getAttribute('data-train'),cert:a.getAttribute('data-cert')||''});});
 </script>
 </body>
 </html>

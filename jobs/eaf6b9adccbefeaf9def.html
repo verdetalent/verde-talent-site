@@ -199,6 +199,18 @@ footer a{color:var(--t3);text-decoration:none;}
 .job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
 .js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
 .js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.job-strip.pk{display:block;padding:0;border:0;background:none;margin:0 0 2rem;}
+.pk-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin:0 0 10px;}
+.pk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.pk-reloc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,rgba(255,181,71,0.18),rgba(255,181,71,0.04));border:1px solid rgba(255,181,71,0.55);}
+.pk-ic{width:40px;height:40px;border-radius:10px;background:rgba(255,181,71,0.2);display:grid;place-items:center;color:#FFB547;flex:none;}
+.pk-reloc b{display:block;color:#fff;font-size:15px;}.pk-reloc span{font-size:12.5px;color:var(--t2);}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px;}
+.pk-t{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:rgba(34,224,154,0.07);border:0.5px solid rgba(34,224,154,0.35);color:#fff;font-size:13.5px;font-weight:500;line-height:1.3;}
+.pk-t svg{color:var(--grn);}
+.pk-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;color:var(--t2);line-height:1.5;}.pk-more b{color:var(--t1);font-weight:600;}
+.pk-v{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;font-weight:600;color:#fff;background:rgba(79,179,255,0.12);border:0.5px solid rgba(79,179,255,0.5);}
+.pk-v svg{width:15px;height:15px;color:var(--blu,#4FB3FF);}
 .js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
 .rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
 .rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
@@ -223,6 +235,19 @@ footer a{color:var(--t3);text-decoration:none;}
   .rail{margin-top:-12px;}
 }
 @media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
+
+a.cert-link{color:var(--grn);text-decoration:none;border-bottom:1px dotted rgba(34,224,154,.6);}
+a.cert-link:hover{border-bottom-style:solid;}
+.cert-have{color:var(--t1);}.cert-have::after{content:' \2713';color:var(--grn);font-weight:700;}
+a.cert-get{color:var(--amb,#FFB547);font-weight:600;text-decoration:none;margin-left:6px;white-space:nowrap;}
+a.cert-get:hover{text-decoration:underline;}
+.tr-list{display:flex;flex-direction:column;gap:8px;}
+a.tr-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;
+  background:rgba(255,181,71,0.07);border:0.5px solid rgba(255,181,71,0.4);}
+a.tr-item:hover{background:rgba(255,181,71,0.13);}
+.tr-item b{display:block;color:var(--t1);font-size:13.5px;font-weight:600;line-height:1.3;}
+.tr-item span{display:block;color:var(--t2);font-size:12px;line-height:1.35;margin-top:2px;}
+.tr-item .tr-go{margin-left:auto;color:var(--amb,#FFB547);font-weight:700;}
 </style>
 </head>
 <body>
@@ -286,7 +311,7 @@ footer a{color:var(--t3);text-decoration:none;}
     <span><i class='ti ti-stairs'></i>Individual Contributor</span>
     
     <span><i class='ti ti-calendar'></i>Posted Oct 14, 2026</span>
-    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on TPI Composites&#39;s own careers site on Dec 17." aria-label="Confirmed open Dec 17. We found this posting on TPI Composites&#39;s own careers site on Dec 17."><i class="ti ti-circle-check"></i>Confirmed open Dec 17</span><a class="mh-how" href="/our-standards.html#jobs-fresh">How we check jobs</a><!--/vt-history-->
+    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on TPI Composites&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on TPI Composites&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><a class="mh-how" href="/our-standards.html#jobs-fresh">How we check jobs</a><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#4FB3FF66;color:#4FB3FF;background:#4FB3FF1a;">Wind</span></div>
   
@@ -307,7 +332,7 @@ footer a{color:var(--t3);text-decoration:none;}
   <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>Descripción genérica:</strong></p><p>▪Asegura la disponibilidad de materiales en tiempo y forma basado en el plan de producción, así como gestiona con los equipos de planeación, almacén, Ingeniería y Calidad la correcta asignación de materiales por área.</p><p><strong>Responsabilidades:</strong></p><p>▪Liberación de Jobs basados en plan de producción y procesos.</p><p>▪Elaboración, distribución y seguimiento a nivel de inventario en WIP.</p><p>▪Monitorear los niveles de inventario de Raw material y subensambles en el área de producción, Impresión de Pick List para asignación de armado por Job- Operación.</p><p>▪Validación de kit de material por operación, mantener actualizado el registro de Move Orders, asegurando de depurar requerimientos inválidos.</p><p>▪Colabora en el control de inventarios de los conteos cíclicos de manera diaria.</p><p>▪Liberación de productos terminados en Oracle basados en el plan de producción y Finalización de procesos.</p><p>▪Elaboración y distribución de reportes de varianzas de materiales y costos en los Jobs.</p><p>▪Emisión de alerta inicial de scrap con los departamentos para subensambles.</p><p>▪Mantener el Orden y Limpieza de su área de trabajo mediante el uso de 5’s.</p><p>▪Colaborar con la Organización y dirección de Inventarios Físicos, así como la designación de personas que intervendrán.</p><p>▪Reportar sobre usos de componentes, así como Reportar variaciones de en listado de materiales para seguimiento / corrección.</p><p>▪Mantener Inventarios actualizados / transacciones actualizadas, Mantener niveles mínimos de inventario en localizaciones de producción.</p><p>▪Asistencia y participación diaria en las juntas de TIER 2, Realiza cualquier otra tarea afín que le sea asignada.</p><p>▪Cumple con las normas y procedimientos en materia de seguridad integral, establecidos por la organización.</p><p>▪Debe cumplir los puntos del Reglamento Interior de Trabajo de TPI, Velar por cumplir la Misión, Visión y Valores de TPI.</p><p><strong>Escolaridad:</strong></p><p>✓Preparatoria terminada.</p><p><strong>Experiencia:</strong></p><p>✓Experiencia en puesto similar deseable.</p><p>✓Conocimiento en área de materiales deseable.</p><p><strong>Habilidades:</strong></p><p>✓Disponibilidad de Horario</p><p>✓Capacidad para trabajar bajo presión</p><p>✓Capacidad analítica</p><p>✓Trabajo en equipo</p><p>✓Orientación a resultados</p><p>✓Mantener la actitud de Servicio</p><p>✓Habilidades de Comunicación.</p><p><strong>Formación:</strong></p><p>✓Conocimiento en manejo de químicos.</p><p>Manejo de office.</p><p>Conocimiento acerca de Oracle.</p><p>Manejo de Pallet Jack</p></div>
-  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on TPI Composites&#39; site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">TPI Composites hiring</div><div class="rc-t">11 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/tpi-composites.html">All TPI Composites jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on TPI Composites&#39; site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">TPI Composites hiring</div><div class="rc-t">11 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/tpi-composites.html">All TPI Composites jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent job data, updated daily.</div></aside></div><!--/vt-grid-->
   <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/39a87704d36b777500b7.html"><span class="more-job-t">Supervisor, Production</span><span class="more-job-m">TPI Composites &middot; Location not listed</span></a><a class="more-job" href="/jobs/c1348c9a248e4db92135.html"><span class="more-job-t">Technician, Facility</span><span class="more-job-m">TPI Composites &middot; Location not listed</span></a><a class="more-job" href="/jobs/ae52e8d74ffe3cf6bbf7.html"><span class="more-job-t">Leader, Compensation</span><span class="more-job-m">TPI Composites &middot; Location not listed</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-manufacturing-production-salary.html">What wind manufacturing &amp; production roles pay</a><a class="more-chip" href="/careers/wind-manufacturing-production.html">What wind manufacturing &amp; production work involves</a><a class="more-chip" href="/jobs.html?sector=Wind">All wind jobs</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
@@ -534,6 +559,10 @@ document.addEventListener('click', function(){
 (function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
 function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
 s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
+</script>
+<script>
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-train]');
+if(a&&typeof gtag==='function')gtag('event','training_link_click',{placement:a.getAttribute('data-train'),cert:a.getAttribute('data-cert')||''});});
 </script>
 </body>
 </html>

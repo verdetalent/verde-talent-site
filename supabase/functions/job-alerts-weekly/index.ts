@@ -66,6 +66,8 @@ const supabaseAdmin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY);
 
 const SITE_ORIGIN = "https://verdetalent.com";
 const JOBS_FEED_URL = `${SITE_ORIGIN}/data/jobs_feed.json`;
+// {page_slug: "osha,70e!,jour!"} - certifications each posting names (taxonomy/certs.py, nightly).
+const JOB_CERTS_URL = `${SITE_ORIGIN}/data/job_certs.json`;
 const NEWS_FEED_URL = `${SITE_ORIGIN}/feed.xml`;
 const INTELLIGENCE_URL = `${SITE_ORIGIN}/data/intelligence.json`;
 const MAX_JOBS_PER_EMAIL = 10;
@@ -147,6 +149,9 @@ interface Candidate {
   sectors: string[] | null;
   headline: string | null;
   experience: { title?: string; dates?: string }[] | null;
+  // Read only by the training box (certBoxHtml): the same profile text the job pages check.
+  bio?: string | null;
+  education?: unknown;
   location: string | null;
   relocation: string | null;
   work_authorization?: string | null;
@@ -1158,6 +1163,67 @@ function payLinkHtml(candidate: Candidate): string {
     </table>`;
 }
 
+// --- Training box (2026-12-20) -----------------------------------------------------------------
+// When the jobs in this email name a certification the Training page has a course for, and the
+// candidate's profile doesn't show it: which ones, how many of these jobs ask, and the course.
+// The same terms and profile check as the job pages (job-resume-check.js); GWO has no course.
+let JOB_CERTS: Record<string, string> = {};
+async function loadJobCerts(): Promise<void> {
+  try {
+    const r = await fetch(JOB_CERTS_URL);
+    if (r.ok) JOB_CERTS = await r.json();
+  } catch (_e) { /* no box this run */ }
+}
+const CERT_COURSES: { id: string; label: string; course: string; anchor: string; v: RegExp[] }[] = [
+  { id: "osha", label: "OSHA", course: "OSHA 10 courses", anchor: "#jobsite-safety", v: [/\bosha\b/] },
+  { id: "70e", label: "NFPA 70E", course: "NFPA 70E courses", anchor: "#sector-storage", v: [/\bnfpa ?70e\b/, /arc[- ]flash/] },
+  { id: "nabcep", label: "NABCEP", course: "NABCEP prep", anchor: "#sector-solar", v: [/\bnabcep\b/] },
+];
+function profileText(c: Candidate): string {
+  const parts: string[] = [];
+  const walk = (v: unknown): void => {
+    if (v == null) return;
+    if (typeof v === "string") parts.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (typeof v === "object") Object.values(v as Record<string, unknown>).forEach(walk);
+  };
+  walk([c.headline, c.bio, c.skills, c.experience, c.education]);
+  return parts.join(" \n ").toLowerCase();
+}
+function certBoxHtml(candidate: Candidate, jobs: JobListing[]): string {
+  const me = profileText(candidate);
+  const named = (j: JobListing) => new Set((JOB_CERTS[j.page_slug] || "").split(",").map((x) => x.replace("!", "")));
+  const sets = jobs.filter((j) => j.page_slug).map(named);
+  const missing = CERT_COURSES
+    .filter((t) => !t.v.some((re) => re.test(me)))
+    .map((t) => ({ t, n: sets.filter((s) => s.has(t.id)).length }))
+    .filter((x) => x.n > 0);
+  if (!missing.length) return "";
+  const total = jobs.length;
+  const and = (a: string[]) => (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0]);
+  const names = and(missing.map((x) => x.t.label));
+  const everyJob = total > 1 && missing.every((x) => x.n === total);
+  const head = everyJob
+    ? `All ${total} of these jobs ask for ${names}`
+    : missing.length === 1
+      ? `${missing[0].n === 1 ? "One" : missing[0].n} of these jobs ${missing[0].n === 1 ? "asks" : "ask"} for ${names}`
+      : `Some of these jobs ask for ${names}`;
+  const sub = (missing.length === 1 ? "It isn't" : missing.length === 2 ? "Neither is" : "None of them are") +
+    " on your profile yet." + (missing.length === 1 ? " It can be done online." : missing.length === 2 ? " Both can be done online." : " All can be done online.");
+  const utm = "utm_source=job_alert_email&utm_medium=email&utm_campaign=training_box";
+  const links = missing.map((x) =>
+    `<a href="${SITE_ORIGIN}/professional-development.html?${utm}${x.t.anchor}" style="display:inline-block;margin:8px 14px 0 0;font-size:12.5px;font-weight:700;color:#B45309;text-decoration:none;">${escapeHtml(x.t.course)} &rarr;</a>`).join("");
+  return `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;">
+      <tr><td style="background:#FFF8EC;border:1px solid #F6D9A8;border-radius:10px;padding:12px 14px;">
+        <div style="font-size:13.5px;font-weight:700;color:${INK};">${escapeHtml(head)}</div>
+        <div style="font-size:12.5px;color:${MUTED};margin-top:2px;line-height:1.5;">${sub}</div>
+        ${links}
+        <div style="font-size:12px;color:${MUTED};margin-top:8px;line-height:1.5;">Already have ${missing.length > 1 ? "them" : "it"}? <a href="${SITE_ORIGIN}/dashboard.html#profile" style="color:${MUTED};">Add ${missing.length > 1 ? "them" : "it"} to your profile</a> so employers see ${missing.length > 1 ? "them" : "it"}.</div>
+      </td></tr>
+    </table>`;
+}
+
 function buildEmailHtml(candidate: Candidate, sections: EmailSection[], news: NewsItem[], intelStat: string | null, cadence: "daily" | "weekly", projects: NearProject[] = []): string {
   const firstName = candidate.first_name || "there";
   const unsubscribeUrl = `${SUPABASE_URL}/functions/v1/unsubscribe-job-alerts?token=${candidate.unsubscribe_token}`;
@@ -1173,6 +1239,7 @@ function buildEmailHtml(candidate: Candidate, sections: EmailSection[], news: Ne
       .sort((a, b) => b.r - a.r || a.i - b.i).map((x) => x.j);
   }
   const payBlock = payLinkHtml(candidate);
+  const certBlock = certBoxHtml(candidate, sections.flatMap((sec) => sec.jobs));
   // A profile-only email looks exactly like the old weekly one (no section heading).
   const showTitles = !(sections.length === 1 && sections[0].kind === "profile");
 
@@ -1184,6 +1251,7 @@ function buildEmailHtml(candidate: Candidate, sections: EmailSection[], news: Ne
   const jobsColumn = `
     ${blocks}
     ${payBlock}
+    ${certBlock}
     <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:22px;">
       <tr><td style="background:${GRN};border-radius:9px;">
         <a href="${SITE_ORIGIN}/jobs.html" style="display:inline-block;padding:11px 20px;font-size:13px;font-weight:600;color:#052e1e;text-decoration:none;">See all open roles →</a>
@@ -1398,7 +1466,7 @@ Deno.serve(async (req) => {
     }
     // Same deal for the intel stat - null just drops that sidebar section.
     // Geo data likewise: without it, matching runs at state level only.
-    const [intelStat, paidJobs] = await Promise.all([fetchIntelStat(), fetchPaidJobs(), loadGeoData(), loadProjects()]);
+    const [intelStat, paidJobs] = await Promise.all([fetchIntelStat(), fetchPaidJobs(), loadGeoData(), loadProjects(), loadJobCerts()]);
     const geo = { cities: CITY_GEO, zip3: ZIP3_GEO };
 
     // What counts as new. The site's job feed is republished once a day (the
@@ -1424,7 +1492,7 @@ Deno.serve(async (req) => {
 
     let candQuery = supabaseAdmin
       .from("candidates")
-      .select("id, email, first_name, sectors, headline, experience, location, relocation, work_authorization, skills, years_experience, salary_min, unsubscribe_token, last_job_alert_sent_at, last_job_alert_watermark, alert_frequency, availability, alerts_paused_until, last_projects_edition")
+      .select("id, email, first_name, sectors, headline, bio, experience, education, location, relocation, work_authorization, skills, years_experience, salary_min, unsubscribe_token, last_job_alert_sent_at, last_job_alert_watermark, alert_frequency, availability, alerts_paused_until, last_projects_edition")
       .eq("email_job_alerts", true)
       .not("email", "is", null);
     if (only) candQuery = candQuery.ilike("email", only.replace(/[%_\\]/g, (c) => "\\" + c));

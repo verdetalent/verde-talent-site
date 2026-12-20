@@ -199,6 +199,18 @@ footer a{color:var(--t3);text-decoration:none;}
 .job-strip{display:flex;flex-direction:column;gap:8px;margin:0 0 1.6rem;padding:14px 16px;border:0.5px solid var(--bdr2);border-radius:12px;background:rgba(255,255,255,0.025);}
 .js-item{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--t2);line-height:1.45;}
 .js-item b{flex:none;width:118px;color:var(--t1);font-weight:600;}
+.job-strip.pk{display:block;padding:0;border:0;background:none;margin:0 0 2rem;}
+.pk-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin:0 0 10px;}
+.pk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.pk-reloc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;margin-bottom:10px;background:linear-gradient(90deg,rgba(255,181,71,0.18),rgba(255,181,71,0.04));border:1px solid rgba(255,181,71,0.55);}
+.pk-ic{width:40px;height:40px;border-radius:10px;background:rgba(255,181,71,0.2);display:grid;place-items:center;color:#FFB547;flex:none;}
+.pk-reloc b{display:block;color:#fff;font-size:15px;}.pk-reloc span{font-size:12.5px;color:var(--t2);}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:10px;}
+.pk-t{display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;background:rgba(34,224,154,0.07);border:0.5px solid rgba(34,224,154,0.35);color:#fff;font-size:13.5px;font-weight:500;line-height:1.3;}
+.pk-t svg{color:var(--grn);}
+.pk-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;color:var(--t2);line-height:1.5;}.pk-more b{color:var(--t1);font-weight:600;}
+.pk-v{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;font-weight:600;color:#fff;background:rgba(79,179,255,0.12);border:0.5px solid rgba(79,179,255,0.5);}
+.pk-v svg{width:15px;height:15px;color:var(--blu,#4FB3FF);}
 .js-co{font-size:12px;color:var(--t3);border:0.5px solid var(--bdr2);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap;}
 .rail{display:flex;flex-direction:column;gap:12px;margin-top:2rem;}
 .rc-apply{display:flex;gap:8px;position:sticky;top:0;z-index:2;background:var(--blk);padding:12px 0;}
@@ -223,6 +235,19 @@ footer a{color:var(--t3);text-decoration:none;}
   .rail{margin-top:-12px;}
 }
 @media(max-width:560px){.js-item{flex-direction:column;gap:2px;}.js-item b{width:auto;}}
+
+a.cert-link{color:var(--grn);text-decoration:none;border-bottom:1px dotted rgba(34,224,154,.6);}
+a.cert-link:hover{border-bottom-style:solid;}
+.cert-have{color:var(--t1);}.cert-have::after{content:' \2713';color:var(--grn);font-weight:700;}
+a.cert-get{color:var(--amb,#FFB547);font-weight:600;text-decoration:none;margin-left:6px;white-space:nowrap;}
+a.cert-get:hover{text-decoration:underline;}
+.tr-list{display:flex;flex-direction:column;gap:8px;}
+a.tr-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;
+  background:rgba(255,181,71,0.07);border:0.5px solid rgba(255,181,71,0.4);}
+a.tr-item:hover{background:rgba(255,181,71,0.13);}
+.tr-item b{display:block;color:var(--t1);font-size:13.5px;font-weight:600;line-height:1.3;}
+.tr-item span{display:block;color:var(--t2);font-size:12px;line-height:1.35;margin-top:2px;}
+.tr-item .tr-go{margin-left:auto;color:var(--amb,#FFB547);font-weight:700;}
 </style>
 </head>
 <body>
@@ -286,13 +311,13 @@ footer a{color:var(--t3);text-decoration:none;}
     <span><i class='ti ti-stairs'></i>Manager+</span>
     
     <span><i class='ti ti-calendar'></i>Posted Dec 8, 2026</span>
-    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Southern Company&#39;s own careers site on Dec 17." aria-label="Confirmed open Dec 17. We found this posting on Southern Company&#39;s own careers site on Dec 17."><i class="ti ti-circle-check"></i>Confirmed open Dec 17</span><a class="mh-how" href="/our-standards.html#jobs-fresh">How we check jobs</a><!--/vt-history-->
+    <!--vt-history--><span class="mh mh-ok" tabindex="0" title="We found this posting on Southern Company&#39;s own careers site today." aria-label="Confirmed open today. We found this posting on Southern Company&#39;s own careers site today."><i class="ti ti-circle-check"></i>Confirmed open today</span><a class="mh-how" href="/our-standards.html#jobs-fresh">How we check jobs</a><!--/vt-history-->
   </div>
   <div><span class="tag sector" style="border-color:#4FB3FF66;color:#4FB3FF;background:#4FB3FF1a;">Wind</span></div>
   
   
   <div class="jp-fit" id="jpFit" hidden></div>
-  <script type="application/json" id="vt-job">{"job_title": "Wind Deputy Site Manager – SPC Wildhorse", "company": "Southern Company", "location": "Clayton, OK", "region": "US", "sector_buckets": ["Wind"], "seniority_level": "Manager+", "work_style": "On-site", "is_remote": false}</script>
+  <script type="application/json" id="vt-job">{"job_title": "Wind Deputy Site Manager – SPC Wildhorse", "company": "Southern Company", "location": "Clayton, OK", "region": "US", "sector_buckets": ["Wind"], "seniority_level": "Manager+", "work_style": "On-site", "is_remote": false, "reloc": 1}</script>
   <div class="apply-row">
     <button type="button" class="btn-apply" id="applyBtn" data-url="https://emje.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/SouthernCompanyJobs/job/23128">Apply on Southern Company&#39;s site &rarr;</button>
     <button type="button" class="kit-btn" id="kitOpen"><i class="ti ti-file-text"></i>Tailor my application</button>
@@ -305,11 +330,11 @@ footer a{color:var(--t3);text-decoration:none;}
     <div class="apply-note">Applying takes you to Southern Company&#39;s own careers site to complete your application.</div>
   </div>
   <div class="jp-grid"><div class="jp-main"><!--vt-grid-->
-  <!--vt-strip--><div class="job-strip" aria-label="Key facts from this posting"><div class="js-item"><b>Benefits listed</b><span>Relocation help</span></div></div>
+  <!--vt-strip--><div class="job-strip pk" aria-label="Key facts from this posting"><div class="pk-h">What this job offers</div><div class="pk-reloc"><div class="pk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></svg></div><div><b>Relocation help offered</b><span>Southern Company says this role comes with help moving here</span></div></div></div>
   <div class="desc-title">Full description</div>
   <div class="desc-body"><p><strong>Wind Deputy Site Manager</strong></p><p><strong>(Wildhorse Wind Facility)</strong></p><p><strong>JOB SUMMARY:</strong></p><p>This position is responsible for assisting in managing and overseeing the daily operations of the Wildhorse wind facility; a 100 MW wind facility, owned by Southern Power, located in Pushmataha County Oklahoma. Wildhorse wind facility is equipped with 29 Vestas wind turbines rated at 3.45 MW each. This position will lead a small team of third-party wind contractors, providing direction and oversight to support safe and efficient site operations. The successful candidate will be responsible for developing and implementing new operating procedures, driving continuous improvement initiatives, and working closely with Southern Power stakeholders to communicate, coordinate, and manage all aspects of site operations. Strong leadership, contractor management, and communication skills are essential to ensuring operational excellence and alignment with company objectives.</p><p><strong>JOB REQUIREMENTS:</strong></p><ul><li>High School diploma or equivalent; Bachelor’s/Associates degree in a related field preferred</li><li>5 – 7 years of relevant experience, preferably in wind energy</li><li>Proficient knowledge of Microsoft Office software and database applications</li><li>Success in instilling a culture of Safety Excellence and foundations of Human Performance</li><li>Working knowledge of electrical systems, electrical drawings, and Lockout/Tagout (LOTO) procedures, with a strong commitment to safe work practices</li><li>Ability to climb turbine towers up to 110 meters in height approximately 5-10 times per week, or as needed</li><li>Understand and comply with the ANSI Fall Protection Standards</li><li>Ability to work in adverse weather conditions</li><li>Ability to drive in extreme weather conditions, fog, snow, mud, off-road driving skills</li><li>Ability to understand and communicate safety precautions when necessary</li><li>Due to the nature of our work and weight restrictions on our equipment, a candidate must weigh and maintain their body weight at or below 270 pounds.</li></ul><p><strong>MAJOR JOB RESPONSIBILITIES:</strong></p><ul><li>Ensure that on-site activities at each facility are conducted in a safety-conscious manner</li><li>Manage all operations and maintenance activities for balance-of-plant (BOP) assets, including the substation, transmission line, and medium-voltage collection system.</li><li>Serve as an on-call resource for the facility, providing hands-on troubleshooting and operational support during equipment trips, outages, and emergency events to help safely restore generation and return the facility to service.</li><li>Oversee the facilities’ operations and maintenance-related contracts</li><li>Manage any warranties as applicable</li><li>Facilitate daily, weekly, monthly, and annual reporting in accordance with operational, safety, regulatory and environmental performance requirements</li><li>Monitor each facility’s performance in terms of comparison with expected results and key performance indicators</li><li>Engage appropriate internal and external resources as performance issues may require</li><li>Work closely with equipment suppliers and service entities as needed</li><li>Monitor generating equipment for proper function, service, and repairs</li><li>Ensure that quality electronic communication is established and maintained at each facility</li><li>Ensure the adoption and adherence to best practices</li><li>Monitor contractor performance and ensure quality and adherence to the highest standards in work practices</li><li>Ensure that all safety training is performed on schedule, as well as request additional training as it applies to your day-to-day tasks</li><li>Ensure compliance with site environmental regulations pertaining to hazardous waste, oil spill prevention, avian studies, wildlife conservation, etc.</li><li>Additional duties as required</li></ul><p><strong>BEHAVIORAL ATTRIBUTES:</strong></p><ul><li>Demonstrate Southern Company Values</li><li>Safety First, Intentional Inclusion, Act with Integrity, and Superior Performance</li><li>Instill a culture of Safety with a personal commitment to Safety Excellence and Human Performance</li><li>Maintains positive working relationships with landowners, contractors, Southern Powers support teams and local communities.</li><li>Ability to quickly understand the basics of a variety of subjects relating to wind and solar energy including resource studies, environmental and cultural studies, transmission issues, public relations, public policy, sales, and civil and electrical engineering</li><li>Strong interpersonal and organizational skills</li><li>Strong analytical and quantitative skills</li><li>High attention to detail and ability to multi-task</li><li>Ability to be self-motivated and perform job tasks in a relatively unstructured environment with little supervision</li><li>Ability to travel as needed</li><li>Strong written and verbal communication skills</li></ul><p><strong>ADDITIONAL DETAILS</strong></p><ul><li>Some relocation assistance may be available.</li></ul></div>
-  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Southern Company&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Southern Company hiring</div><div class="rc-t">24 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/southern-company.html">All Southern Company jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent, from employers&#39; own careers sites, updated daily.</div></aside></div><!--/vt-grid-->
-  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/6f7fca8a6f7b3e5a8058.html"><span class="more-job-t">BOP Area Lead</span><span class="more-job-m">Vestas &middot; Cement, OK</span></a><a class="more-job" href="/jobs/f14fc5c7d21dc3fab888.html"><span class="more-job-t">Wind Technician Any Level - Mammoth Plains: Oakwood, OK</span><span class="more-job-m">NextEra Energy &middot; Oakwood, OK</span></a><a class="more-job" href="/jobs/9bd635655cdb1b1c9036.html"><span class="more-job-t">Wind Technician II- Chisholm View</span><span class="more-job-m">Enel Green Power &middot; OK</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-salary.html">What wind roles pay</a><a class="more-chip" href="/jobs.html?sector=Wind&amp;location=Oklahoma">All wind jobs in Oklahoma</a></div></div>
+  </div><aside class="rail" aria-label="More about this job"><div class="rc-apply"><button type="button" class="btn-apply" onclick="document.getElementById('applyBtn').click()">Apply on Southern Company&#39;s site &rarr;</button><button type="button" class="btn-save" id="railSave" onclick="document.getElementById('saveBtn').click()">Save</button></div><div class="rc-card"><div class="rc-h">Southern Company hiring</div><div class="rc-t">26 new roles posted in the last 4 weeks</div><a class="rc-more" href="/companies/southern-company.html">All Southern Company jobs &rarr;</a></div><div class="rc-src">Everything else: Verde Talent job data, updated daily.</div></aside></div><!--/vt-grid-->
+  <div class="more"><div class="more-h">Similar open roles</div><div class="more-jobs"><a class="more-job" href="/jobs/29792798466bdc17920f.html"><span class="more-job-t">Wind Technician</span><span class="more-job-m">Clearway Energy &middot; Woodward, OK</span></a><a class="more-job" href="/jobs/6f7fca8a6f7b3e5a8058.html"><span class="more-job-t">BOP Area Lead</span><span class="more-job-m">Vestas &middot; Cement, OK</span></a><a class="more-job" href="/jobs/f14fc5c7d21dc3fab888.html"><span class="more-job-t">Wind Technician Any Level - Mammoth Plains: Oakwood, OK</span><span class="more-job-m">NextEra Energy &middot; Oakwood, OK</span></a></div><div class="more-links"><a class="more-chip" href="/salaries/wind-salary.html">What wind roles pay</a><a class="more-chip" href="/jobs.html?sector=Wind&amp;location=Oklahoma">All wind jobs in Oklahoma</a></div></div>
 </div>
 <div class="scrim" id="applyScrim">
   <div class="apply-modal">
@@ -535,6 +560,10 @@ document.addEventListener('click', function(){
 (function(){var m=document.getElementById('saveBtn'),r=document.getElementById('railSave');if(!m||!r)return;
 function s(){r.textContent=m.classList.contains('saved')?'Saved':'Save';r.classList.toggle('saved',m.classList.contains('saved'));}
 s();new MutationObserver(s).observe(m,{attributes:true,attributeFilter:['class']});})();
+</script>
+<script>
+document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-train]');
+if(a&&typeof gtag==='function')gtag('event','training_link_click',{placement:a.getAttribute('data-train'),cert:a.getAttribute('data-cert')||''});});
 </script>
 </body>
 </html>
