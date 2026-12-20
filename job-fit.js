@@ -289,6 +289,7 @@
       years: c.years_experience || null,
       payMin: Number(c.salary_min) || null,
       relocate: /^yes/i.test(String(c.relocation || "")),
+      relocateUsOnly: /us only/i.test(String(c.relocation || "")),
       raw: c,
     };
   }
@@ -339,7 +340,10 @@
       var where = jc && jc.city ? String(job.location).split(",").slice(-2).join(",").trim() : js;
       var mi = milesTo(job, p);
       var moveFix = [{ label: "Open to moving? Tell employers in your preferences", href: "/dashboard.html#preferences" }];
+      // Open to moving and the employer offers relocation help: distance is no gap (2026-12-20).
+      var movesHere = relocationFits(job, p);
       var far = function (text) {
+        if (movesHere) return null;
         return p.relocate
           ? { kind: "place", short: "On-site in " + js, text: text + " Your profile says you're open to relocating.", fixes: [] }
           : { kind: "place", short: "On-site in " + js, text: text, fixes: moveFix };
@@ -347,14 +351,14 @@
       if (js && !p.state) {
         out.push({ kind: "place", short: "Add your location", text: "This job is on-site in " + js + ", and your profile has no location to compare.", fixes: [{ label: "Add your location", href: PROFILE_LINK }] });
       } else if (mi !== null) {
-        if (mi > NEAR_MILES) out.push(far("On-site in " + where + ", about " + (Math.round(mi / 10) * 10) + " miles from you."));
+        if (mi > NEAR_MILES) { var f1 = far("On-site in " + where + ", about " + (Math.round(mi / 10) * 10) + " miles from you."); if (f1) out.push(f1); }
       } else if (js && p.state && js !== p.state) {
         if (!(jc && jc.city) && nearState(p.state, js)) {
           // A posting that names only a state next door: could be close, could be hours away.
           out.push({ kind: "place-unsure", short: "On-site in " + js, text: "On-site in " + js + ", next to you in " + p.state +
             ". The posting doesn't give a city, so check the description for the exact area.", fixes: [] });
         } else {
-          out.push(far("On-site in " + where + ", and you're in " + p.state + "."));
+          var f2 = far("On-site in " + where + ", and you're in " + p.state + "."); if (f2) out.push(f2);
         }
       }
     }
@@ -410,6 +414,12 @@
   //   good   = your kind of role, and either your sector or your state/remote
   // A job above or below their experience level drops one step. Pay and skills are shown as
   // reasons but never decide the level - most postings list neither.
+  // The candidate is open to relocating (US-only counts for US jobs) and the posting offers
+  // relocation help (job.reloc, from taxonomy/perks.py via the export scripts).
+  function relocationFits(job, p) {
+    return !!(job && job.reloc && p && p.relocate && !(p.relocateUsOnly && job.region === "International"));
+  }
+
   function score(job, profile) {
     var p = profile || PROFILE;
     if (!p || !p.hasRole) return null;
@@ -437,6 +447,8 @@
       } else if (p.state && jst === p.state) { placeOk = true; reasons.push("In " + p.state); }
       // Only a state next door, no city: not marked down - it may well be close.
       else if (p.state && jst && !cityOf(job.location).city && nearState(p.state, jst)) placeOk = true;
+      // Far away, but they're open to moving and the posting offers relocation help.
+      if (!placeOk && relocationFits(job, p)) { placeOk = true; reasons.push("Relocation offered"); }
     }
     var levelOk = true;
     if (p.years && job.seniority_level && LEVEL_FITS[p.years]) {
