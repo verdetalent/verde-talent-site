@@ -5,7 +5,17 @@
   <link>https://verdetalent.com/news.html</link>
   <description>Renewable energy news and jobs, curated by Verde Talent.</description>
   <language>en-us</language>
-  <lastBuildDate>Sat, 26 Dec 2026 11:36:01 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 11:43:11 GMT</lastBuildDate>
+  <item>
+    <title>The world’s largest offshore wind farm just generated its first power</title>
+    <link>https://electrek.co/2026/12/26/the-worlds-largest-offshore-wind-farm-just-generated-its-first-power/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=weekly_digest</link>
+    <guid isPermaLink="false">https://electrek.co/2026/12/26/the-worlds-largest-offshore-wind-farm-just-generated-its-first-power/</guid>
+    <pubDate>Sat, 26 Dec 2026 15:00:00 GMT</pubDate>
+    <category>Wind</category>
+    <rank>39</rank>
+    <domestic>true</domestic>
+    <description>Electrek — Hornsea 3, which will be the world’s largest single offshore wind farm, is now sending clean electricity to the UK’s grid. more…</description>
+  </item>
   <item>
     <title>Wheel-E Podcast: Biggest electric bike-related stories of 2026</title>
     <link>https://electrek.co/2026/12/25/wheel-e-podcast-biggest-electric-bike-related-stories-of-2026/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=weekly_digest</link>
@@ -1195,16 +1205,6 @@
     <rank>15</rank>
     <domestic>true</domestic>
     <description>Utility Dive — The Bipartisan American Affordability and Jobs Act will make building energy infrastructure easier, but states ultimately determine cost and pollution outcomes, writes Arjun Krishnaswami at Unlock the Grid.</description>
-  </item>
-  <item>
-    <title>LEAG and HyperStrong partner for second 1.6GWh BESS in Germany</title>
-    <link>https://www.energy-storage.news/leag-and-hyperstrong-partner-for-second-1-6gwh-bess-in-germany/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=weekly_digest</link>
-    <guid isPermaLink="false">https://www.energy-storage.news/leag-and-hyperstrong-partner-for-second-1-6gwh-bess-in-germany/</guid>
-    <pubDate>Mon, 21 Dec 2026 14:44:28 GMT</pubDate>
-    <category>Storage</category>
-    <rank>39</rank>
-    <domestic>false</domestic>
-    <description>Energy Storage News — Power firm LEAG and system integrator HyperStrong have partnered for a 400MW/1.6GWh BESS in Germany, the Mehrum Power Plant, their second project of that size.</description>
   </item>
 </channel>
 </rss>
