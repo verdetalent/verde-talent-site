@@ -84,7 +84,7 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 .pb-track{height:7px;background:rgba(255,255,255,0.07);border-radius:4px;margin-bottom:.5rem;}
 .pb-fill{height:7px;background:linear-gradient(90deg,var(--amb),#ffcf72);border-radius:4px;width:0%;transition:width 1.2s cubic-bezier(0.22,1,0.36,1);}
 .pb-sub{font-size:12px;color:var(--t3);}
-.social-strip{max-width:520px;margin:0 auto 1.5rem;background:var(--card2);border:0.5px solid var(--bdr);border-top:none;border-radius:0 0 16px 16px;padding:.9rem 1.75rem;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.social-strip{max-width:520px;margin:1.5rem auto;background:var(--card2);border:0.5px solid var(--bdr);border-radius:16px;padding:.9rem 1.75rem;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 .ss-item{text-align:center;}
 .ss-num{font-size:18px;font-weight:600;}
 .ss-label{font-size:11px;color:var(--t3);margin-top:2px;}
@@ -255,15 +255,7 @@ document.addEventListener('click', function(){
 <div class="hero">
   <div class="lock-icon"><i class="ti ti-lock"></i></div>
   <h1>The clean energy talent pool — coming soon</h1>
-  <p>We're building the most targeted database of renewable energy professionals. Get early access when we hit 500 verified profiles.</p>
-</div>
-<div class="progress-block">
-  <div class="pb-label">
-    <span class="pb-label-text">Profiles collected</span>
-    <span class="pb-count" id="counterEl">0</span>
-  </div>
-  <div class="pb-track"><div class="pb-fill" id="pbFill"></div></div>
-  <div class="pb-sub">213 more until client access unlocks</div>
+  <p>We're building the most targeted database of renewable energy professionals. Get early access when it opens to employers.</p>
 </div>
 <div class="social-strip">
   <!-- Candidate pool stats from profiles + resumes, run 2026-12-13 (percentages only, never counts). Recheck as the pool grows. -->
@@ -272,7 +264,7 @@ document.addEventListener('click', function(){
   <div class="ss-item"><div class="ss-num" style="color:var(--pur);">4 in 10</div><div class="ss-label">Have held a manager+ title</div></div>
 </div>
 <div class="cta-inline">
-  <div><div class="cta-inline-text">Want early access?</div><div class="cta-inline-sub">Be first when we hit 500 profiles</div></div>
+  <div><div class="cta-inline-text">Want early access?</div><div class="cta-inline-sub">Be first when it opens</div></div>
   <button class="btn-amb">Get early access →</button>
 </div>
 <div class="who-vault "><div class="wv-card"><div class="wv-title">Who's in the Vault</div><div class="wv-grid"><div><div class="wv-big">5+ yrs <small>average in clean energy</small></div><div class="wv-lines">Among candidates who have worked in the industry</div></div><div><div class="wv-bar"><span class="wv-bl">Solar</span><span class="wv-track"><span style="width:67%"></span></span><span class="wv-pct">67%</span></div><div class="wv-bar"><span class="wv-bl">Grid / utility</span><span class="wv-track"><span style="width:57%"></span></span><span class="wv-pct">57%</span></div><div class="wv-bar"><span class="wv-bl">Wind</span><span class="wv-track"><span style="width:29%"></span></span><span class="wv-pct">29%</span></div><div class="wv-bar"><span class="wv-bl">Storage</span><span class="wv-track"><span style="width:29%"></span></span><span class="wv-pct">29%</span></div><div class="wv-note">Over half have worked in more than one sector.</div></div></div><div class="wv-foot"><div><span>Roles</span>Technicians &amp; O&amp;M · Engineers · Sales &amp; BD · Managers &amp; directors</div><div><span>Past employers</span>Tesla Energy, National Grid, Duke Energy, Nordex, Goldwind, GE, ENEL</div></div></div></div>
@@ -359,7 +351,7 @@ document.addEventListener('click', function(){
     <input type="email" id="notify-email" placeholder="your@company.com"/>
     <button class="btn-amb" id="notify-btn">Notify me</button>
   </div>
-  <div class="nc-fine" id="notify-fine">No spam. One email when we hit 500 profiles.</div>
+  <div class="nc-fine" id="notify-fine">No spam. One email when it opens.</div>
 </div>
 <div class="features">
   <div class="features-title">What you'll get</div>
@@ -378,23 +370,6 @@ document.addEventListener('click', function(){
   <a href="mailto:contact@verdetalent.com" class="btn-grn-inline">Talk to our team →</a>
 </div>
 <script>
-(function(){
-  const target=287,duration=1800;
-  const el=document.getElementById('counterEl');
-  const bar=document.getElementById('pbFill');
-  const pct=(target/500)*100;
-  let start=null;
-  function ease(t){return 1-Math.pow(1-t,3);}
-  function step(ts){
-    if(!start)start=ts;
-    const prog=Math.min((ts-start)/duration,1);
-    const eased=ease(prog);
-    el.textContent=Math.round(eased*target)+' / 500';
-    bar.style.width=(eased*pct)+'%';
-    if(prog<1)requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-})();
 // Notify-me signup: saved to the vault_waitlist table by the
 // subscribe-vault-waitlist edge function, which also alerts the owner.
 (function wireVaultWaitlist() {

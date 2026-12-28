@@ -202,8 +202,6 @@ const TEASER_URL = `${SUPABASE_URL}/rest/v1/rpc/intel_posting_teaser`;
 const ACCESS_URL = `${SUPABASE_URL}/rest/v1/rpc/has_intel_access`;
 // The plan picker on the Intelligence page, which goes on to Stripe Checkout.
 const START_PRO = 'employer-intel-home.html';
-// The same figure the public Resume Vault page shows, deliberately not recomputed here.
-const VAULT = { profiles: 287, unlockAt: 500 };
 const ENDING_SOON_DAYS = 5;
 const DAY = 86400000;
 
@@ -408,14 +406,10 @@ function intelCard(t, hasIntel) {
 
 // ------------------------------------------------------------------ Resume Vault -------
 function vaultCard() {
-  const pct = Math.round(100 * VAULT.profiles / VAULT.unlockAt);
   return `<div class="chead"><div class="cicon db"><i class="ti ti-users"></i></div>
       <div><div class="ctitle">Resume Vault</div><div class="csub">Search candidate profiles</div></div>
       <span class="pill soon">Opening soon</span></div>
-    <p class="blurb">The Vault opens to employers once it holds <b>${VAULT.unlockAt}</b> verified
-      profiles, so the first search you run is worth running.</p>
-    <div class="progress"><div class="bar"><span style="width:${pct}%"></span></div>
-      <div class="lab"><span>${VAULT.profiles} profiles</span><span>${VAULT.unlockAt - VAULT.profiles} to go</span></div></div>
+    <p class="blurb">We're building it now. Join the list and you'll hear as soon as it opens to employers.</p>
     <ul class="ticks">
       <li><i class="ti ti-check"></i>Full profiles, not contact scraps</li>
       <li><i class="ti ti-check"></i>Searchable by role, certification and location</li>
@@ -479,7 +473,7 @@ async function render() {
     : mini(credits || 0, credits ? 'credits, nothing live' : 'postings live')) : mini('&mdash;', 'not loaded'));
   place('intel', html.intel, teaser && teaser.benchmarked
     ? mini(teaser.below_market, 'postings below market') : hasIntel ? mini('&check;', 'included') : mini('$199', 'a month'));
-  place('db', html.db, mini(VAULT.profiles, `of ${VAULT.unlockAt} profiles`));
+  place('db', html.db, mini('Soon', 'opening to employers'));
 
   // Open on the product they use, not the one we are selling; after that, whatever they
   // last tapped.
