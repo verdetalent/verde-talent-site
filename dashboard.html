@@ -535,7 +535,7 @@ document.getElementById('navToggle').addEventListener('click', function(){
       <div class="al-empty">Nothing here yet. When you press <strong>Apply</strong> on a job while signed in, it shows up here so you can keep track of where it stands. <a href="/jobs.html">Find jobs &rarr;</a></div>
     </div>
     <div class="alerts-card" id="fitCard" hidden>
-      <div class="apps-sum-head"><div class="al-title" style="margin-bottom:0;"><i class="ti ti-search"></i>Jobs that match you</div><a class="news-all" id="fitAll" href="/jobs.html?sort=match" style="margin-top:0;text-decoration:none;">See all &rarr;</a></div>
+      <div class="apps-sum-head"><div class="al-title" style="margin-bottom:0;"><i class="ti ti-search"></i>Jobs that match you</div><a class="news-all" id="fitAll" href="/jobs.html" data-vt-q="sort=match" style="margin-top:0;text-decoration:none;">See all &rarr;</a></div>
       <div id="fitList" class="al-list" style="margin-top:10px;"></div>
     </div>
     <div class="alerts-card" id="trainCard" hidden>
@@ -2466,5 +2466,6 @@ async function init(){
 init();
 </script>
 <script src="/closed-jobs.js" defer></script>
+<script src="/link-tags.js" defer></script>
 </body>
 </html>
