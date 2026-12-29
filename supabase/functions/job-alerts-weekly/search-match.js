@@ -88,7 +88,11 @@
     } else {
       var words = text.split(/\s+/);
       var last = words[words.length - 1];
-      if (words.length > 1 && (US_STATE_ABBR_TO_NAME[last.toUpperCase()] || US_STATE_NAME_TO_ABBR[last.toLowerCase()])) {
+      var lastTwo = words.slice(-2).join(" ").toLowerCase();
+      if (words.length > 1 && US_STATE_NAME_TO_ABBR[lastTwo]) {
+        // Two-word states first: "West Virginia" is not a city called "West" in Virginia.
+        stateText = lastTwo; city = words.slice(0, -2).join(" ") || null;
+      } else if (words.length > 1 && (US_STATE_ABBR_TO_NAME[last.toUpperCase()] || US_STATE_NAME_TO_ABBR[last.toLowerCase()])) {
         stateText = last; city = words.slice(0, -1).join(" ");
       } else if (US_STATE_ABBR_TO_NAME[text.toUpperCase()] || US_STATE_NAME_TO_ABBR[text.toLowerCase()]) {
         stateText = text;
