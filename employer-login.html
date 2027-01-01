@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.jsdelivr.net https://edge.fullstory.com https://*.fullstory.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://pub-06d02fe4791344f6b03eb9114d6889c3.r2.dev https://*.fullstory.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://iqcyofkosjopxsfdufvy.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://rs.fullstory.com https://edge.fullstory.com https://fullstory.com https://*.fullstory.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';"/>
 <script src="/fullstory.js"></script>
+<script src="/employer-session.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
@@ -56,6 +57,9 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 .field label{display:block;font-size:12px;color:var(--t3);margin-bottom:5px;}
 .field input{width:100%;background:#1A1A1A;border:0.5px solid var(--bdr2);border-radius:9px;padding:10px 13px;font-size:14px;color:var(--t1);outline:none;font-family:var(--font-sans);}
 .field input:focus{border-color:rgba(34,224,154,0.5);}
+.field .hint{font-size:12px;color:var(--t2);margin-top:5px;}
+.note a{color:inherit;text-decoration:underline;cursor:pointer;}
+.foot-link.seeker{margin-top:1rem;padding-top:1rem;border-top:0.5px solid var(--bdr);}
 .btn-grn{background:var(--grn);color:#052e1e;border:none;padding:11px 22px;border-radius:9px;font-size:14px;font-weight:500;cursor:pointer;width:100%;font-family:var(--font-sans);margin-top:6px;}
 .btn-grn:disabled{opacity:0.6;cursor:default;}
 .note{font-size:12px;color:var(--t3);margin-top:12px;text-align:center;}
@@ -91,14 +95,17 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
   <div class="card">
     <h1 id="cardTitle"><span style="color:var(--amb);">Employer</span> sign in</h1>
     <p class="sub" id="cardSub">Manage the jobs you've posted to Verde Talent.</p>
-    <div class="field" id="nameField" style="display:none;"><label for="li-name">Your name</label><input type="text" id="li-name" placeholder="Jamie Reyes" maxlength="100" autocomplete="name"/></div>
-    <div class="field" id="companyField" style="display:none;"><label for="li-company">Company name</label><input type="text" id="li-company" placeholder="Acme Solar" maxlength="120" autocomplete="organization"/></div>
-    <div class="field"><label>Email</label><input type="email" id="li-email" placeholder="hiring@acmesolar.com"/></div>
-    <div class="field"><label>Password</label><input type="password" id="li-password" placeholder="Your password"/></div>
-    <button type="button" class="btn-grn" id="loginBtn">Sign in →</button>
-    <div class="note" id="loginNote"></div>
+    <form id="authForm" novalidate>
+      <div class="field" id="nameField" style="display:none;"><label for="li-name">Your name</label><input type="text" id="li-name" placeholder="Jamie Reyes" maxlength="100" autocomplete="name"/></div>
+      <div class="field" id="companyField" style="display:none;"><label for="li-company">Company name</label><input type="text" id="li-company" placeholder="Acme Solar" maxlength="120" autocomplete="organization"/></div>
+      <div class="field"><label for="li-email">Email</label><input type="email" id="li-email" name="email" placeholder="hiring@acmesolar.com" autocomplete="username" autocapitalize="none" spellcheck="false"/></div>
+      <div class="field"><label for="li-password">Password</label><input type="password" id="li-password" name="password" placeholder="Your password" maxlength="72" autocomplete="current-password" aria-describedby="pwHint"/><div class="hint" id="pwHint" style="display:none;">At least 6 characters</div></div>
+      <button type="submit" class="btn-grn" id="loginBtn">Sign in →</button>
+    </form>
+    <div class="note" id="loginNote" role="status" aria-live="polite"></div>
     <div class="foot-link" id="forgotWrap" style="margin-top:4px;margin-bottom:10px;"><a href="#" id="forgotLink">Forgot your password?</a></div>
-    <div class="foot-link" id="toggleLink">New here? <a>Create an employer account</a></div>
+    <div class="foot-link" id="toggleLink">New here? <a href="#">Create an employer account</a></div>
+    <div class="foot-link seeker" id="seekerLink">Looking for a job? <a href="login.html">Candidate sign in</a></div>
   </div>
 </div>
 <script>
@@ -106,37 +113,45 @@ const SUPABASE_URL = 'https://iqcyofkosjopxsfdufvy.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_8fNT-RdlQa_K6O9dxPYxkA__mHmbJNH';
 
 let mode = 'signin';
-const cardTitle = document.getElementById('cardTitle');
-const cardSub = document.getElementById('cardSub');
-const loginBtn = document.getElementById('loginBtn');
-const toggleLink = document.getElementById('toggleLink');
+const el = id => document.getElementById(id);
+const params = new URLSearchParams(window.location.search);
 
-// Event delegation on the container, since its inner <a> is replaced via
-// innerHTML each time the mode switches - a listener bound directly to the
-// old <a> would be lost the moment its markup is replaced.
-toggleLink.addEventListener('click', function(e){
-  if (e.target.tagName !== 'A') return;
-  mode = mode === 'signin' ? 'signup' : 'signin';
-  document.getElementById('forgotWrap').style.display = mode === 'signin' ? '' : 'none';
-  document.getElementById('nameField').style.display = mode === 'signup' ? '' : 'none';
-  document.getElementById('companyField').style.display = mode === 'signup' ? '' : 'none';
-  if (mode === 'signup') {
-    cardTitle.innerHTML = 'Create an <span style="color:var(--amb);">employer</span> account';
-    cardSub.textContent = 'So you can manage your postings without hunting for an emailed link.';
-    loginBtn.textContent = 'Create account →';
-    toggleLink.innerHTML = 'Already have an account? <a>Sign in</a>';
-  } else {
-    cardTitle.innerHTML = '<span style="color:var(--amb);">Employer</span> sign in';
-    cardSub.textContent = "Manage the jobs you've posted to Verde Talent.";
-    loginBtn.textContent = 'Sign in →';
-    toggleLink.innerHTML = 'New here? <a>Create an employer account</a>';
-  }
-});
-// ?signup=1 (the site menu's "Create employer account") opens on the Create account form.
-if (new URLSearchParams(window.location.search).get('signup') === '1') {
-  const a = toggleLink.querySelector('a');
-  if (a) a.click();
+// Back to the page that sent them here (?next=, e.g. the credits page from the homepage's
+// "Buy a posting pack"). Only these employer pages are accepted, so the parameter can't
+// bounce anyone to another site.
+const NEXT_ALLOWED = ['employer-home.html', 'employer-account.html', 'employer-dashboard.html', 'post-job.html',
+  'employer-intel-home.html', 'employer-intel-report.html', 'employer-intel-projects.html'];
+const afterLogin = NEXT_ALLOWED.includes(params.get('next')) ? params.get('next') : 'employer-home.html';
+
+function showNote(text, color) {
+  el('loginNote').textContent = text;
+  el('loginNote').style.color = `var(--${color || 'cor'})`;
 }
+
+function setMode(next) {
+  mode = next;
+  const signup = mode === 'signup';
+  showNote('');
+  el('forgotWrap').style.display = signup ? 'none' : '';
+  ['nameField', 'companyField', 'pwHint'].forEach(id => { el(id).style.display = signup ? '' : 'none'; });
+  el('li-password').placeholder = signup ? 'Choose a password' : 'Your password';
+  el('li-password').autocomplete = signup ? 'new-password' : 'current-password';
+  el('cardTitle').innerHTML = signup ? 'Create an <span style="color:var(--amb);">employer</span> account'
+    : '<span style="color:var(--amb);">Employer</span> sign in';
+  el('cardSub').textContent = signup ? 'For companies hiring. Post jobs and manage them in one place.'
+    : "Manage the jobs you've posted to Verde Talent.";
+  el('loginBtn').textContent = signup ? 'Create account →' : 'Sign in →';
+  el('toggleLink').innerHTML = signup ? 'Already have an account? <a href="#">Sign in</a>'
+    : 'New here? <a href="#">Create an employer account</a>';
+  el('seekerLink').innerHTML = signup ? 'Looking for a job? <a href="create-profile.html?src=employer-signup">Create a free candidate profile</a>'
+    : 'Looking for a job? <a href="login.html">Candidate sign in</a>';
+}
+// On the container, because the <a> inside is replaced each time the mode switches.
+el('toggleLink').addEventListener('click', function(e){
+  if (e.target.tagName !== 'A') return;
+  e.preventDefault();
+  setMode(mode === 'signin' ? 'signup' : 'signin');
+});
 
 // Creating an employer account happens on the server: the account is tagged
 // as an employer, the employer gets a welcome email, and we get an alert.
@@ -154,7 +169,9 @@ async function createEmployerAccount(email, password, company, name){
     throw new Error("We couldn't reach the server. Check your connection and try again.");
   }
   if(!res.ok || !data || !data.success){
-    throw new Error((data && data.message) || 'Something went wrong on our side - please try again.');
+    const err = new Error((data && data.message) || 'Something went wrong on our side - please try again.');
+    err.code = data && data.code;
+    throw err;
   }
   const s = data.session;
   if(s && s.access_token){
@@ -201,16 +218,14 @@ document.getElementById('forgotLink').addEventListener('click', async function(e
   }
 });
 
-document.getElementById('loginBtn').addEventListener('click', async function(){
-  const btn = this;
+// A real form, so Enter works and browsers offer to save and fill the password.
+el('authForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const btn = el('loginBtn');
+  if (btn.disabled) return;
   const note = document.getElementById('loginNote');
   const email = document.getElementById('li-email').value.trim();
   const password = document.getElementById('li-password').value;
-  if(!email || !password){
-    note.textContent = 'Enter your email and password.';
-    note.style.color = 'var(--cor)';
-    return;
-  }
   const name = document.getElementById('li-name').value.replace(/\s+/g, ' ').trim();
   const company = document.getElementById('li-company').value.replace(/\s+/g, ' ').trim();
   if (mode === 'signup' && name.length < 2) {
@@ -225,9 +240,14 @@ document.getElementById('loginBtn').addEventListener('click', async function(){
     document.getElementById('li-company').focus();
     return;
   }
+  if(!email || !password){
+    showNote(!email ? 'Enter your email.' : mode === 'signup' ? 'Choose a password (at least 6 characters).' : 'Enter your password.');
+    el(!email ? 'li-email' : 'li-password').focus();
+    return;
+  }
   if (mode === 'signup' && password.length < 6) {
-    note.textContent = 'Password must be at least 6 characters.';
-    note.style.color = 'var(--cor)';
+    showNote('Password must be at least 6 characters.');
+    el('li-password').focus();
     return;
   }
 
@@ -247,7 +267,10 @@ document.getElementById('loginBtn').addEventListener('click', async function(){
       });
       authData = await authRes.json();
       if(!authRes.ok){
-        throw new Error(authData?.error_description || authData?.msg || 'Incorrect email or password.');
+        if (authData?.error_code === 'invalid_credentials') {
+          throw new Error("That email and password don't match. Try again, or reset your password below.");
+        }
+        throw new Error(authData?.error_description || authData?.msg || 'Could not sign you in - please try again.');
       }
     }
     const accessToken = authData.access_token;
@@ -267,14 +290,6 @@ document.getElementById('loginBtn').addEventListener('click', async function(){
       expires_at: Date.now() + (authData.expires_in || 3600) * 1000,
     }));
 
-    // Back to the page that sent them here (?next=, e.g. the credits page
-    // from the homepage's "Buy a posting pack"). Only these employer pages
-    // are accepted, so the parameter can't bounce anyone to another site.
-    const NEXT_ALLOWED = ['employer-home.html', 'employer-account.html', 'employer-dashboard.html', 'post-job.html',
-      'employer-intel-home.html', 'employer-intel-report.html'];
-    const nextParam = new URLSearchParams(window.location.search).get('next');
-    const afterLogin = NEXT_ALLOWED.includes(nextParam) ? nextParam : 'employer-home.html';
-
     if (mode === 'signup') {
       // GA4 key event. The redirect is immediate, so wait for GA to confirm
       // the hit (capped at 1s, in case gtag.js is ad-blocked) before leaving.
@@ -288,11 +303,39 @@ document.getElementById('loginBtn').addEventListener('click', async function(){
   } catch(err){
     btn.disabled = false;
     btn.textContent = mode === 'signup' ? 'Create account →' : 'Sign in →';
-    note.textContent = err.message || 'Something went wrong — please try again.';
-    note.style.color = 'var(--cor)';
+    if (err.code === 'email_taken') {
+      // One login covers both kinds of account, so a candidate's password works here too.
+      showNote('That email already has a Verde Talent account (employer or candidate). ');
+      const a = document.createElement('a');
+      a.href = '#';
+      a.textContent = 'Sign in with it instead';
+      a.addEventListener('click', ev => { ev.preventDefault(); setMode('signin'); el('li-password').focus(); });
+      note.appendChild(a);
+    } else {
+      showNote(err.message || 'Something went wrong - please try again.');
+    }
     console.error('Employer auth failed:', err);
   }
 });
+
+// ?signup=1 (the site menu's "Create employer account") opens on the Create account form.
+if (params.get('signup') === '1') setMode('signup');
+else if (params.get('ended') === '1') showNote("You've been signed out. Please sign in again.", 't2');
+else if (params.get('forgot') === '1') showNote('Enter your email above, then choose "Forgot your password?"', 't2');
+else if (window.VTEmployerSession && VTEmployerSession.expired()) (async function(){
+  // Their hour ran out. Renew it and send them on, instead of asking for the password again.
+  const email = VTEmployerSession.read().email || '';
+  const btn = el('loginBtn');
+  btn.disabled = true;
+  btn.textContent = 'Signing you back in…';
+  const r = await VTEmployerSession.refresh();
+  if (r.status === 'ok') { window.location.replace(afterLogin); return; }
+  btn.disabled = false;
+  btn.textContent = 'Sign in →';
+  if (!el('li-email').value) el('li-email').value = email;
+  showNote(r.status === 'retry' ? "We couldn't sign you back in automatically. Check your connection and refresh the page, or sign in below."
+    : "You've been signed out. Please sign in again.", 't2');
+})();
 </script>
 <footer class="site-footer">
   <div class="footer-links">
