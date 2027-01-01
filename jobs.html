@@ -14,6 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.jsdelivr.net https://edge.fullstory.com https://*.fullstory.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://pub-06d02fe4791344f6b03eb9114d6889c3.r2.dev https://*.fullstory.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://iqcyofkosjopxsfdufvy.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://rs.fullstory.com https://edge.fullstory.com https://fullstory.com https://*.fullstory.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';"/>
 <script src="/fullstory.js"></script>
+<script src="/candidate-session.js"></script>
 <script src="/search-match.js"></script>
 <script src="/alerts.js" defer></script>
 <script src="/job-fit.js" defer></script>
@@ -1526,43 +1527,9 @@ function writeLocalSavedJobs(list) {
 
 // Returns the signed-in session (refreshing an expired access_token via
 // its refresh_token first) or null if there isn't one / it couldn't be
-// renewed. This is the only place that talks to vt_session directly -
-// every other function just gets back a usable session or nothing.
+// renewed.
 async function getValidSession() {
-  let session;
-  try {
-    session = JSON.parse(localStorage.getItem('vt_session') || 'null');
-  } catch (err) {
-    return null;
-  }
-  if (!session || !session.refresh_token) return null;
-  // 60s buffer so a request doesn't start against a token that expires
-  // mid-flight.
-  if (session.expires_at && session.expires_at > Date.now() + 60000) {
-    return session;
-  }
-  try {
-    const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
-      method: 'POST',
-      headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh_token: session.refresh_token }),
-    });
-    if (!res.ok) throw new Error('refresh failed');
-    const data = await res.json();
-    session = {
-      ...session,
-      access_token: data.access_token,
-      refresh_token: data.refresh_token,
-      expires_at: Date.now() + (data.expires_in || 3600) * 1000,
-    };
-    localStorage.setItem('vt_session', JSON.stringify(session));
-    return session;
-  } catch (err) {
-    // Refresh token itself is dead (revoked, too old) - clear the stale
-    // session rather than retrying forever on every save click.
-    localStorage.removeItem('vt_session');
-    return null;
-  }
+  return (await VTCandidateSession.get()).session;   // candidate-session.js
 }
 
 async function loadAccountSavedJobs() {

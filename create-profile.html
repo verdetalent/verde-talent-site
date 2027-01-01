@@ -1241,6 +1241,17 @@ window.addEventListener('pagehide', () => {
   new MutationObserver(sync).observe(top, { attributes: true, childList: true, characterData: true, subtree: true });
   new MutationObserver(sync).observe(note, { attributes: true, childList: true, characterData: true, subtree: true });
 })();
+// Enter in these boxes does what the button beside them does.
+function clickOnEnter(inputId, buttonId){
+  document.getElementById(inputId).addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    const b = document.getElementById(buttonId);
+    if (!b.disabled) b.click();
+  });
+}
+clickOnEnter('acc-password', 'submitBtn');
+['lead-email', 'lead-title', 'lead-location'].forEach(id => clickOnEnter(id, 'leadSubmitBtn'));
 document.getElementById('submitBtn').addEventListener('click', async function(){
   const btn = this;
   const note = document.getElementById('submitNote');

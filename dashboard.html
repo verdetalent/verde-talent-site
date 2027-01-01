@@ -15,6 +15,7 @@
 <meta name="robots" content="noindex, nofollow"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.jsdelivr.net https://edge.fullstory.com https://*.fullstory.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://pub-06d02fe4791344f6b03eb9114d6889c3.r2.dev https://*.fullstory.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://iqcyofkosjopxsfdufvy.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://rs.fullstory.com https://edge.fullstory.com https://fullstory.com https://*.fullstory.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';"/>
 <script src="/fullstory.js"></script>
+<script src="/candidate-session.js"></script>
 <script src="/search-match.js"></script>
 <script src="/alerts.js" defer></script>
 <script src="/outcomes.js" defer></script>
@@ -798,36 +799,19 @@ function sanitizeStorageFileName(name){
 // its refresh_token first) or null if there isn't one / it couldn't be
 // renewed.
 async function getValidSession() {
-  let session;
-  try {
-    session = JSON.parse(localStorage.getItem('vt_session') || 'null');
-  } catch (err) {
-    return null;
-  }
-  if (!session || !session.refresh_token) return null;
-  if (session.expires_at && session.expires_at > Date.now() + 60000) {
-    return session;
-  }
-  try {
-    const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
-      method: 'POST',
-      headers: { 'apikey': SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh_token: session.refresh_token }),
-    });
-    if (!res.ok) throw new Error('refresh failed');
-    const data = await res.json();
-    session = {
-      ...session,
-      access_token: data.access_token,
-      refresh_token: data.refresh_token,
-      expires_at: Date.now() + (data.expires_in || 3600) * 1000,
-    };
-    localStorage.setItem('vt_session', JSON.stringify(session));
-    return session;
-  } catch (err) {
-    localStorage.removeItem('vt_session');
-    return null;
-  }
+  return (await VTCandidateSession.get()).session;   // candidate-session.js
+}
+
+// For buttons pressed long after the page opened: renews the sign-in first, so an edit made
+// over an hour still saves. Nothing on the page is lost if it can't - they can press it again.
+async function requireSession() {
+  const { status, session } = await VTCandidateSession.get();
+  if (session && (!SESSION || session.user_id === SESSION.user_id)) { SESSION = session; return; }
+  const err = new Error('no session');
+  err.signInHtml = status === 'retry'
+    ? "We couldn't reach the server. Check your connection and try again."
+    : 'You\'ve been signed out. <a href="login.html" target="_blank" style="color:inherit;text-decoration:underline;">Sign in again in a new tab</a>, then come back and try again.';
+  throw err;
 }
 
 document.querySelectorAll('.sign-out-btn').forEach(btn => btn.addEventListener('click', function(){
@@ -2199,6 +2183,7 @@ document.getElementById('inp-resume').addEventListener('change', async function(
   note.textContent = 'Uploading…';
   note.style.color = 'var(--t3)';
   try {
+    await requireSession();
     const resumePath = `${SESSION.user_id}/${sanitizeStorageFileName(file.name)}`;
     const uploadRes = await fetch(`${SUPABASE_URL}/storage/v1/object/resumes/${resumePath}`, {
       method: 'POST',
@@ -2230,7 +2215,8 @@ document.getElementById('inp-resume').addEventListener('change', async function(
     offerResumeFill(file);
   } catch (err) {
     console.error('Resume upload failed:', err);
-    note.textContent = 'Upload failed — try a different file.';
+    if (err.signInHtml) note.innerHTML = err.signInHtml;
+    else note.textContent = 'Upload failed — try a different file.';
     note.style.color = 'var(--cor)';
   }
 });
@@ -2246,6 +2232,7 @@ document.getElementById('pwSaveBtn').addEventListener('click', async function(){
   note.textContent = 'Updating…';
   note.style.color = 'var(--t3)';
   try {
+    await requireSession();
     const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
       method: 'PUT',
       headers: {
@@ -2263,7 +2250,8 @@ document.getElementById('pwSaveBtn').addEventListener('click', async function(){
     note.textContent = 'Password updated ✓';
     note.style.color = 'var(--grn)';
   } catch (err) {
-    note.textContent = err.message;
+    if (err.signInHtml) note.innerHTML = err.signInHtml;
+    else note.textContent = err.message;
     note.style.color = 'var(--cor)';
   }
 });
@@ -2317,6 +2305,7 @@ document.getElementById('saveBtn').addEventListener('click', async function(){
   };
 
   try {
+    await requireSession();
     const res = await fetch(`${SUPABASE_URL}/rest/v1/candidates?id=eq.${CANDIDATE.id}`, {
       method: 'PATCH',
       headers: {
@@ -2342,7 +2331,8 @@ document.getElementById('saveBtn').addEventListener('click', async function(){
     updateCompleteness();
   } catch (err) {
     console.error('Profile save failed:', err);
-    note.textContent = 'Something went wrong — please try again.';
+    if (err.signInHtml) note.innerHTML = err.signInHtml;
+    else note.textContent = 'Something went wrong — please try again.';
     note.style.color = 'var(--cor)';
   } finally {
     btn.disabled = false;
@@ -2358,10 +2348,17 @@ function fillField(id, value){
 async function init(){
   const storyFrom = new URLSearchParams(location.search).get('story');
   if (storyFrom) { try { sessionStorage.setItem('vt_open_story', storyFrom); } catch (e) {} }
-  SESSION = await getValidSession();
+  const signIn = await VTCandidateSession.get();
+  SESSION = signIn.session;
+  if (signIn.status === 'retry') {
+    // Still signed in - the server just couldn't be reached.
+    document.getElementById('gate').innerHTML = "We couldn't load your profile just now. Check your connection and <a href=\"#\" onclick=\"location.reload();return false;\">try again</a>.";
+    return;
+  }
   if(!SESSION){
     document.getElementById('gate').innerHTML = storyFrom
       ? 'Please <a href="login.html">sign in</a> to share your story. No account? <a href="mailto:adam@verdetalent.com?subject=' + (storyFrom === 'oil_gas' ? 'My%20path%20from%20oil%20and%20gas%20to%20clean%20energy' : 'My%20path%20from%20the%20military%20to%20clean%20energy') + '">Email it to us</a>.'
+      : signIn.status === 'ended' ? 'You\'ve been signed out. Please <a href="login.html">sign in again</a>.'
       : 'Please <a href="login.html">sign in</a> to view your profile.';
     return;
   }

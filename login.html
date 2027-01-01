@@ -171,10 +171,12 @@ document.getElementById('navToggle').addEventListener('click', function(){
     <h1><span style="color:var(--grn);">Candidate</span> sign in</h1>
     <p class="sub">View the profile you created with Verde Talent.</p>
     <div class="note" id="createdNote" style="display:none;background:rgba(34,224,154,0.06);border:0.5px solid rgba(34,224,154,0.25);border-radius:10px;padding:10px 12px;margin-bottom:16px;color:var(--grn);text-align:left;">Account created — sign in below to view your profile.</div>
-    <div class="field"><label>Email</label><input type="email" id="li-email" placeholder="you@example.com"/></div>
-    <div class="field"><label>Password</label><input type="password" id="li-password" placeholder="Your password"/></div>
-    <button type="button" class="btn-grn" id="loginBtn">Sign in →</button>
-    <div class="note" id="loginNote"></div>
+    <form id="loginForm" novalidate>
+      <div class="field"><label for="li-email">Email</label><input type="email" id="li-email" name="email" placeholder="you@example.com" autocomplete="username" autocapitalize="none" spellcheck="false"/></div>
+      <div class="field"><label for="li-password">Password</label><input type="password" id="li-password" name="password" placeholder="Your password" autocomplete="current-password"/></div>
+      <button type="submit" class="btn-grn" id="loginBtn">Sign in →</button>
+    </form>
+    <div class="note" id="loginNote" role="status" aria-live="polite"></div>
     <div class="foot-link" style="margin-top:12px;"><a href="#" id="forgotLink">Forgot your password?</a></div>
     <div class="foot-link">Don't have a profile yet? <a href="create-profile.html">Create one</a></div>
   </div>
@@ -214,6 +216,8 @@ async function sendPasswordReset(){
 }
 document.getElementById('forgotLink').addEventListener('click', function(e){ e.preventDefault(); sendPasswordReset(); });
 if(new URLSearchParams(window.location.search).get('forgot') === '1'){
+  document.getElementById('loginNote').textContent = 'Enter your email above, then choose "Forgot your password?"';
+  document.getElementById('loginNote').style.color = 'var(--t2)';
   document.getElementById('li-email').focus();
 }
 
@@ -249,14 +253,18 @@ async function syncLocalSavedJobs(accessToken, candidateId){
   });
 }
 
-document.getElementById('loginBtn').addEventListener('click', async function(){
-  const btn = this;
+// A real form, so Enter works and browsers offer to save and fill the password.
+document.getElementById('loginForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  if (btn.disabled) return;
   const note = document.getElementById('loginNote');
   const email = document.getElementById('li-email').value.trim();
   const password = document.getElementById('li-password').value;
   if(!email || !password){
-    note.textContent = 'Enter your email and password.';
+    note.textContent = email ? 'Enter your password.' : 'Enter your email.';
     note.style.color = 'var(--cor)';
+    document.getElementById(email ? 'li-password' : 'li-email').focus();
     return;
   }
   btn.disabled = true;
@@ -271,7 +279,10 @@ document.getElementById('loginBtn').addEventListener('click', async function(){
     });
     const tokenData = await tokenRes.json();
     if(!tokenRes.ok){
-      throw new Error(tokenData?.error_description || tokenData?.msg || 'Incorrect email or password.');
+      if(tokenData?.error_code === 'invalid_credentials'){
+        throw new Error("That email and password don't match. Try again, or reset your password below.");
+      }
+      throw new Error(tokenData?.error_description || tokenData?.msg || 'Could not sign you in - please try again.');
     }
     const accessToken = tokenData.access_token;
     const userId = tokenData.user?.id;
