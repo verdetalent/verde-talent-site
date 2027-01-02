@@ -148,6 +148,21 @@ body{background:var(--blk);color:var(--t1);font-family:var(--font-sans);min-heig
 .news-card[hidden],.news-found[hidden]{display:none;}
 .news-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:.25rem;}
 .news-title i{color:var(--grn);}
+.mil-card{background:linear-gradient(rgba(34,224,154,.05),rgba(34,224,154,.05)),var(--card);border:1px solid rgba(34,224,154,.32);border-radius:14px;padding:1.15rem 1.3rem;margin-bottom:14px;}
+.mil-card[hidden]{display:none;}
+.mil-h{font-size:15px;font-weight:600;margin:0 0 4px;}
+.mil-s{font-size:13px;color:var(--t2);line-height:1.55;margin:0 0 12px;}
+.mil-opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.mil-opt{font:inherit;font-size:13.5px;min-height:44px;padding:9px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.03);color:var(--t1);cursor:pointer;}
+.mil-opt:hover{border-color:var(--grn);color:var(--grn);}
+.mil-opt:focus-visible,.mil-skip:focus-visible{outline:2px solid var(--grn);outline-offset:2px;}
+.mil-skip{font:inherit;font-size:13px;min-height:44px;background:none;border:0;color:var(--t2);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px 6px;}
+.mil-note{font-size:12px;color:var(--t2);margin:10px 0 0;line-height:1.5;}
+.mil-done{display:flex;gap:9px;align-items:center;font-size:13.5px;}.mil-done b{color:var(--grn);}
+@media(max-width:480px){.mil-opt{flex:1 1 auto;padding:9px 10px;}.mil-skip{flex:1 1 100%;min-height:36px;padding:4px;}}
+.mil-opt:disabled,.mil-skip:disabled{opacity:.55;cursor:default;}
+.mil-err{font-size:12.5px;color:var(--cor);margin:10px 0 0;line-height:1.5;}
+.mil-err[hidden]{display:none;}
 .sw-card{position:relative;}
 .sw-x{position:absolute;top:10px;right:10px;background:none;border:0;color:var(--t3);font-size:14px;cursor:pointer;padding:4px 6px;}
 .sw-x:hover{color:var(--t1);}
@@ -520,6 +535,7 @@ document.getElementById('navToggle').addEventListener('click', function(){
 
     <div id="dashboardBody" style="display:none;">
     <section class="dash-panel" data-panel="overview">
+    <div class="mil-card" id="milCard" role="group" aria-label="U.S. military service" hidden></div>
     <div class="resume-fill" id="hlOffer" hidden style="margin:0 0 14px;"></div>
     <div class="news-card" id="newsCard" hidden>
       <div class="news-title"><i class="ti ti-news"></i>Any news?</div>
@@ -1816,6 +1832,75 @@ function oilGasRole(){
   if (CANDIDATE && CANDIDATE.headline && OG_TITLE.test(CANDIDATE.headline)) return CANDIDATE.headline;
   return null;
 }
+// --- "Have you served in the U.S. military?" ---------------------------------------------------
+// One-tap question for anyone whose answer is blank. Saves on its own (no "Save changes" needed).
+// Veteran / Currently serving turns the card into the military message below for this visit;
+// after that the switch card carries it. "Prefer not to say" saves nothing and stays closed here.
+let MIL_ANSWERED = false;
+function militaryItem(vet){
+  return `<div class="sw-item"><div class="sw-ic"><svg viewBox="0 0 190 100" aria-hidden="true"><rect width="190" height="100" fill="#fff"/><rect y="0.00" width="190" height="7.69" fill="#B22234"/><rect y="15.38" width="190" height="7.69" fill="#B22234"/><rect y="30.77" width="190" height="7.69" fill="#B22234"/><rect y="46.15" width="190" height="7.69" fill="#B22234"/><rect y="61.54" width="190" height="7.69" fill="#B22234"/><rect y="76.92" width="190" height="7.69" fill="#B22234"/><rect y="92.31" width="190" height="7.69" fill="#B22234"/><rect width="76" height="53.85" fill="#3C3B6E"/></svg></div><div>
+      <div class="sw-h">${vet === 'transitioning' ? 'Getting out soon?' : 'Thank you for your service'}</div>
+      <div class="sw-p">See which clean energy roles military jobs lead to, what they pay, and which employers ask for military experience in their postings.</div>
+      <a class="sw-go" href="/switch/military.html" data-sw="military">See where your service fits &rarr;</a></div></div>`;
+}
+function milSkipKey(){ return 'vt_mil_skip_' + CANDIDATE.id; }
+function renderMilCard(){
+  const el = document.getElementById('milCard');
+  if (!el || !CANDIDATE || MIL_ANSWERED) return;
+  let skip = false;
+  try { skip = localStorage.getItem(milSkipKey()) === '1'; } catch (e) {}
+  el.hidden = !!CANDIDATE.veteran_status || skip;
+  if (el.hidden) { el.innerHTML = ''; return; }
+  el.innerHTML = `<h2 class="mil-h">Have you served in the U.S. military?</h2>
+    <p class="mil-s">Many clean energy employers actively recruit veterans. One tap adds it to your profile.</p>
+    <div class="mil-opts"><button type="button" class="mil-opt" data-mil="veteran">Veteran</button><button type="button" class="mil-opt" data-mil="transitioning">Currently serving</button><button type="button" class="mil-opt" data-mil="no">No</button><button type="button" class="mil-skip" data-mil="">Prefer not to say</button></div>
+    <p class="mil-err" role="alert" hidden></p>
+    <p class="mil-note">If you choose Veteran or Currently serving, employers can see it on your profile. Change it any time under Preferences.</p>`;
+  try { gtag('event', 'military_card_shown', {}); } catch (e) {}
+}
+document.getElementById('milCard').addEventListener('click', async function(e){
+  const b = e.target.closest('button[data-mil]');
+  if (!b || b.disabled) return;
+  const v = b.dataset.mil;
+  if (!v) {
+    try { localStorage.setItem(milSkipKey(), '1'); } catch (err) {}
+    this.hidden = true;
+    return;
+  }
+  const buttons = this.querySelectorAll('button'), errEl = this.querySelector('.mil-err');
+  buttons.forEach(x => { x.disabled = true; });
+  errEl.hidden = true;
+  try {
+    await requireSession();
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/candidates?id=eq.${CANDIDATE.id}&select=veteran_status`, {
+      method: 'PATCH',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SESSION.access_token}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=representation',
+      },
+      body: JSON.stringify({ veteran_status: v }),
+    });
+    if (!res.ok) throw new Error('save failed');
+    const rows = await res.json();
+    if (!rows.length || rows[0].veteran_status !== v) throw new Error('not saved');
+  } catch (err) {
+    buttons.forEach(x => { x.disabled = false; });
+    errEl.innerHTML = err.signInHtml || "That didn't save. Check your connection and try again.";
+    errEl.hidden = false;
+    return;
+  }
+  CANDIDATE.veteran_status = v;
+  document.getElementById('pf-veteran').value = v;   // so a later "Save changes" keeps it
+  MIL_ANSWERED = true;
+  const served = v !== 'no';
+  this.innerHTML = `<div class="mil-done" role="status"${served ? ' style="margin-bottom:14px;"' : ''}><b>&#10003;</b>${served ? 'Saved to your profile.' : 'Saved. Thanks for letting us know.'}</div>` + (served ? militaryItem(v) : '');
+  try { gtag('event', 'military_card_answered', {}); } catch (err) {}
+});
+document.getElementById('milCard').addEventListener('click', e => {
+  if (e.target.closest('a[data-sw]')) { try { gtag('event', 'switch_link_click', { background: 'military', place: 'dashboard_question' }); } catch (err) {} }
+});
 function renderSwitchCard(){
   const card = document.getElementById('switchCard');
   if (!card || !CANDIDATE) return;
@@ -1823,11 +1908,8 @@ function renderSwitchCard(){
   try { hidden = localStorage.getItem('vt_switch_card_closed') === '1'; } catch (e) {}
   const items = [];
   const vet = CANDIDATE.veteran_status;
-  if (!hidden && (vet === 'veteran' || vet === 'transitioning')) {
-    items.push(`<div class="sw-item"><div class="sw-ic"><svg viewBox="0 0 190 100" aria-hidden="true"><rect width="190" height="100" fill="#fff"/><rect y="0.00" width="190" height="7.69" fill="#B22234"/><rect y="15.38" width="190" height="7.69" fill="#B22234"/><rect y="30.77" width="190" height="7.69" fill="#B22234"/><rect y="46.15" width="190" height="7.69" fill="#B22234"/><rect y="61.54" width="190" height="7.69" fill="#B22234"/><rect y="76.92" width="190" height="7.69" fill="#B22234"/><rect y="92.31" width="190" height="7.69" fill="#B22234"/><rect width="76" height="53.85" fill="#3C3B6E"/></svg></div><div>
-      <div class="sw-h">${vet === 'transitioning' ? 'Getting out soon?' : 'Thank you for your service'}</div>
-      <div class="sw-p">See which clean energy roles military jobs lead to, what they pay, and which employers ask for military experience in their postings.</div>
-      <a class="sw-go" href="/switch/military.html" data-sw="military">See where your service fits &rarr;</a></div></div>`);
+  if (!hidden && !MIL_ANSWERED && (vet === 'veteran' || vet === 'transitioning')) {
+    items.push(militaryItem(vet));
   }
   const og = hidden ? null : oilGasRole();
   if (og) {
@@ -2326,6 +2408,8 @@ document.getElementById('saveBtn').addEventListener('click', async function(){
     maybeAskAfterStatusChange(prevStatus, payload);
     // Matches and pay follow the profile as it is now.
     Object.assign(CANDIDATE, payload);
+    MIL_ANSWERED = false;
+    renderMilCard();
     renderFitCards();
     document.getElementById('dashHeadline').textContent = payload.headline || '';
     updateCompleteness();
@@ -2429,6 +2513,7 @@ async function init(){
   setPaused(CANDIDATE.alerts_paused_until);
   loadAlertLists();
   loadNews();
+  renderMilCard();
   renderFitCards();
   openTabFromHash();
 
