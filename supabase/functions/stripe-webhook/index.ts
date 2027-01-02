@@ -5,7 +5,8 @@
 // below is what makes this trustworthy.
 //
 // Also keeps Intelligence subscriptions in step with Stripe (see syncIntelSubscription).
-// Stripe must send checkout.session.completed, customer.subscription.updated and
+// Stripe must send checkout.session.completed, checkout.session.async_payment_failed (bank payments
+// that fail days later - see payment-failure.ts), customer.subscription.updated and
 // customer.subscription.deleted to this endpoint.
 //
 // Env vars required (set via `supabase secrets set`):
@@ -18,6 +19,7 @@
 import Stripe from "npm:stripe@17";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { Resend } from "npm:resend@4";
+import { handlePaymentFailed, handleRetryPaid } from "./payment-failure.ts";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, {
   apiVersion: "2024-06-20",
@@ -232,8 +234,27 @@ Deno.serve(async (req) => {
     return new Response("Invalid signature", { status: 400 });
   }
 
+  // A bank payment that failed after the job went live. An error returns 500 so Stripe tries again.
+  if (event.type === "checkout.session.async_payment_failed") {
+    try {
+      return await handlePaymentFailed(event.data.object, supabase, resend);
+    } catch (err) {
+      console.error("Failed-payment handling will be retried by Stripe", err);
+      return new Response("Could not process failed payment", { status: 500 });
+    }
+  }
+
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
+
+    if (session.metadata?.kind === "retry") {
+      try {
+        return await handleRetryPaid(session, supabase, resend);
+      } catch (err) {
+        console.error("Repayment handling will be retried by Stripe", err);
+        return new Response("Could not process repayment", { status: 500 });
+      }
+    }
 
     if (session.mode === "subscription" && session.metadata?.intel_user_id && session.subscription) {
       const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription.id;

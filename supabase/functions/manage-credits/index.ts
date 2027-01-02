@@ -49,11 +49,14 @@ Deno.serve(async (req) => {
     if (action === "list") {
       const { data: batches, error } = await supabase
         .from("employer_credit_purchases")
-        .select("id, pack_size, credits_remaining, paid_at, expires_at, status")
+        .select("id, pack_size, credits_remaining, paid_at, expires_at, status, payment_failed_at")
         .eq("employer_user_id", user.id)
         .order("expires_at", { ascending: true });
       if (error) return jsonResponse({ error: "Could not load your credits." }, 500);
 
+      // A pack whose bank payment failed is paused until it's paid again (stripe-webhook/payment-failure.ts).
+      // The account page shows any status other than "paid" as "Payment pending".
+      for (const b of batches || []) if (b.status === "paid" && b.payment_failed_at) b.status = "payment_failed";
       const active = (batches || []).filter(b =>
         b.status === "paid" && b.credits_remaining > 0 && b.expires_at && new Date(b.expires_at) > new Date()
       );
@@ -82,6 +85,7 @@ Deno.serve(async (req) => {
         .select("id, credits_remaining, expires_at")
         .eq("employer_user_id", user.id)
         .eq("status", "paid")
+        .is("payment_failed_at", null)
         .gt("credits_remaining", 0)
         .gt("expires_at", new Date().toISOString())
         .order("expires_at", { ascending: true })
@@ -103,6 +107,7 @@ Deno.serve(async (req) => {
         .update({
           status: "paid",
           paid_via_credit: true,
+          credit_purchase_id: batch.id,
           paid_at: now.toISOString(),
           expires_at: expiresAt.toISOString(),
         })

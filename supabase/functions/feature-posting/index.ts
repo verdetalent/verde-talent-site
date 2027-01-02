@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
     const id = String(body.id || "");
     if (!id) return json({ error: "Missing posting." }, 400);
     const { data: posting } = await supabase.from("job_postings")
-      .select("id, status, expires_at, featured_until, job_title, company_name, company_email, employer_user_id, manage_token")
+      .select("id, status, expires_at, featured_until, payment_failed_at, job_title, company_name, company_email, employer_user_id, manage_token")
       .eq("id", id).maybeSingle();
     if (!posting) return json({ error: "Posting not found." }, 404);
 
@@ -71,6 +71,7 @@ Deno.serve(async (req) => {
     if (posting.status !== "paid" || !posting.expires_at || Date.parse(posting.expires_at) <= now) {
       return json({ error: "Only a live posting can be featured." }, 409);
     }
+    if (posting.payment_failed_at) return json({ error: "Please pay for this posting first - see the payment email we sent you." }, 409);
     if (posting.featured_until && Date.parse(posting.featured_until) > now) {
       return json({ error: "This posting is already featured." }, 409);
     }
@@ -91,7 +92,8 @@ Deno.serve(async (req) => {
         },
         quantity: 1,
       }],
-      metadata: { job_posting_id: posting.id, kind: "featured" },
+      // prior_expires_at: if this is paid by bank and fails, the job goes back to its own end date.
+      metadata: { job_posting_id: posting.id, kind: "featured", prior_expires_at: posting.expires_at },
       success_url: `${returnTo}${sep}featured=1`,
       cancel_url: returnTo,
     });

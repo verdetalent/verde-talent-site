@@ -53,8 +53,8 @@ async function getAuthedUser(req: Request) {
 // before it ends to 14 days after. Click counts stay internal: only yes/no is ever returned.
 const DAY_MS = 24 * 60 * 60 * 1000;
 const EXTRA_DAYS = 30;
-async function extensionAvailable(posting: { id: string; status: string; expires_at: string | null; guarantee_extended_at: string | null }) {
-  if (posting.status !== "paid" || posting.guarantee_extended_at || !posting.expires_at) return false;
+async function extensionAvailable(posting: { id: string; status: string; expires_at: string | null; guarantee_extended_at: string | null; payment_failed_at?: string | null }) {
+  if (posting.status !== "paid" || posting.payment_failed_at || posting.guarantee_extended_at || !posting.expires_at) return false;
   const end = Date.parse(posting.expires_at), now = Date.now();
   if (now < end - 3 * DAY_MS || now > end + 14 * DAY_MS) return false;
   const { count, error } = await supabase.from("posting_apply_clicks")
